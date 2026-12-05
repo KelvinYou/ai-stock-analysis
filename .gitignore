@@ -64,3 +64,5 @@ reports/momentum_shadow/launchd.log
 
 # Filing RAG index: derived from SEC EDGAR, rebuild with `stock-filings <TICKER>`
 data/*/filings/
+# Per-bar chart series, rebuilt from price_history.csv by DataStore.load_technicals
+data/*/technicals_series.json

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import contextlib
 import csv
 import json
 import logging
@@ -7,17 +8,27 @@ from datetime import date
 from pathlib import Path
 from typing import TypeVar
 
-from pydantic import BaseModel
+from pydantic import BaseModel, TypeAdapter, ValidationError
 
 from stock_analysis.data.bars import drop_invalid_bars, sanitize_bars
+from stock_analysis.data.technicals import compute_technicals
 from stock_analysis.models.agent_reports import AnalystReports
 from stock_analysis.models.debate import DebateResult, ResearchVerdict
-from stock_analysis.models.market_data import PriceBar, TechnicalSnapshot, TickerData
+from stock_analysis.models.market_data import (
+    PriceBar,
+    TechnicalSeriesPoint,
+    TechnicalSnapshot,
+    TickerData,
+)
 from stock_analysis.models.synthesis import Briefing
 
 T = TypeVar("T", bound=BaseModel)
 
 logger = logging.getLogger(__name__)
+
+# Git-ignored per-ticker cache of the chart series; see DataStore.save_technicals.
+SERIES_FILE = "technicals_series.json"
+_SERIES = TypeAdapter(list[TechnicalSeriesPoint])
 
 
 class DataStore:
@@ -27,7 +38,8 @@ class DataStore:
         data/AAPL/
             price_history.csv       # full OHLCV history, overwritten on each fetch
             fundamentals.json       # TickerInfo + financials + news snapshot
-            technicals.json         # computed indicators + history (no LLM)
+            technicals.json         # current computed indicators (no LLM), tracked
+            technicals_series.json  # per-bar chart series, git-ignored cache rebuilt from the CSV
             analyst_reports.json
             debate_result.json
             research_verdict.json   # Layer 3.5 adjudication
@@ -151,17 +163,7 @@ class DataStore:
         if not csv_path.exists() or not fund_path.exists():
             return None
 
-        bars: list[PriceBar] = []
-        with csv_path.open() as f:
-            for row in csv.DictReader(f):
-                bars.append(PriceBar(
-                    date=row["date"],
-                    open=float(row["open"]),
-                    high=float(row["high"]),
-                    low=float(row["low"]),
-                    close=float(row["close"]),
-                    volume=int(row["volume"]),
-                ))
+        bars = self._read_csv_bars(csv_path)
 
         # Invalid rows only — a CSV written before the write-side screen
         # existed can still hold a NaN row, and every downstream consumer
@@ -184,16 +186,70 @@ class DataStore:
 
     # --- Technicals (computed, no LLM) ---
 
+    @staticmethod
+    def _read_csv_bars(csv_path: Path) -> list[PriceBar]:
+        with csv_path.open() as f:
+            return [
+                PriceBar(
+                    date=row["date"],
+                    open=float(row["open"]),
+                    high=float(row["high"]),
+                    low=float(row["low"]),
+                    close=float(row["close"]),
+                    volume=int(row["volume"]),
+                )
+                for row in csv.DictReader(f)
+            ]
+
     def save_technicals(self, ticker: str, snapshot: TechnicalSnapshot) -> Path:
-        path = self._flat_dir(ticker) / "technicals.json"
-        path.write_text(snapshot.model_dump_json(indent=2))
+        """Write the current snapshot to the tracked file and the chart series beside it.
+
+        `technicals.json` is committed and holds only today's values, so a daily
+        fetch changes a few dozen lines. The per-bar `series` is derived from
+        `price_history.csv` and goes to the git-ignored `technicals_series.json`;
+        `load_technicals` rebuilds it from the CSV when that cache is missing.
+        """
+        d = self._flat_dir(ticker)
+        path = d / "technicals.json"
+        path.write_text(snapshot.model_dump_json(indent=2, exclude={"series"}))
+        if snapshot.series:
+            (d / SERIES_FILE).write_text(_SERIES.dump_json(snapshot.series).decode())
         return path
 
     def load_technicals(self, ticker: str) -> TechnicalSnapshot | None:
-        path = self.base / ticker.upper() / "technicals.json"
+        d = self.base / ticker.upper()
+        path = d / "technicals.json"
         if not path.exists():
             return None
-        return TechnicalSnapshot.model_validate_json(path.read_text())
+        snapshot = TechnicalSnapshot.model_validate_json(path.read_text())
+        if snapshot.series:  # written before the series moved to its own file
+            return snapshot
+        return snapshot.model_copy(update={"series": self._load_series(d, snapshot)})
+
+    def _load_series(self, d: Path, snapshot: TechnicalSnapshot) -> list[TechnicalSeriesPoint]:
+        cache = d / SERIES_FILE
+        if cache.exists():
+            try:
+                series = _SERIES.validate_json(cache.read_text())
+            except ValidationError:
+                series = []
+            if series and series[-1].date == snapshot.as_of_date:
+                return series
+        csv_path = d / "price_history.csv"
+        if not csv_path.exists():
+            return []
+        bars = [b for b in self._read_csv_bars(csv_path) if b.date <= snapshot.as_of_date]
+        try:
+            series = compute_technicals(snapshot.ticker, bars).series
+        except (ValueError, IndexError) as exc:
+            logger.warning("%s: chart series unavailable: %s", snapshot.ticker, exc)
+            return []
+        if not series or series[-1].date != snapshot.as_of_date:
+            return []
+        # A read-only checkout still gets the rebuilt series, just uncached.
+        with contextlib.suppress(OSError):
+            cache.write_text(_SERIES.dump_json(series).decode())
+        return series
 
     # --- Layer 2 ---
 

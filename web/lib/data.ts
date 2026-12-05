@@ -17,6 +17,7 @@ import type {
   DebateResult,
   Fundamentals,
   PricePoint,
+  TechnicalSeriesPoint,
   Technicals,
   TickerBundle,
   TickerNavSummary,
@@ -259,6 +260,23 @@ async function readJson<T>(filePath: string): Promise<T | null> {
   }
 }
 
+/**
+ * Tracked `technicals.json` holds only the current values; the chart series
+ * lives in the git-ignored `technicals_series.json` that the Python store
+ * writes (and rebuilds from the CSV on load). Older files embed `series`.
+ * A missing series file leaves the chart without indicator overlays.
+ */
+async function readTechnicals(dir: string): Promise<Technicals | null> {
+  const technicals = await readJson<Technicals>(path.join(dir, "technicals.json"));
+  if (!technicals || technicals.series?.length) return technicals;
+  const series = await readJson<TechnicalSeriesPoint[]>(
+    path.join(dir, "technicals_series.json"),
+  );
+  return series?.length && series.at(-1)?.date === technicals.as_of_date
+    ? { ...technicals, series }
+    : technicals;
+}
+
 async function readCsv(filePath: string): Promise<PricePoint[]> {
   let raw: string;
   try {
@@ -332,7 +350,7 @@ export const loadTicker = cache(async (symbol: string): Promise<TickerBundle | n
   const [fundamentals, technicals, priceHistory, analystReports, debate, briefing] =
     await Promise.all([
       readJson<Fundamentals>(path.join(dir, "fundamentals.json")),
-      readJson<Technicals>(path.join(dir, "technicals.json")),
+      readTechnicals(dir),
       readCsv(path.join(dir, "price_history.csv")),
       readJson<AnalystReports>(path.join(dir, "analyst_reports.json")),
       readJson<DebateResult>(path.join(dir, "debate_result.json")),
