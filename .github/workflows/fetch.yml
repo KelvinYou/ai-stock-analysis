@@ -57,7 +57,9 @@ jobs:
           if [ "$SCHEDULE" = "0 2 1 * *" ] || [ "$FULL_INPUT" = "true" ]; then
             FLAGS="--full"
           fi
-          stock-fetch --from-file tickers.txt --workers 8 $FLAGS -v
+          # --revise-latest: this job owns data/ and re-requests the newest bar
+          # for post-close revisions; local runs skip tickers that are fresh.
+          stock-fetch --from-file tickers.txt --workers 8 --revise-latest $FLAGS -v
 
       # Reports, never blocks: a stale briefing needs an LLM pipeline rerun,
       # which this workflow deliberately does not do. The point is that the

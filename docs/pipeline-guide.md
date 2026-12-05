@@ -47,7 +47,11 @@ gate is load-bearing rather than defensive tidying:
   kept-and-flagged, because the incremental fetch window would never revisit
   that date and the snapshot would be permanent. For the same reason
   `fetch.py` re-requests the newest stored bar (`start_date = last`, not
-  `last + 1 day`) so a revised bar can overwrite it.
+  `last + 1 day`) so a revised bar can overwrite it. Only the scheduled fetch
+  does that (`--revise-latest`): it owns the tracked `data/` files. A local
+  `stock-fetch` skips a ticker whose newest bar already covers the latest
+  completed session of its exchange (XNYS or XKLS), so pulling and then
+  fetching locally does not rewrite files the bot commits and cause conflicts.
 
 The check runs at ingestion, in `DataStore` both ways, and again in
 `compute_technicals`, so a CSV poisoned before the gate existed heals without
