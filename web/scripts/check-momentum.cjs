@@ -51,10 +51,23 @@ for (const corrupt of [
   d => {d.context.periods.m3.start = "2026-02-30";},
   d => {d.context.periods.m3.end = "2000-01-01";},
   d => {d.context.market.curve[0].market = NaN;},
-  d => {d.context.cycle.start = d.context.cycle.decision_date;},
-  d => {d.context.cycle.rows[0].net_scenario = 10;},
   d => {d.context.ranking_history[0].ranking[0].ticker = "OTHER";},
 ]) {
+  const bad = structuredClone(data); corrupt(bad);
+  assert.equal(types.isMomentumDashboard(bad), false);
+}
+// The published cycle is legitimately unavailable between a month-end decision
+// and the next session's open, so its corruption cases follow the live status.
+const cycleCorruptions = data.context.cycle.status === "available"
+  ? [
+      d => {d.context.cycle.start = d.context.cycle.decision_date;},
+      d => {d.context.cycle.rows[0].net_scenario = 10;},
+    ]
+  : [
+      d => {d.context.cycle.reason = "";},
+      d => {d.context.cycle.status = "pending";},
+    ];
+for (const corrupt of cycleCorruptions) {
   const bad = structuredClone(data); corrupt(bad);
   assert.equal(types.isMomentumDashboard(bad), false);
 }
@@ -74,7 +87,7 @@ calendarFixture.session_calendar={exchange:"XNYS",library:"Frozen NYSE fixture",
  {date:"2026-11-05",close_utc:"2026-11-05T21:00:00Z"},{date:"2026-11-06",close_utc:"2026-11-06T21:00:00Z"},
  {date:"2026-11-25",close_utc:"2026-11-25T21:00:00Z"},{date:"2026-11-27",close_utc:"2026-11-27T18:00:00Z"},
 ]};
-const syntheticSession = session => {const d=structuredClone(calendarFixture);d.data_sessions.stocks_date=session;d.data_sessions.references.forEach(r=>{r.date=session;r.complete=true;});return d;};
+const syntheticSession = session => {const d=structuredClone(calendarFixture);d.cycle_month=session.slice(0,7);d.data_sessions.stocks_date=session;d.data_sessions.references.forEach(r=>{r.date=session;r.complete=true;});return d;};
 assert.equal(types.momentumFreshness(syntheticSession("2026-11-05"),new Date("2026-11-06T02:00:00Z")).status,"latest");
 const clockOnly=syntheticSession("2026-11-05");clockOnly.cycle_month="2026-11";clockOnly.generated_at_utc="2026-11-06T21:00:00Z";
 assert.equal(types.momentumFreshness(clockOnly,new Date("2026-11-06T21:00:00Z")).expected_session,"2026-11-06");
@@ -111,7 +124,8 @@ assert.equal(types.momentumDashboardForDate(data, new Date(now.getTime()+7*86400
 for (const corrupt of [
   d => {d.ai_required = true;}, d => {d.promotion_ready = true;},
   d => {d.preview.ranking.pop();}, d => {d.monthly.ranking[0].target_weight = 1;},
-  d => {d.monthly.as_of = d.preview.as_of;},
+  // A monthly decision dated inside its own cycle month (preview.as_of can equal the month end).
+  d => {d.monthly.as_of = `${d.cycle_month}-15`;},
   d => {d.strategy.universe.push("OTHER");}, d => {d.preview.ranking[0].score = NaN;},
 ]) {
   const bad = structuredClone(data); corrupt(bad); assert.equal(types.isMomentumDashboard(bad),false);
