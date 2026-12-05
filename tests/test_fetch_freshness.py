@@ -82,3 +82,81 @@ def test_incremental_window_reopens_the_newest_stored_bar(monkeypatch) -> None:
 
     assert requested["start_date"] == date(2026, 9, 8)
     assert (ok, name, newest) == (False, "META", None)
+
+
+class _NoFetch:
+    def resolve_symbol(self, ticker: str) -> str:
+        return ticker.upper()
+
+    def fetch(self, ticker: str, start_date: date | None = None):
+        raise AssertionError("a fresh ticker must not be fetched")
+
+
+class _StoreAt:
+    def __init__(self, last: date) -> None:
+        self.last = last
+
+    def last_price_bar_date(self, symbol: str) -> date:
+        return self.last
+
+
+def test_skip_fresh_leaves_a_ticker_that_covers_the_latest_session(monkeypatch) -> None:
+    """Local runs must not rewrite tracked files the scheduled fetch owns."""
+    from stock_analysis import fetch as fetch_module
+
+    monkeypatch.setattr(fetch_module, "_latest_completed_session", lambda m: date(2026, 12, 3))
+    result = fetch_module._fetch_one(
+        1, 1, "META", "US", {"US": _NoFetch()}, _StoreAt(date(2026, 12, 3)),
+        full=False, skip_fresh=True,
+    )
+    assert result == (True, "META", date(2026, 12, 3))
+
+
+def test_skip_fresh_still_fetches_a_ticker_behind_the_latest_session(monkeypatch) -> None:
+    from stock_analysis import fetch as fetch_module
+
+    requested: dict[str, date | None] = {}
+
+    class _Fetcher(_NoFetch):
+        def fetch(self, ticker: str, start_date: date | None = None):
+            requested["start_date"] = start_date
+            raise RuntimeError("stop here")
+
+    monkeypatch.setattr(fetch_module, "_latest_completed_session", lambda m: date(2026, 12, 3))
+    fetch_module._fetch_one(
+        1, 1, "META", "US", {"US": _Fetcher()}, _StoreAt(date(2026, 12, 2)),
+        full=False, skip_fresh=True,
+    )
+    assert requested["start_date"] == date(2026, 12, 2)
+
+
+def test_unknown_calendar_answer_falls_back_to_fetching(monkeypatch) -> None:
+    from stock_analysis import fetch as fetch_module
+
+    calls = []
+
+    class _Fetcher(_NoFetch):
+        def fetch(self, ticker: str, start_date: date | None = None):
+            calls.append(start_date)
+            raise RuntimeError("stop here")
+
+    monkeypatch.setattr(fetch_module, "_latest_completed_session", lambda m: None)
+    fetch_module._fetch_one(
+        1, 1, "META", "US", {"US": _Fetcher()}, _StoreAt(date(2026, 12, 3)),
+        full=False, skip_fresh=True,
+    )
+    assert calls == [date(2026, 12, 3)]
+
+
+def test_latest_completed_session_follows_each_exchange_close() -> None:
+    from datetime import UTC, datetime
+
+    from stock_analysis.fetch import _latest_completed_session
+
+    # NYSE closes 21:00 UTC in December.
+    assert _latest_completed_session("US", datetime(2026, 12, 1, 20, 59, tzinfo=UTC)) == date(2026, 11, 30)
+    assert _latest_completed_session("US", datetime(2026, 12, 1, 22, 43, tzinfo=UTC)) == date(2026, 12, 1)
+    assert _latest_completed_session("US", datetime(2026, 12, 5, 12, tzinfo=UTC)) == date(2026, 12, 4)
+    # Bursa closes 09:00 UTC (17:00 MYT).
+    assert _latest_completed_session("MY", datetime(2026, 12, 1, 10, tzinfo=UTC)) == date(2026, 12, 1)
+    assert _latest_completed_session("XX", datetime(2026, 12, 1, 10, tzinfo=UTC)) is None

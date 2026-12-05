@@ -6,7 +6,7 @@ import os
 import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 from stock_analysis.config import Settings, load_env
@@ -25,6 +25,33 @@ _print_lock = threading.Lock()
 # market holiday without a per-exchange trading calendar.
 _STALE_LAG_DAYS = 3
 
+# Exchange whose closes decide whether a stored bar already covers the latest
+# completed session (see _latest_completed_session).
+_EXCHANGES = {"US": "XNYS", "MY": "XKLS"}
+
+
+def _latest_completed_session(market: str, now: datetime | None = None) -> date | None:
+    """Newest session of the market's exchange whose close is at or before `now`.
+
+    None when the calendar cannot answer (unknown market, calendar error), so the
+    caller fetches as before instead of trusting a guess.
+    """
+    exchange = _EXCHANGES.get(market)
+    if exchange is None:
+        return None
+    now = (now or datetime.now(UTC)).astimezone(UTC)
+    try:
+        import exchange_calendars as xcals
+
+        start, end = now.date() - timedelta(days=14), now.date()
+        calendar = xcals.get_calendar(exchange, start=str(start), end=str(end))
+        closes = calendar.schedule.loc[str(start) : str(end), "close"]
+    except Exception as exc:  # calendar data is advisory here, never fatal
+        logger.warning("%s calendar unavailable: %s", exchange, exc)
+        return None
+    completed = [session.date() for session, close in closes.items() if close <= now]
+    return completed[-1] if completed else None
+
 
 def _fetch_one(
     idx: int,
@@ -35,6 +62,7 @@ def _fetch_one(
     store,
     full: bool,
     watch: WatchlistEntry | None = None,
+    skip_fresh: bool = False,
 ) -> tuple[bool, str, date | None]:
     """Fetch, persist, and compute technicals for a single ticker.
 
@@ -42,6 +70,12 @@ def _fetch_one(
     onward, then merges into the configured storage backend. ``full=True`` forces a
     full history refetch: the monthly backstop, since a split or dividend already
     triggers one for that ticker.
+
+    ``skip_fresh=True`` leaves a ticker untouched when its stored newest bar
+    already covers the latest completed session. Local runs use it so they do not
+    rewrite the tracked files the scheduled fetch owns (the cause of recurring data
+    conflicts); the scheduled fetch passes ``--revise-latest`` to keep picking up
+    post-close revisions of the newest bar.
 
     Returns (ok, symbol_or_ticker, newest_bar_date). Output is serialized via a
     module-level lock.
@@ -51,6 +85,15 @@ def _fetch_one(
     if not full:
         storage_symbol = fetcher.resolve_symbol(ticker)
         last = store.last_price_bar_date(storage_symbol)
+        latest = _latest_completed_session(market) if skip_fresh and last else None
+        if latest is not None and last >= latest:
+            with _print_lock:
+                print(
+                    f"[{idx}/{total}] SKIP {storage_symbol} fresh (newest bar {last}, "
+                    f"latest completed session {latest})",
+                    flush=True,
+                )
+            return True, storage_symbol, last
         if last is not None:
             # Deliberately re-request the newest stored bar rather than the day
             # after it. Upstream revises a bar after the close (and the store
@@ -194,6 +237,16 @@ def cli():
             "Splits and dividends already trigger one per ticker; scheduled monthly as a backstop."
         ),
     )
+    parser.add_argument(
+        "--revise-latest",
+        action="store_true",
+        help=(
+            "Re-request the newest stored bar even when it already covers the latest "
+            "completed session, to pick up post-close revisions. The scheduled fetch "
+            "uses this; local runs skip fresh tickers so they leave the tracked data "
+            "to that job."
+        ),
+    )
     parser.add_argument("--verbose", "-v", action="store_true")
     args = parser.parse_args()
 
@@ -280,6 +333,7 @@ def cli():
                     store,
                     args.full,
                     watch_map.get(ticker.upper()),
+                    skip_fresh=not (args.full or args.revise_latest),
                 )
                 for i, (ticker, market) in enumerate(pairs, 1)
             ]
