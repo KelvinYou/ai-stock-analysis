@@ -5,6 +5,38 @@ All notable changes to this project are recorded here. Versions follow
 [docs/development.md](docs/development.md#releases); every release states
 whether its results are comparable with the previous version.
 
+## [0.3.0] - 2026-12-05
+
+### Results comparability
+
+Comparable with 0.2.0. No scoring, strategy or backtest rule changed. The
+momentum refresh now covers a session that closed earlier the same UTC day and
+keeps the previous snapshot while the provider's newest bar is still partial;
+both change when a snapshot is published, not how it is computed.
+`technicals.json` no longer embeds the per-bar chart series: its values are
+unchanged, and `DataStore.load_technicals` rebuilds the series from
+`price_history.csv`.
+
+Minor rather than patch because the `stock-fetch` CLI changed: it gains
+`--revise-latest` (the scheduled fetch passes it) and, without that flag or
+`--full`, skips tickers whose newest bar already covers the latest completed
+session.
+
+### Added
+- **fetch:** Skip fresh tickers locally so only the scheduled job writes data
+
+### Fixed
+- **momentum:** Include the session that just closed and tolerate a late provider bar
+
+### Performance
+- **data:** Keep the technical chart series out of git
+
+### Documentation
+- **agents:** Add enhancement request checklist
+
+### Maintenance
+- **momentum:** Make the contract check hold for month-start snapshots
+
 ## [0.2.0] - 2026-11-28
 
 ### Results comparability
