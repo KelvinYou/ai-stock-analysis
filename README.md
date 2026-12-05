@@ -38,6 +38,9 @@ pip install -e .
 
 # Fetch public market data without calling an LLM.
 stock-fetch AAPL MSFT GOOGL
+
+# Rebuild the git-ignored chart series for the committed tickers (no network).
+python scripts/build_technical_series.py
 ```
 
 Start the dashboard in a second terminal:

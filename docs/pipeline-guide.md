@@ -21,6 +21,13 @@ dated `data/<TICKER>/<DATE>/` layout is a backtest-only fallback used when
 `for_date` is passed; there is no `market_data.json`. See the docstring on
 `DataStore` for the authoritative layout.
 
+`technicals.json` is tracked but holds only the current indicator values. The
+per-bar chart series is derived data: `DataStore.save_technicals` writes it to
+the git-ignored `technicals_series.json`, and `load_technicals` rebuilds it from
+`price_history.csv` when that cache is missing or older than the snapshot, so
+Python stays the only indicator implementation and the daily fetch no longer
+rewrites a megabyte of JSON per ticker.
+
 ### Layer 1 — Data Ingestion (`data/`)
 Deterministic, no LLM. `USMarketFetcher` uses yfinance to produce a `TickerData` object (price history, financials, analyst recs, news). `MYMarketFetcher` covers Bursa/KLSE, resolving names to codes via `BURSA_ALIASES` and appending `.KL`. `DataStore` persists the flat layout above.
 

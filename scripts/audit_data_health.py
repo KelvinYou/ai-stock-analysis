@@ -43,6 +43,7 @@ from stock_analysis.data.bars import (  # noqa: E402
     drop_invalid_bars,
     provisional_tail_reason,
 )
+from stock_analysis.data.store import DataStore  # noqa: E402
 from stock_analysis.data.technicals import compute_technicals  # noqa: E402
 from stock_analysis.models.market_data import PriceBar  # noqa: E402
 from stock_analysis.synthesis.freshness import assess_freshness  # noqa: E402
@@ -144,7 +145,7 @@ def repair_ticker(ticker_dir: Path) -> str | None:
 
     _write_bars(csv_path, repaired)
     snapshot = compute_technicals(symbol, repaired)
-    (ticker_dir / "technicals.json").write_text(snapshot.model_dump_json(indent=2))
+    DataStore(str(ticker_dir.parent)).save_technicals(symbol, snapshot)
     dropped = len(bars) - len(repaired)
     return (
         f"{symbol}: FIXED — dropped {dropped} bar(s), {len(repaired)} kept, "
