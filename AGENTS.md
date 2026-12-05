@@ -19,6 +19,18 @@ Stock research, price-only momentum and portfolio strategy comparisons. Research
 - Report costs, effective samples and uncertainty with backtest results; preserve comparisons and selection-bias adjustments.
 - Read [the pipeline guide](docs/pipeline-guide.md) for the detailed invariants and exceptions before editing these areas.
 
+## Enhancement requests
+
+Before building a feature or UX change:
+
+1. **Outcome.** Restate in one line who it is for and what they can do afterwards. For a taste judgement ("ugly", "feels off", "more modern"), ask for a reference — a screenshot, link or existing screen to match — unless one was given.
+2. **Constraints.** Confirm the ones this request depends on; do not carry values over from earlier requests or assume them from this file. Typical dimensions: cost (paid model calls, free tier, card required), visibility (public or private repo and data), target environment (local, scheduled CI, Vercel preview or production), data sources and fetch frequency. Ask only about unknowns that would change the implementation.
+3. **Done check.** Name the observable behaviour and the check that proves it before starting. Verify production-only paths (Vercel build, serverless limits, caching, scheduled workflows) in a production build or preview, or report them as unverified.
+4. **Focus.** If the change does not serve the project's stated scope (above), say so and ask before spending effort on it.
+5. **Batches.** When several items are approved together ("do all"), implement, verify and commit each as its own slice.
+
+A completion claim cites the checks run and their results.
+
 ## Commands
 
 Run from the repository root:
