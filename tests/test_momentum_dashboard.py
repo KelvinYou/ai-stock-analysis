@@ -92,6 +92,47 @@ def test_failed_refresh_preserves_the_previous_published_snapshot(tmp_path):
     assert output.with_suffix(".sha256").read_text() == "previous-hash"
 
 
+def _refresh_module():
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location(
+        "refresh_momentum", Path(__file__).parents[1] / "scripts/refresh_momentum_dashboard.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_download_end_includes_a_session_that_closed_earlier_the_same_utc_day():
+    module = _refresh_module()
+    # Tue 2026-12-01 22:43 UTC: that day's NYSE session closed at 21:00 UTC.
+    assert module.download_end(datetime(2026, 12, 1, 22, 43, tzinfo=UTC)) == "2026-12-02"
+    # Wed 2026-12-02 01:59 UTC: the latest completed session is still Tue 12-01.
+    assert module.download_end(datetime(2026, 12, 2, 1, 59, tzinfo=UTC)) == "2026-12-02"
+    # Mon 2026-11-30 15:00 UTC, session open: Friday 11-27 is the latest completed.
+    assert module.download_end(datetime(2026, 11, 30, 15, tzinfo=UTC)) == "2026-11-28"
+
+
+def test_published_lag_counts_completed_sessions_after_the_snapshot(tmp_path):
+    import json
+
+    module = _refresh_module()
+    output = tmp_path / "momentum.json"
+    now = datetime(2026, 12, 3, 1, tzinfo=UTC)  # latest completed session: 12-02
+    output.write_text(json.dumps({"preview": {"as_of": "2026-12-01"}}))
+    assert module.published_lag(output, now) == 1
+    output.write_text(json.dumps({"preview": {"as_of": "2026-11-28"}}))
+    assert module.published_lag(output, now) == 3
+    output.write_text("not json")
+    assert module.published_lag(output, now) is None
+
+
+def test_stale_snapshot_is_a_value_error_so_callers_still_fail_closed():
+    module = _refresh_module()
+    assert issubclass(module.StaleSnapshot, ValueError)
+
+
 def test_missing_symbol_is_not_silently_removed_from_the_strategy():
     config = {
         "id": "synthetic",

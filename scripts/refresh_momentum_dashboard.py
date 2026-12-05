@@ -8,16 +8,53 @@ import argparse
 import hashlib
 import json
 import os
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
 
 from stock_analysis.data.bars import sanitize_bars
 from stock_analysis.models.market_data import PriceBar
+from stock_analysis.momentum_calendar import build_session_calendar
 from stock_analysis.momentum_dashboard import build_momentum_dashboard
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# A provider that has not yet published a complete bar for the newest session is
+# expected for a few hours after the close; the run keeps the previous snapshot
+# and passes. Falling this many completed sessions behind is an outage and fails.
+MAX_STALE_SESSIONS = 2
+
+
+class StaleSnapshot(ValueError):
+    """The panel misses the latest completed session; the previous snapshot stays."""
+
+
+def completed_sessions(now: datetime) -> list[date]:
+    return [
+        date.fromisoformat(row["date"])
+        for row in build_session_calendar(now)["sessions"]
+        if datetime.fromisoformat(row["close_utc"]) <= now
+    ]
+
+
+def download_end(now: datetime) -> str:
+    """Exclusive yfinance `end` that includes the latest completed session only.
+
+    `now.date()` dropped a session that closed earlier the same UTC day (a run
+    after 21:00 UTC), and a later bound would request a bar still in progress.
+    """
+    sessions = completed_sessions(now)
+    return str((sessions[-1] if sessions else now.date()) + timedelta(days=1))
+
+
+def published_lag(output: Path, now: datetime) -> int | None:
+    """Completed sessions newer than the published preview; None if unreadable."""
+    try:
+        as_of = date.fromisoformat(json.loads(output.read_text())["preview"]["as_of"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return sum(1 for session in completed_sessions(now) if session > as_of)
 
 
 def publish_snapshot(
@@ -52,7 +89,7 @@ def publish_snapshot(
         if datetime.fromisoformat(row["close_utc"]) <= now
     ]
     if not completed or snapshot["preview"]["as_of"] != completed[-1]["date"]:
-        raise ValueError(
+        raise StaleSnapshot(
             "Price panel does not cover the latest completed exchange session; preserve the previous snapshot"
         )
     payload = json.dumps(snapshot, indent=2, allow_nan=False) + "\n"
@@ -90,6 +127,7 @@ def main():
         parser.error("--price-evidence requires --prices-dir")
     config = json.loads((ROOT / "config/momentum.json").read_text())
     now = datetime.now(UTC)
+    end = download_end(now)
     histories = {}
     evidence = (
         json.loads(args.price_evidence.read_text())
@@ -115,7 +153,7 @@ def main():
 
             start = (pd.Timestamp(now.date()) - pd.DateOffset(months=18)).date()
             frame = yf.Ticker(ticker).history(
-                start=str(start), end=str(now.date()), auto_adjust=True, actions=False
+                start=str(start), end=end, auto_adjust=True, actions=False
             )
             frame.index = (
                 frame.index.tz_localize(None) if frame.index.tz is not None else frame.index
@@ -160,7 +198,7 @@ def main():
             start = (pd.Timestamp(now.date()) - pd.DateOffset(months=18)).date()
             reference_frame = yf.Ticker(reference_ticker).history(
                 start=str(start),
-                end=str(now.date()),
+                end=end,
                 auto_adjust=True,
                 actions=False,
             )
@@ -225,7 +263,7 @@ def main():
 
                 start = (pd.Timestamp(now.date()) - pd.DateOffset(months=18)).date()
                 frame = yf.Ticker(ticker).history(
-                    start=str(start), end=str(now.date()), auto_adjust=True, actions=False
+                    start=str(start), end=end, auto_adjust=True, actions=False
                 )
                 frame.index = (
                     frame.index.tz_localize(None) if frame.index.tz is not None else frame.index
@@ -268,17 +306,24 @@ def main():
         except (OSError, KeyError, ValueError, TypeError) as error:
             print(f"{ticker} reference unavailable: {type(error).__name__}")
     # A claimed replacement must survive sanitization, not merely exist in raw input.
-    snapshot = publish_snapshot(
-        histories,
-        config,
-        args.output,
-        now=now,
-        price_evidence=evidence,
-        reference=reference,
-        reference_evidence=reference_evidence,
-        comparisons=comparisons,
-        comparison_evidence=comparison_evidence,
-    )
+    try:
+        snapshot = publish_snapshot(
+            histories,
+            config,
+            args.output,
+            now=now,
+            price_evidence=evidence,
+            reference=reference,
+            reference_evidence=reference_evidence,
+            comparisons=comparisons,
+            comparison_evidence=comparison_evidence,
+        )
+    except StaleSnapshot as error:
+        lag = published_lag(args.output, now)
+        if lag is None or lag >= MAX_STALE_SESSIONS:
+            raise
+        print(f"::warning::{error} (published snapshot is {lag} session behind)")
+        return
     print("Daily preview: " + ", ".join(r["ticker"] for r in snapshot["preview"]["ranking"][:3]))
     print(
         f"Monthly model ({snapshot['monthly']['as_of']}): "

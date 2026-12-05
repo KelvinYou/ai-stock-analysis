@@ -6,6 +6,10 @@ on:
     # Also run weekends so a calendar-month rollover is ready before Monday.
     # The price request excludes the current UTC date.
     - cron: '15 1 * * *'
+    # 07:15 UTC retry: Yahoo can still serve a partial bar for the newest
+    # session hours after the close. The script then keeps the previous
+    # snapshot and passes; this second run picks the bar up the same day.
+    - cron: '15 7 * * *'
   workflow_dispatch:
 
 permissions:
