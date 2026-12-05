@@ -42,7 +42,7 @@ Install the optional filing embedder with `pip install -e ".[rag]"`; retrieval w
 
 To release, with [git-cliff](https://git-cliff.org/) installed:
 
-1. `git-cliff --tag vX.Y.Z -o CHANGELOG.md` regenerates the changelog from conventional commits (`cliff.toml` skips `data:`, merges and CI chores).
+1. `git-cliff --unreleased --tag vX.Y.Z --strip header` prints only the new version's section from conventional commits (`cliff.toml` skips `data:`, merges and CI chores). Paste it into `CHANGELOG.md` above the previous version; regenerating the whole file with `-o` would overwrite earlier hand-written comparability sections.
 2. Under the new version heading, add a `### Results comparability` section stating whether backtest and pipeline results from the previous version can be compared with this one, and why.
 3. Commit as `chore(release): vX.Y.Z`, then `git tag -a vX.Y.Z -m "vX.Y.Z"` on that commit.
 4. Push the commit first, then the tag. `.github/workflows/release.yml` publishes the version's `CHANGELOG.md` section as the GitHub Release and fails if that section is missing.
