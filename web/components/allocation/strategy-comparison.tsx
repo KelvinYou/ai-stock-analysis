@@ -4,6 +4,7 @@ import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianG
 import { SectionCard } from "@/components/shared/section-card";
 import { TradeLog } from "@/components/allocation/trade-log";
 import { CurrentRankingPanel } from "@/components/allocation/current-ranking";
+import { StrategyTierList } from "@/components/allocation/strategy-tier-list";
 import type { CurrentRanking, StrategyComparison, StrategyRow } from "@/lib/allocation-types";
 const pct = (n: number) => `${n >= 0 ? "+" : ""}${(n * 100).toFixed(1)}%`;
 const points = (n: number) => `${n >= 0 ? "+" : ""}${(n * 100).toFixed(0)} pp`;
@@ -55,6 +56,7 @@ export function StrategyComparisonDesk({experiments, ranking}: {experiments: Str
         <li>Past results, not a recommendation to buy or sell.</li>
       </ul>
     </aside>
+    <StrategyTierList experiment={e} />
     {ranking ? <CurrentRankingPanel ranking={ranking} experimentId={e.id} /> : null}
     <SectionCard title="Compare the rules" description={`Same universe, dates, fills and costs. ${e.n_strategies_tested} rules were tried, so the best one is partly luck. Tick up to ${MAX_LINES} rows to plot.`}>
       <div role="region" aria-label="Strategy comparison" tabIndex={0} className="overflow-x-auto rounded border"><table className="w-full min-w-[860px] text-sm">

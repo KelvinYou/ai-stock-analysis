@@ -95,3 +95,40 @@ if (ranking.status === "available") {
 }
 assert.equal(currentRankingForDate(undefined).status, "unavailable");
 console.log("Current ranking contract PASS");
+
+// Strategy tiers: hold-anchored S-F partition must stay honest on real and synthetic data.
+const tierExports = {};
+vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(root, "lib/strategy-tiers.ts"), "utf8"), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+}).outputText, { exports: tierExports });
+const { tierStrategies } = tierExports;
+const checkTiers = e => {
+  const tiers = JSON.parse(JSON.stringify(tierStrategies(e))); // leave the vm realm so deepEqual compares values
+  const of = id => tiers.find(t => t.id === id).rows;
+  assert.deepEqual(tiers.map(t => t.id), ["S", "A", "B", "C", "D", "E", "F"]);
+  const placed = tiers.flatMap(t => t.rows.map(r => r.id));
+  assert.equal(placed.length, e.rows.length);
+  assert.deepEqual([...placed].sort(), e.rows.map(r => r.id).sort());
+  assert.deepEqual(of("C").map(r => r.id), [e.benchmark_id]);
+  for (const r of of("S")) assert(r.log_excess_ci_95[0] > 0);
+  for (const r of of("F")) assert(r.log_excess_ci_95[1] < 0);
+  for (const r of [...of("A"), ...of("B"), ...of("D"), ...of("E")]) assert(r.log_excess_ci_95[0] <= 0 && r.log_excess_ci_95[1] >= 0);
+  for (const r of [...of("A"), ...of("B")]) assert(r.excess_vs_hold > 0);
+  for (const r of [...of("D"), ...of("E")]) assert(r.excess_vs_hold <= 0);
+  const floor = rows => Math.min(...rows.map(r => r.excess_vs_hold)), ceil = rows => Math.max(...rows.map(r => r.excess_vs_hold));
+  if (of("A").length && of("B").length) assert(floor(of("A")) >= ceil(of("B")));
+  if (of("D").length && of("E").length) assert(floor(of("D")) >= ceil(of("E")));
+  assert(of("A").length - of("B").length <= 1 && of("A").length >= of("B").length);
+  assert(of("D").length - of("E").length <= 1 && of("D").length >= of("E").length);
+  return tiers;
+};
+assert(data.strategy_comparisons?.length);
+for (const e of data.strategy_comparisons) checkTiers(e);
+const row = (id, excess, ci) => ({ id, label: id, excess_vs_hold: excess, log_excess_ci_95: ci });
+const synthetic = { benchmark_id: "hold", rows: [
+  row("hold", 0, [0, 0]), row("proven", 0.9, [0.001, 0.02]), row("lucky", 0.5, [-0.01, 0.02]),
+  row("flat", 0, [-0.01, 0.01]), row("broken", -0.7, [-0.03, -0.001]),
+] };
+const st = checkTiers(synthetic);
+assert.deepEqual(st.map(t => t.rows.map(r => r.id)), [["proven"], ["lucky"], [], ["hold"], ["flat"], [], ["broken"]]);
+console.log(`Strategy tier contract PASS: ${data.strategy_comparisons.length} comparisons partitioned, S/F gated by interval`);
