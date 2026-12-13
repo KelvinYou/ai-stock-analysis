@@ -41,11 +41,12 @@ JSON is public market information only; the page never computes personal sizing.
 
 ## Automation and failure behavior
 
-Daily 01:15 UTC / 09:15 Malaysia refresh is after US close in both DST regimes.
-Weekend runs handle calendar-month rollover before the next Monday Open. Download
-requests exclude today's UTC date and use an 18-month history. Normal US holiday
-gaps are covered by the existing four-day freshness boundary; longer gaps fail
-closed rather than pretend to identify the latest exchange session.
+Daily runs at 01:15 and 07:15 UTC follow the US close in both DST regimes.
+Weekend runs handle calendar-month rollover before the next Monday open. Downloads
+use an 18-month history. If a scheduled run starts late after the next US close
+and before UTC midnight, it defers that session to the next run. Deferral is
+allowed only while the published snapshot is fewer than two completed sessions
+behind. The public preview still requires a prior UTC date.
 
 Only pandas, pydantic and yfinance are installed in this workflow. Its built-in
 GitHub token commits only the two public momentum artifacts. Production reads

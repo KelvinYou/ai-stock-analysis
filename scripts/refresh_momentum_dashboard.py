@@ -128,6 +128,15 @@ def main():
     config = json.loads((ROOT / "config/momentum.json").read_text())
     now = datetime.now(UTC)
     end = download_end(now)
+    if not args.prices_dir and end > now.date().isoformat():
+        # A delayed run can start after today's XNYS close. The public preview
+        # accepts only prior UTC dates, so keep the current snapshot until the
+        # next run, provided the feed was healthy going into this session.
+        lag = published_lag(args.output, now)
+        if lag is None or lag >= MAX_STALE_SESSIONS:
+            raise StaleSnapshot("Cannot defer a same-day close with a stale or missing snapshot")
+        print("::warning::Today's completed session can publish after UTC midnight")
+        return
     histories = {}
     evidence = (
         json.loads(args.price_evidence.read_text())

@@ -128,6 +128,34 @@ def test_published_lag_counts_completed_sessions_after_the_snapshot(tmp_path):
     assert module.published_lag(output, now) is None
 
 
+@pytest.mark.parametrize("published_date", ["2026-12-08", "2026-12-07", None])
+def test_delayed_live_refresh_defers_only_with_a_recent_snapshot(
+    monkeypatch, tmp_path, capsys, published_date
+):
+    import json
+    import sys
+
+    module = _refresh_module()
+
+    class DelayedClock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 12, 9, 22, 25, tzinfo=UTC)
+
+    monkeypatch.setattr(module, "datetime", DelayedClock)
+    output = tmp_path / "momentum.json"
+    monkeypatch.setattr(sys, "argv", ["refresh_momentum_dashboard.py", "--output", str(output)])
+    if published_date is not None:
+        output.write_text(json.dumps({"preview": {"as_of": published_date}}))
+    if published_date == "2026-12-08":
+        module.main()
+        assert "after UTC midnight" in capsys.readouterr().out
+        assert json.loads(output.read_text())["preview"]["as_of"] == published_date
+    else:
+        with pytest.raises(module.StaleSnapshot, match="stale or missing snapshot"):
+            module.main()
+
+
 def test_stale_snapshot_is_a_value_error_so_callers_still_fail_closed():
     module = _refresh_module()
     assert issubclass(module.StaleSnapshot, ValueError)
