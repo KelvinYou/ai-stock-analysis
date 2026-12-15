@@ -1,0 +1,82 @@
+name: Auto tag
+
+# DRAFT: patch-tags main after CI passes when a non-data change landed.
+#
+# - Data refreshes, docs-only commits, merges and submodule or CI chores never
+#   release (docs/development.md#releases: "None").
+# - Only patch bumps are automatic. A minor bump (public contract or comparable
+#   results change) still needs the hand-written CHANGELOG section and a manual
+#   tag, which release.yml publishes.
+# - Tags pushed with GITHUB_TOKEN do not start other workflows, so this job
+#   publishes the GitHub Release itself instead of relying on release.yml.
+# - A line that is exactly "[skip release]" in the head commit message skips it.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-tag
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    name: Patch tag
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+
+      - name: Tag and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+
+          # CI can finish after newer commits (data refreshes) landed; only tag a
+          # commit that is still on main.
+          git fetch origin main
+          git merge-base --is-ancestor "$SHA" origin/main || { echo "$SHA is not on main"; exit 0; }
+
+          if [ -n "$(git tag --points-at "$SHA" --list 'v[0-9]*')" ]; then
+            echo "$SHA is already tagged"; exit 0
+          fi
+          if git log -1 --format=%B "$SHA" | grep -qxF '[skip release]'; then
+            echo "Head commit asks to skip the release"; exit 0
+          fi
+
+          previous=$(git describe --tags --abbrev=0 --match 'v[0-9]*.[0-9]*.[0-9]*' "$SHA")
+
+          # Releasable = anything that is not data, docs, merge, submodule or CI.
+          releasable=$(git log --no-merges --format='%s' "${previous}..${SHA}" \
+            | grep -vE '^(data|docs)(\(|:|!)|^(chore|ci)\((submodule|ci|deps-dev)\)' || true)
+          if [ -z "$releasable" ]; then
+            echo "Only data/docs commits since ${previous}; nothing to release"; exit 0
+          fi
+
+          IFS=. read -r major minor patch <<< "${previous#v}"
+          tag="v${major}.${minor}.$((patch + 1))"
+
+          notes=$(mktemp)
+          {
+            echo "Automatic patch release. Results are comparable with ${previous} unless a Results comparability note says otherwise; a minor bump is tagged by hand."
+            echo
+            printf '%s\n' "$releasable" | sed 's/^/- /'
+            printf '\n**Since:** %s\n' "$previous"
+          } > "$notes"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git tag -a "$tag" -m "$tag" "$SHA"
+          git push origin "$tag"
+          gh release create "$tag" --verify-tag --title "$tag" --notes-file "$notes"
