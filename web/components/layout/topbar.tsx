@@ -41,7 +41,7 @@ export function Topbar({
           variant="ghost"
           size="icon"
           onClick={onMenuClick}
-          className="-ml-1 lg:hidden"
+          className="-ml-1 size-11 lg:hidden"
           aria-label="Open navigation menu"
         >
           <Menu className="size-5" />

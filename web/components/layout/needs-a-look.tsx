@@ -40,7 +40,13 @@ export function NeedsALook({
   onNavigate?: () => void;
   max?: number;
 }) {
-  const all = readAttention(tickers);
+  // Price events (stop, target, entry) are per-ticker news. Staleness is a
+  // standing state that, on a lagging day, covers the whole book — listing it
+  // per ticker inflated the count to 39 behind 3 visible rows. Events get the
+  // rows and the count; staleness gets one summary line.
+  const attention = readAttention(tickers);
+  const all = attention.filter((a) => a.kind !== "stale");
+  const staleCount = attention.length - all.length;
   const items = all.slice(0, max);
   const hidden = all.length - items.length;
 
@@ -54,10 +60,12 @@ export function NeedsALook({
       </div>
 
       {items.length === 0 ? (
-        <p className="mt-1.5 px-3 text-micro text-graphite">
-          Nothing waiting. Every briefing is current and no ticker has reached its
-          entry.
-        </p>
+        staleCount === 0 && (
+          <p className="mt-1.5 px-3 text-micro text-graphite">
+            Nothing waiting. Every briefing is current and no ticker has reached its
+            entry.
+          </p>
+        )
       ) : (
         <ul className="mt-1">
           {items.map((item) => {
@@ -67,7 +75,7 @@ export function NeedsALook({
                 <Link
                   href={`/${item.symbol}`}
                   onClick={onNavigate}
-                  className="group flex items-center gap-2.5 rounded px-3 py-1.5 transition-colors hover:bg-secondary"
+                  className="group flex items-center gap-2.5 rounded px-3 py-3 md:py-1.5 transition-colors hover:bg-secondary"
                 >
                   <span
                     className={cn("w-3 shrink-0 text-center text-mini leading-none", kind.tone)}
@@ -96,13 +104,27 @@ export function NeedsALook({
               <Link
                 href="/"
                 onClick={onNavigate}
-                className="text-mini text-graphite transition-colors hover:text-action"
+                className="inline-flex min-h-11 items-center text-mini text-graphite transition-colors hover:text-action md:min-h-0"
               >
                 {hidden} more in the screener →
               </Link>
             </li>
           )}
         </ul>
+      )}
+      {staleCount > 0 && (
+        <Link
+          href="/?stale=1"
+          onClick={onNavigate}
+          className="mx-3 mt-1 flex min-h-11 items-center gap-2.5 text-mini text-halt transition-colors hover:text-action md:min-h-0 md:py-1"
+        >
+          <span aria-hidden className="w-3 text-center">
+            °
+          </span>
+          <span>
+            <span className="num">{staleCount}</span> briefing{staleCount === 1 ? "" : "s"} overdue →
+          </span>
+        </Link>
       )}
     </div>
   );

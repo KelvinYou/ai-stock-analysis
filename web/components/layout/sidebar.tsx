@@ -129,23 +129,15 @@ export function Sidebar({
         </Section>
 
         <NeedsALook tickers={tickers} onNavigate={onClose} max={3} />
+
+        {/* Directly under the queue rather than pinned to the rail's foot, where
+            it sat below a tall empty gap. Least critical of the three, so it is
+            what gives way on a short window. */}
+        <div className="-mx-3 hidden border-t pt-1 [@media(min-height:800px)]:block">
+          <BookShape tickers={tickers} />
+        </div>
       </nav>
 
-      {/* Least critical of the three, so it is what gives way on a short
-          window — better than forcing the whole rail to scroll. */}
-      <div className="hidden shrink-0 border-t [@media(min-height:800px)]:block">
-        <BookShape tickers={tickers} />
-      </div>
-
-      <div className="shrink-0 border-t px-5 py-4">
-        <Link
-          href="/"
-          onClick={onClose}
-          className="text-micro text-graphite transition-colors hover:text-action"
-        >
-          Browse all {tickers.length} tickers →
-        </Link>
-      </div>
     </aside>
   );
 }

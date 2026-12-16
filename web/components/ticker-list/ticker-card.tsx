@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { SignalBadge } from "@/components/briefing/signal-badge";
 import { StarButton } from "@/components/ticker-list/star-button";
+import { readLevelEvent } from "@/lib/book";
+import { isStale } from "@/lib/screener";
 import { fmtCurrency, fmtSignedPercent } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { TickerSummary } from "@/lib/types";
@@ -10,6 +12,8 @@ const CONVICTION_MAX = 1;
 
 export function TickerCard({ t }: { t: TickerSummary; index?: number }) {
   const up = (t.priceChangePct ?? 0) >= 0;
+  const stopBreached =
+    readLevelEvent(t.signal, t.price, t.stopLoss, t.takeProfit1) === "stop";
   const conviction = t.conviction ?? 0;
   const halfWidthPct = (Math.min(Math.abs(conviction), CONVICTION_MAX) / CONVICTION_MAX) * 50;
 
@@ -40,7 +44,18 @@ export function TickerCard({ t }: { t: TickerSummary; index?: number }) {
         <div className="relative z-10 flex items-center gap-1">
           <StarButton symbol={t.symbol} />
           {t.signal ? (
-            <SignalBadge signal={t.signal} size="sm" />
+            <span className="inline-flex items-baseline gap-1.5">
+              <SignalBadge
+                signal={t.signal}
+                size="sm"
+                muted={stopBreached || isStale(t)}
+              />
+              {stopBreached ? (
+                <span className="text-mini font-medium text-bear">stop hit</span>
+              ) : (
+                isStale(t) && <span className="text-mini text-halt">stale</span>
+              )}
+            </span>
           ) : (
             <span className="inline-flex items-center rounded-full border px-2 py-0.5 text-mini font-medium text-graphite">
               Not briefed yet

@@ -124,6 +124,9 @@ export function TickerBrowser({ tickers }: { tickers: TickerSummary[] }) {
   const [actionableOnly, setActionableOnly] = useState(false);
   const [staleOnly, setStaleOnly] = useState(false);
   const [starredOnly, setStarredOnly] = useState(false);
+  // Most of the book is Hold on a normal day. Those rows are complete answers,
+  // but at 22 of 31 they bury the calls; fold them until asked for.
+  const [showNeutral, setShowNeutral] = useState(false);
   const [urlReady, setUrlReady] = useState(false);
 
   // The sidebar caps "My list" to keep the rail inside one viewport, so its
@@ -336,7 +339,15 @@ export function TickerBrowser({ tickers }: { tickers: TickerSummary[] }) {
     setSortDir(COLUMNS.find((c) => c.key === key)?.defaultDir ?? "desc");
   }
 
-  const shown = filtered.slice(0, visible);
+  // Folding only applies to the unfiltered browse: any filter is an explicit
+  // ask, and must never come back with rows silently missing.
+  const neutralCount = filtered.filter((t) => t.signal === "neutral").length;
+  const foldNeutral =
+    !showNeutral &&
+    !hasActiveFilters &&
+    neutralCount < filtered.length; // never fold the table down to nothing
+  const listed = foldNeutral ? filtered.filter((t) => t.signal !== "neutral") : filtered;
+  const shown = listed.slice(0, visible);
 
   return (
     <div className="space-y-4">
@@ -355,7 +366,7 @@ export function TickerBrowser({ tickers }: { tickers: TickerSummary[] }) {
                 setVisible(INITIAL_VISIBLE);
               }}
               placeholder="Symbol or name"
-              className="h-9 w-full rounded-md border bg-background px-3 text-sm transition-colors placeholder:text-graphite focus:border-action"
+              className="h-11 md:h-9 w-full rounded-md border bg-background px-3 text-sm transition-colors placeholder:text-graphite focus:border-action"
             />
             {search && (
               <button
@@ -391,7 +402,7 @@ export function TickerBrowser({ tickers }: { tickers: TickerSummary[] }) {
             id="sort-select"
             value={sortKey}
             onChange={(e) => handleSort(e.target.value as SortKey)}
-            className="h-9 rounded-md border bg-background px-2 text-xs transition-colors focus:border-action"
+            className="h-11 md:h-9 rounded-md border bg-background px-2 text-xs transition-colors focus:border-action"
           >
             {COLUMNS.map((c) => (
               <option key={c.key} value={c.key}>
@@ -402,7 +413,7 @@ export function TickerBrowser({ tickers }: { tickers: TickerSummary[] }) {
           <button
             type="button"
             onClick={() => setSortDir((d) => (d === "asc" ? "desc" : "asc"))}
-            className="h-9 rounded-md border bg-background px-2.5 text-xs text-graphite transition-colors hover:text-ink"
+            className="h-11 min-w-11 md:h-9 md:min-w-0 rounded-md border bg-background px-2.5 text-xs text-graphite transition-colors hover:text-ink"
             aria-label={`Sort direction: ${sortDir === "asc" ? "ascending" : "descending"}`}
           >
             {sortDir === "asc" ? "↑" : "↓"}
@@ -410,7 +421,7 @@ export function TickerBrowser({ tickers }: { tickers: TickerSummary[] }) {
           <div
             role="radiogroup"
             aria-label="View"
-            className="inline-flex h-9 items-center rounded-md border bg-background p-0.5"
+            className="inline-flex h-11 md:h-9 items-center rounded-md border bg-background p-0.5"
           >
             {(
               [
@@ -426,7 +437,7 @@ export function TickerBrowser({ tickers }: { tickers: TickerSummary[] }) {
                 aria-label={label}
                 onClick={() => setView(v)}
                 className={cn(
-                  "grid h-full w-8 place-items-center rounded transition-colors",
+                  "grid h-full w-10 md:w-8 place-items-center rounded transition-colors",
                   view === v ? "bg-muted text-ink" : "text-graphite hover:text-ink",
                 )}
               >
@@ -502,7 +513,7 @@ export function TickerBrowser({ tickers }: { tickers: TickerSummary[] }) {
           onClick={() => setMoreFilters((v) => !v)}
           aria-expanded={moreFilters}
           className={cn(
-            "ml-1 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-micro font-medium transition-colors",
+            "ml-1 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 min-h-11 md:min-h-0 md:px-2.5 text-micro font-medium transition-colors",
             moreFilters ? "border-ink text-ink" : "border-rule text-graphite hover:text-ink",
           )}
         >
@@ -561,6 +572,12 @@ export function TickerBrowser({ tickers }: { tickers: TickerSummary[] }) {
         <span className="text-xs text-graphite">
           Showing <span className="num text-ink">{shown.length}</span> of{" "}
           <span className="num text-ink">{filtered.length}</span> matching
+          {foldNeutral && neutralCount > 0 && (
+            <span>
+              {" "}
+              · <span className="num">{neutralCount}</span> Hold folded below
+            </span>
+          )}
           {filtered.length !== tickers.length && (
             <span>
               {" "}
@@ -590,7 +607,7 @@ export function TickerBrowser({ tickers }: { tickers: TickerSummary[] }) {
             <button
               type="button"
               onClick={reset}
-              className="mt-4 h-9 rounded-md border bg-background px-4 text-sm font-medium text-ink transition-colors hover:bg-muted"
+              className="mt-4 h-11 md:h-9 rounded-md border bg-background px-4 text-sm font-medium text-ink transition-colors hover:bg-muted"
             >
               Reset filters
             </button>
@@ -623,14 +640,27 @@ export function TickerBrowser({ tickers }: { tickers: TickerSummary[] }) {
               ))}
             </div>
           )}
-          {visible < filtered.length && (
+          {visible < listed.length && (
             <div className="flex justify-center pt-2">
               <button
                 type="button"
                 onClick={() => setVisible((v) => v + PAGE_SIZE)}
-                className="h-9 rounded-md border bg-background px-4 text-sm font-medium text-ink transition-colors hover:bg-muted"
+                className="h-11 rounded-md border bg-background px-4 text-sm font-medium text-ink transition-colors hover:bg-muted"
               >
-                Load {Math.min(PAGE_SIZE, filtered.length - visible)} more
+                Load {Math.min(PAGE_SIZE, listed.length - visible)} more
+              </button>
+            </div>
+          )}
+          {neutralCount > 0 && neutralCount < filtered.length && !hasActiveFilters && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                aria-expanded={showNeutral}
+                onClick={() => setShowNeutral((v) => !v)}
+                className="h-11 rounded-md border bg-background px-4 text-sm font-medium text-ink transition-colors hover:bg-muted"
+              >
+                {showNeutral ? "Fold" : "Show"} <span className="num">{neutralCount}</span> Hold
+                {neutralCount === 1 ? " ticker" : " tickers"}
               </button>
             </div>
           )}
@@ -670,7 +700,7 @@ function Chip({
       title={title}
       disabled={disabled}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-micro font-medium transition-colors",
+        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 min-h-11 md:min-h-0 md:px-2.5 text-micro font-medium transition-colors",
         // A chip is something you clicked, not something that went up — so the
         // active state is `action`, never a direction colour.
         active
@@ -699,7 +729,7 @@ function PillGroup<T extends string>({
     <div
       role="radiogroup"
       aria-label={label}
-      className="inline-flex h-9 items-center rounded-md border bg-background p-0.5"
+      className="inline-flex h-11 md:h-9 items-center rounded-md border bg-background p-0.5"
     >
       {options.map((o) => (
         <button

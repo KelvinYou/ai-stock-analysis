@@ -32,8 +32,39 @@ export function DataStatus({
   const haveData = new Set(tickers.map((t) => t.symbol));
   const notFetched = watchlist.filter((w) => !haveData.has(w.symbol));
 
+  // When every briefing is stale the per-card warning stops meaning anything —
+  // it is true of the whole book. Say it once, as the headline, with the gap.
+  const allStale = briefedTickers.length > 0 && briefedTickers.every(isStale);
+  const lagDays =
+    priceAsOf && briefingAsOf
+      ? Math.round((Date.parse(priceAsOf) - Date.parse(briefingAsOf)) / 86_400_000)
+      : null;
+
   return (
     <div className="space-y-3">
+      {allStale && (
+        <div role="status" className="border-l-2 border-halt bg-card px-4 py-3 text-sm">
+          <p>
+            <span className="font-semibold text-halt">Every briefing is stale.</span>{" "}
+            <span className="text-graphite">
+              The newest was written on{" "}
+              <span className="num text-ink">
+                {briefingAsOf ? fmtDateShort(briefingAsOf) : "—"}
+              </span>
+              ; prices run to{" "}
+              <span className="num text-ink">{priceAsOf ? fmtDateShort(priceAsOf) : "—"}</span>
+              {lagDays != null && lagDays > 0 && (
+                <>
+                  {" "}
+                  (<span className="num">{lagDays}</span> days later)
+                </>
+              )}
+              . Signals below are a record of past calls, not live ones. Rerun the
+              pipeline before acting.
+            </span>
+          </p>
+        </div>
+      )}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Stat
           label="Price data"
@@ -55,7 +86,8 @@ export function DataStatus({
           label={`Stale >${STALE_DAYS}d`}
           value={String(staleCount)}
           hint="Briefings the tape may have outrun"
-          tone={staleCount > 0 ? "warn" : undefined}
+          // Already the headline when it covers the whole book.
+          tone={staleCount > 0 && !allStale ? "warn" : undefined}
         />
       </div>
 

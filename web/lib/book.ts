@@ -70,6 +70,32 @@ export interface AttentionItem {
  * action today, an entry reached is an opportunity, a stale briefing is merely
  * overdue.
  */
+export type LevelEvent = "stop" | "target";
+
+/**
+ * Has price crossed a level the briefing itself quoted?
+ *
+ * Levels sit on opposite sides depending on which way the thesis runs, so a
+ * plain `price <= stop` would fire constantly on every short. A breached stop
+ * supersedes its own target. Shared by the rail, the screener and the ticker
+ * page so all three agree on when a call has been invalidated.
+ */
+export function readLevelEvent(
+  signal: Signal | null | undefined,
+  price: number | null | undefined,
+  stopLoss: number | null | undefined,
+  takeProfit1: number | null | undefined,
+): LevelEvent | null {
+  const dir = signalDirection(signal ?? null);
+  if (price == null || dir === "neutral") return null;
+  const breached =
+    stopLoss != null && (dir === "bull" ? price <= stopLoss : price >= stopLoss);
+  if (breached) return "stop";
+  const hit =
+    takeProfit1 != null && (dir === "bull" ? price >= takeProfit1 : price <= takeProfit1);
+  return hit ? "target" : null;
+}
+
 export function readAttention(tickers: TickerNavSummary[]): AttentionItem[] {
   const stops: AttentionItem[] = [];
   const targets: AttentionItem[] = [];
@@ -77,39 +103,25 @@ export function readAttention(tickers: TickerNavSummary[]): AttentionItem[] {
   const stale: AttentionItem[] = [];
 
   for (const t of tickers) {
-    const dir = signalDirection(t.signal);
     const price = t.price;
-
-    // Levels sit on opposite sides depending on which way the thesis runs, so a
-    // plain `price <= stop` would fire constantly on every short.
-    if (price != null && dir !== "neutral") {
-      const breached =
-        dir === "bull"
-          ? t.stopLoss != null && price <= t.stopLoss
-          : t.stopLoss != null && price >= t.stopLoss;
-      if (breached) {
-        stops.push({
-          symbol: t.symbol,
-          kind: "stop",
-          label: "stop breached",
-          value: fmtLevel(price),
-        });
-        continue; // A breached stop supersedes its own target.
-      }
-
-      const hit =
-        dir === "bull"
-          ? t.takeProfit1 != null && price >= t.takeProfit1
-          : t.takeProfit1 != null && price <= t.takeProfit1;
-      if (hit) {
-        targets.push({
-          symbol: t.symbol,
-          kind: "target",
-          label: "target hit",
-          value: fmtLevel(price),
-        });
-        continue;
-      }
+    const event = readLevelEvent(t.signal, price, t.stopLoss, t.takeProfit1);
+    if (event === "stop") {
+      stops.push({
+        symbol: t.symbol,
+        kind: "stop",
+        label: "stop breached",
+        value: fmtLevel(price!),
+      });
+      continue;
+    }
+    if (event === "target") {
+      targets.push({
+        symbol: t.symbol,
+        kind: "target",
+        label: "target hit",
+        value: fmtLevel(price!),
+      });
+      continue;
     }
 
     if (t.toEntryPct != null && t.toEntryPct >= 0) {

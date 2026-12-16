@@ -14,6 +14,7 @@ import {
   type SortDir,
   type SortKey,
 } from "@/lib/screener";
+import { readLevelEvent } from "@/lib/book";
 import { fmtAge, fmtNumber, fmtSignedPercent } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { TickerSummary } from "@/lib/types";
@@ -74,7 +75,7 @@ export function TickerTable({
   const router = useRouter();
 
   return (
-    <div className="overflow-x-auto rounded-lg border">
+    <div className="relative overflow-x-auto rounded-lg border">
       <table className="w-full border-collapse text-sm">
         <caption className="sr-only">
           Watchlist screener. Sort with a column header; open a briefing with the
@@ -133,7 +134,10 @@ export function TickerTable({
             const overbought = t.rsi14 != null && t.rsi14 >= RSI_OVERBOUGHT;
             const oversold = t.rsi14 != null && t.rsi14 <= RSI_OVERSOLD;
             const stale = isStale(t);
-            const atEntry = t.toEntryPct != null && t.toEntryPct >= 0;
+            const levelEvent = readLevelEvent(t.signal, t.price, t.stopLoss, t.takeProfit1);
+            const stopBreached = levelEvent === "stop";
+            const atEntry =
+              !stopBreached && t.toEntryPct != null && t.toEntryPct >= 0;
             const strongConviction =
               t.conviction != null && Math.abs(t.conviction) > CONVICTION_LEAN;
 
@@ -172,7 +176,31 @@ export function TickerTable({
 
                 <Td col="signal">
                   {t.signal ? (
-                    <SignalBadge signal={t.signal} size="sm" />
+                    // A call whose stop has been crossed, or that was formed on
+                    // an older tape, keeps its word but loses its hue — it is a
+                    // record of what was said, not a live reading.
+                    <span className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
+                      <SignalBadge
+                        signal={t.signal}
+                        size="sm"
+                        muted={stopBreached || stale}
+                      />
+                      {stopBreached ? (
+                        <span className="text-mini font-medium text-bear">
+                          stop hit
+                          <span className="sr-only">
+                            {" "}
+                            — price has crossed the briefing&apos;s own stop; the call is invalidated
+                          </span>
+                        </span>
+                      ) : (
+                        stale && (
+                          <span className="text-halt">
+                            <Marker reason="briefing is stale; rerun before acting on this signal" />
+                          </span>
+                        )
+                      )}
+                    </span>
                   ) : (
                     <span className="text-mini text-graphite">
                       Not briefed
@@ -190,7 +218,8 @@ export function TickerTable({
                     "num text-right tabular-nums",
                     // A lean inside ±CONVICTION_LEAN is not a call, so it stays
                     // graphite; past the band it earns its direction colour.
-                    !strongConviction
+                    // A stale or invalidated call keeps its number but not its hue.
+                    !strongConviction || stopBreached || stale
                       ? "text-graphite"
                       : (t.conviction ?? 0) > 0
                         ? "font-medium text-bull"

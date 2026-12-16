@@ -33,7 +33,7 @@ export default async function ScreenerPage() {
           </div>
           <Link
             href="/about"
-            className="text-xs text-graphite underline-offset-4 hover:text-action hover:underline"
+            className="inline-flex min-h-11 items-center text-xs text-graphite underline-offset-4 hover:text-action hover:underline md:min-h-0"
           >
             How the pipeline works →
           </Link>

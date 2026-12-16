@@ -44,10 +44,17 @@ export function SignalBadge({
   signal,
   confidence,
   size = "md",
+  muted = false,
   className,
 }: {
   signal: Signal;
   confidence?: Confidence;
+  /**
+   * The call no longer describes the tape (stale briefing or a breached
+   * stop). Direction keeps its glyph and word but drops its hue, so an old
+   * "Buy" stops reading as a live one. The caller states the reason.
+   */
+  muted?: boolean;
   size?: "sm" | "md" | "lg" | "xl";
   className?: string;
 }) {
@@ -60,7 +67,7 @@ export function SignalBadge({
           // not shout. Weight opens up only at the detail sizes.
           size === "sm" || size === "md" ? "font-medium" : "font-semibold",
           SIZE_CLS[size],
-          SIGNAL_CLS[signal],
+          muted ? "text-graphite" : SIGNAL_CLS[signal],
         )}
       >
         <span aria-hidden className="tracking-normal">

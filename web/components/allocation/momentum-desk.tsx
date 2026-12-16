@@ -29,6 +29,19 @@ export function MomentumDesk({data: original}: {data: MomentumDashboard}) {
   const momentumAligned = !!momentum && marketCurve.length > 0 && momentum.curve.length === marketCurve.length && momentum.curve.every((p,i)=>p.date===marketCurve[i].date);
   const chartData = context?.market.status === "available" ? context.market.curve.map((p,i) => ({...p,...Object.fromEntries(availableCurves.map(r => [r.ticker,r.curve[i].value])),...(momentumAligned && momentum ? {momentum:momentum.curve[i].value} : {})})) : [];
   const toggleSeries = (key:string) => setHiddenSeries(previous => previous.includes(key) ? previous.filter(k => k!==key) : [...previous,key]);
+  // A section with nothing to show used to render its own card restating the
+  // same reason — four copies of one delay sentence on a lagging day. Collect
+  // the unavailable sections instead and say each distinct reason once.
+  const unavailable: {title:string; reason:string}[] = [];
+  if (monthly.status === "unavailable") unavailable.push({title:"Monthly model basket", reason:monthly.reason});
+  if (preview.status === "unavailable") unavailable.push({title:"Daily ranking and entry boundary", reason:preview.reason});
+  if (!context) unavailable.push({title:"Recent moves and price anchors", reason:data.context?.status === "unavailable" ? data.context.reason : "Recent context was not recorded in this older snapshot."});
+  if (!context || context.market.status === "unavailable") unavailable.push({title:"Momentum vs market references", reason:context?.market.status === "unavailable" ? context.market.reason : "Matched reference data was not recorded."});
+  if (!context || context.cycle.status === "unavailable") unavailable.push({title:"This cycle · execution reference", reason:context?.cycle.status === "unavailable" ? context.cycle.reason : "Cycle evidence was not recorded."});
+  if (!context?.ranking_history.length) unavailable.push({title:"Rank history", reason:"Not enough aligned history is available."});
+  const hidden = new Set(unavailable.map(u => u.title));
+  const byReason = unavailable.reduce<Map<string,string[]>>((m,u) => m.set(u.reason,[...(m.get(u.reason) || []),u.title]), new Map());
+  const freshnessMessage = data.freshness?.message;
   return <div className="min-w-0 space-y-8">
     <header className="space-y-4 border-b pb-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -48,6 +61,7 @@ export function MomentumDesk({data: original}: {data: MomentumDashboard}) {
       <p role="status" className="text-micro text-graphite">{error || (lastChecked ? `Published snapshot checked ${lastChecked}. This does not download new market quotes.` : "Checks for a published snapshot every 60 seconds and when you return to this tab.")}</p>
     </header>
 
+    {!hidden.has("Monthly model basket") && (
     <SectionCard title="Monthly model basket" description={monthly.status === "available" ? `Decision close: ${monthly.as_of} · Model cycle: ${data.cycle_month}` : "Complete current prices are required."}>
       {monthly.status === "unavailable" ? <p role="status" className="text-sm text-graphite">{monthly.reason}</p> : <div className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-3">{selected.map(row => <div key={row.ticker} className="min-w-0 space-y-2">
@@ -60,7 +74,9 @@ export function MomentumDesk({data: original}: {data: MomentumDashboard}) {
         <p className="text-micro text-graphite">Model sleeve weights, not your holdings or an order list. Reconstructed from current-vintage adjusted prices; changing the universe requires separate validation.</p>
       </div>}
     </SectionCard>
+    )}
 
+    {!hidden.has("Daily ranking and entry boundary") && (
     <SectionCard title="Daily ranking and entry boundary" description={preview.status === "available" ? `${preview.as_of} · ${data.strategy.universe.length} stocks · third place defines the preview cutoff` : "The latest complete panel is unavailable."}>
       {preview.status === "unavailable" ? <p role="status" className="text-sm text-graphite">{preview.reason}</p> : <>
         <ScrollTable label="Daily momentum ranking"><thead><tr>{["Rank", "Stock", "12m momentum", "Vs #3 · pp", "Δ previous", "Δ month-end", "Monthly basket"].map(h => <Head key={h}>{h}</Head>)}</tr></thead><tbody>{preview.ranking.map((row,i) => {
@@ -71,14 +87,18 @@ export function MomentumDesk({data: original}: {data: MomentumDashboard}) {
         {context && <p className="mt-2 text-micro text-graphite">Rank references: previous session {context.previous_rank_date || "unavailable"}; month-end {context.monthly_rank_date || "unavailable"}. Preview-only weights would be one-third for the first three.</p>}
       </>}
     </SectionCard>
+    )}
 
+    {!hidden.has("Recent moves and price anchors") && (
     <SectionCard title="Recent moves and price anchors" description="Long-term momentum can remain positive during a sharp recent decline.">
       {!context ? <p className="text-sm text-graphite">{data.context?.status === "unavailable" ? data.context.reason : "Recent context was not recorded in this older snapshot."}</p> : <>
         <ScrollTable label="Recent price performance"><thead><tr>{["Stock", "Adj close · USD", "1 session", "1 month", "3 months", "Below 63-session high", "12m anchor · USD"].map(h => <Head key={h}>{h}</Head>)}</tr></thead><tbody>{context.stocks.map(s => <tr key={s.ticker} className="border-t"><th className="px-3 py-3 text-left font-medium text-ink">{s.ticker}</th><Cell>{price(s.close)}</Cell><Cell>{pct(s.returns.d1)}</Cell><Cell>{pct(s.returns.m1)}</Cell><Cell>{pct(s.returns.m3)}</Cell><Cell>{pct(s.drawdown_63)}</Cell><Cell><span>{price(s.lookback_close)}</span><span className="mt-1 block text-micro text-graphite">{s.lookback_date}</span></Cell></tr>)}</tbody></ScrollTable>
         <p className="mt-3 text-micro text-graphite">Adjusted USD closes as of {context.as_of}. 1 month starts {context.periods.m1.start || "unavailable"}; 3 months starts {context.periods.m3.start || "unavailable"}. — means insufficient evidence. Drawdown uses closing highs, not intraday highs. A change in the rolling 12m score is not a holding-period return.</p>
       </>}
     </SectionCard>
+    )}
 
+    {!hidden.has("Momentum vs market references") && (
     <SectionCard title="Momentum vs market references" description="Same dates and adjusted-price basis · all five lines are gross, before trading fees.">
       {!context || context.market.status === "unavailable" ? <p className="text-sm text-graphite">{context?.market.status === "unavailable" ? context.market.reason : "Matched reference data was not recorded."}</p> : <>
         <ScrollTable label="Market and equal weight returns"><thead><tr><Head>Reference</Head>{periods.map(([key,label]) => <Head key={key}>{label}</Head>)}</tr></thead><tbody>{[[context.market.label, context.market.returns], ...extraReferences.map(r => [r.label,r.returns]), [`Long hold · ${data.strategy.universe.length} stocks`, context.market.equal_weight_returns]].map(([label,values]) => <tr key={String(label)} className="border-t"><th className="px-3 py-3 text-left font-medium text-ink">{String(label)}</th>{periods.map(([key]) => <Cell key={key}>{pct((values as Record<PeriodKey, number | null>)[key])}</Cell>)}</tr>)}</tbody></ScrollTable>
@@ -91,7 +111,9 @@ export function MomentumDesk({data: original}: {data: MomentumDashboard}) {
         <p className="mt-2 text-micro text-graphite">Indexed to 100 at the three-month closing anchor. Momentum uses each historical month-end basket, executed at the next common-session adjusted open. All lines exclude trading fees, tax and FX; turnover costs can reduce Momentum more than buy-and-hold. This is a reconstruction under the current nine-stock universe, not your account return or validated alpha.</p>
       </>}
     </SectionCard>
+    )}
 
+    {!hidden.has("This cycle · execution reference") && (
     <SectionCard title="This cycle · execution reference" description="Reconstructed next-session-open comparison, not an authenticated trade or a historical backtest.">
       {!context || context.cycle.status === "unavailable" ? <p className="text-sm text-graphite">{context?.cycle.status === "unavailable" ? context.cycle.reason : "Cycle evidence was not recorded."}</p> : <>
         <p className="mb-3 text-sm text-graphite">Decision {context.cycle.decision_date}; adjusted open {context.cycle.start} → close {context.cycle.end}.</p>
@@ -99,10 +121,21 @@ export function MomentumDesk({data: original}: {data: MomentumDashboard}) {
         <p className="mt-3 text-micro text-graphite">Illustrative {context.cycle.cost_bps_per_side} bps per side on entry and hypothetical liquidation now, charged once each. Assumes fractional shares and full initial deployment. Excludes fixed fees, spreads beyond this assumption, taxes and FX. These are short-cycle observations, not evidence of alpha.</p>
       </>}
     </SectionCard>
+    )}
 
+    {!hidden.has("Rank history") && (
     <SectionCard title="Rank history" description="Month-end rankings rebuilt under the current universe; not prospectively sealed signals.">
       {!context?.ranking_history.length ? <p className="text-sm text-graphite">Not enough aligned history is available.</p> : <ScrollTable label="Monthly momentum rank history"><thead><tr><Head>Stock</Head>{context.ranking_history.map(h => <Head key={h.as_of}>{h.as_of}</Head>)}<Head>Current</Head></tr></thead><tbody>{context.stocks.map(s => <tr key={s.ticker} className="border-t"><th className="px-3 py-3 text-left font-medium text-ink">{s.ticker}</th>{context.ranking_history.map(h => {const r=h.ranking.find(r => r.ticker===s.ticker);return <Cell key={h.as_of}>{r ? `#${r.rank} · ${pct(r.score)}` : "—"}</Cell>;})}<Cell>{preview.status === "available" ? `#${preview.ranking.findIndex(r => r.ticker===s.ticker)+1}` : "—"}</Cell></tr>)}</tbody></ScrollTable>}
     </SectionCard>
+    )}
+
+    {unavailable.length > 0 && <SectionCard title="Waiting on data" description={`${unavailable.length} of 6 sections have nothing to show yet.`}>
+      <ul className="space-y-4">{[...byReason].map(([reason,titles]) => <li key={reason} className="space-y-1">
+        {/* The header already states the freshness delay; don't print it again. */}
+        <p className="text-sm text-ink">{reason === freshnessMessage ? "Hidden until the delayed price data above arrives." : reason}</p>
+        <p className="text-micro text-graphite">{titles.join(" · ")}</p>
+      </li>)}</ul>
+    </SectionCard>}
 
     <details className="rounded-lg border bg-card p-5"><summary className="min-h-11 cursor-pointer text-sm font-semibold text-ink">Data sources, coverage and strategy details</summary><div className="mt-4 space-y-5 text-sm text-graphite">
       <p className="break-words">Strategy <span className="num">{data.strategy.id}</span> · {data.strategy.universe.length} stocks: {data.strategy.universe.join(", ")}.</p>
