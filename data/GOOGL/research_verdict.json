@@ -2,22 +2,34 @@
   "ticker": "GOOGL",
   "judged_view": "neutral",
   "confidence": "medium",
-  "thesis": "The bear carries the case for waiting on a new purchase, because current negative FCF and rising debt are more directly observed than the projected investment payoff. This supports a neutral watch stance; it does not establish structural demand deterioration.",
-  "winning_side": "bear",
-  "strongest_counterexample": "Comparable revenue grew 24.65% and the latest operating margin exceeded its year-ago observation, so demand and operating earning power remain substantial while the market has repriced the stock.",
+  "thesis": "Both cases depend on the same open question: does the $195-205B 2026 capex, signaled to rise significantly in 2027, earn its cost of capital? Both advocates concede that return is unknown. The operating evidence is strong: revenue +25% to $127.6B, Cloud +103% at a 36.2% margin, ~$561B backlog. But it sits against free cash flow of -$5.9B in Q2 and -$9.1B in Q3, debt up ~$29B to $141.9B, a Search/ad miss, a confirmed technical downtrend and sell-side revisions still being cut. Cheapness cannot be verified: margins are null in Layer-1 data, the dated valuation is unavailable, and the 17.45 forward P/E is provider-declared. So neither a buy nor a sell is earned until capex returns or price confirmation show up.",
+  "winning_side": "neither",
+  "strongest_counterexample": "The bull's operating evidence is observed, not inferred. Cloud, the segment that most directly monetizes the capex, doubled revenue and widened its operating margin by 12.5 points in the same quarter capex peaked. ~$309B of contracted backlog falls due within 24 months. Leverage stays low (~0.37x debt-to-equity) even after removing all mark-to-market equity gains. A 25%-growth company at ~17x forward earnings, 34% below its high, with 53 Buy and 0 Sell ratings, is the usual setup where waiting for confirmation costs the bulk of the re-rating. The bear's main quantitative rebuttal (~$112B Cloud operating income vs ~$500B capex) compares one segment's profit with company-wide capex whose segment split is unknown. It overstates the mismatch.",
   "invalidation_conditions": [
-    "Reconsider toward buy after two consecutive reported quarters of positive FCF with total debt no higher than the current observation.",
-    "Reconsider toward sell after two consecutive reported quarters of revenue decline and operating margin below the current reported level."
+    "Bullish invalidation of the neutral ruling: GOOGL closes above 300-305 (reclaiming the SMA-50 zone, currently 304.86) and holds there for 5+ sessions, while sell-side target revisions turn net upward.",
+    "Bullish invalidation: quarterly free cash flow turns positive again, or Google Cloud operating margin stays at or above 36% while Cloud revenue growth stays above 80% YoY in the next reported quarter (Q4 2026).",
+    "Bearish invalidation: GOOGL closes below the 262.07 52-week low on above-average volume and fails to reclaim it within 5 sessions.",
+    "Bearish invalidation: free cash flow worse than -$9.1B in Q4 2026 together with Search revenue growth below 10% YoY, or 2027 capex guidance confirmed above $300B without a matching rise in Cloud backlog.",
+    "Bearish invalidation: the D.C. Circuit upholds or extends remedies to include a ban on default-status payments, or the EU imposes periodic DMA penalties after the January 2027 compliance deadline.",
+    "Bearish invalidation: Google Cloud revenue growth falls below 50% YoY or its operating margin falls below 30% in any of the next two quarters."
   ],
   "evidence_gaps": [
-    "Cash returns and financing needs of the investment program.",
-    "Authenticated valuation after separating non-operating investment effects.",
-    "Complete debt maturity and interest-coverage context."
+    "Consolidated revenue and margin fields are null in Layer-1 financials, so the operating margin trend and the size of the coming depreciation drag cannot be measured from tool data.",
+    "The deterministic dated valuation is unavailable (trailing EPS share basis, P/E and market cap not computed); both P/E figures are provider-declared only.",
+    "No segment split of capex, so no data links Cloud operating income to the capex that actually supports Cloud.",
+    "No timing or margin profile for converting the ~$561B backlog beyond 'just over 55% within 24 months'.",
+    "Confirmed 2027 capex guidance is missing; the >$300B figure comes from a single report (AIWeekly).",
+    "The size of Google's Discovery Loop stake is unknown.",
+    "No social sentiment data (null) and no FX impact assessment (null); the dollar-strength claim is not quantified in the typed reports."
   ],
   "decisive_factors": [
-    "Two consecutive negative quarterly FCF observations.",
-    "Debt increased across the supplied history.",
-    "No confirmed price repair or authenticated valuation discount."
+    "Both sides concede the return on 2026-27 AI capex is unknown, and that unknown is what both cases rest on.",
+    "Observed cash deterioration: free cash flow fell from +$24.5B a quarter to -$9.1B and debt rose ~$29B in one quarter, against observed operating strength (revenue +25%, Cloud +103% at a 36.2% margin).",
+    "Valuation cannot be verified: margins are null and the deterministic valuation is unavailable, so the bull's '17x is cheap' rests on provider-declared numbers.",
+    "The bull's 'bad news is priced in' claim is unsupported. Signaled negatives (2027 hikes, higher 2027 capex, D.C. Circuit ruling, Jan-2027 EU deadline) have not yet happened, and revisions are still being cut.",
+    "The bull's defined-risk entry is weak. The 262.07 stop sits $6.78 below the close, less than one ATR-14 of $10.38.",
+    "The bear's ~$112B vs ~$500B comparison is an inference that sets segment profit against total capex, so it does not prove capex is value-destroying.",
+    "Analyst signals split: fundamentals buy, macro neutral, sentiment neutral, technical sell. Neither side's evidence overrides that split."
   ],
   "pipeline_mode": "in-session"
 }

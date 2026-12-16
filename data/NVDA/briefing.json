@@ -1,73 +1,99 @@
 {
   "ticker": "NVDA",
-  "date": "2026-11-18",
-  "data_as_of": "2026-11-17",
-  "overall_signal": "neutral",
+  "date": "2026-12-14",
+  "data_as_of": "2026-12-11",
+  "overall_signal": "sell",
   "conviction": {
-    "score": 0.0,
-    "signal_convergence": 0.3077,
-    "explanation": "Zero directional conviction: mixed evidence or material underwriting gaps support the independent neutral judgment. Positive operating or trend evidence is acknowledged, but the debate does not establish a current directional edge. This is abstention, not a calibrated probability or a claim that risks cancel quantitatively."
+    "score": -0.35,
+    "signal_convergence": 0.8182,
+    "explanation": "Follows the research manager's sell ruling (low confidence, bear side won); no departure. Three of four desks signal sell at medium confidence (technical, sentiment, macro); only fundamentals is buy, and at low confidence because Layer-1 statements are 134 days stale and same-basis valuation is unavailable. Conviction is moderate rather than high because the strongest disconfirming evidence is substantial: web-sourced Q3 FY2027 revenue of $115.8B (+103% y/y) beat NVIDIA's own $108B guide, Q4 is guided to $130.0B +/-3% excluding China data center compute, reported debt/equity is ~0.17x, and the stock re-rated +31.5% in one day on 2026-11-23, so a single favourable cash-flow or governance print could reverse the move. The sell rests on the observed cash gap (FCF/NI ~83% to ~36%), disclosed customer guarantees of up to $164.5B (~70% of book equity), ineffective internal controls with an open CEO investigation, a confirmed downtrend and a tightening Fed against a 2.32-beta stock. The self-funded-demand and peak-earnings claims are inferences, not quantified facts."
   },
-  "executive_summary": "Neutral: the November 17 official release reports October-quarter revenue of $115.844B, up 103%, while the November 17 tape remains below all principal averages with RSI 16.31 and elevated selling volume. The latest official quarter supersedes July provider data for current operating interpretation; it must not be spliced into that older quarter or annualized into a P/E. Management guides another revenue increase but lower gross margin, from 74.8% to 71\u201372%.\n\nInference: strong demand preserves the operating thesis, while the governance outcome, margin step-down and absent price repair prevent an immediate purchase case. I agree with the neutral research judgment: the strongest counterexample to waiting is the delivered growth and higher revenue guidance, but those do not resolve the entry objections. Extremely oversold conditions also make an aggressive negative thesis fragile.",
-  "bull_case": "The latest official quarter shows strong delivered revenue growth and profitability, directly contradicting an already-collapsed-demand thesis. Conditional upside remains if governance, margin guidance or the price trend improves; the bull does not claim those conditions are complete.",
-  "bear_case": "Strong revenue does not resolve the guided margin decline, governance uncertainty, absent authenticated valuation or high-volume downtrend. The prerequisites in the narrowed bullish case have not been observed.",
+  "executive_summary": "Signal: sell, moderate-to-low conviction. NVDA closed at $127.53 on 2026-12-11, 47.5% below its 52-week high and 2.95% above the $123.88 low. Observed evidence splits sharply. Reported growth is extraordinary: Layer-1 quarterly net income rose from $26.42B (2025-07) to $59.69B (2026-07), and web-sourced Q3 FY2027 results show $115.8B revenue (+103% y/y) with a $130.0B Q4 guide. But cash has not kept pace. Layer-1 free cash flow fell from $48.59B to $21.40B while net income held flat (FCF/NI ~83% to ~36%), reported debt tripled to $38.35B, and the 2026-08-26 10-Q disclosed customer guarantees, credit support and leases (up to $164.5B per The Information, ~70% of book equity) that reverse the 10-K's no-financing statement.\n\nGovernance and process risk sit on top of the cash question. NVIDIA filed an NT 10-Q, then filed the 10-Q on 2026-12-09 with no restatement but internal controls still ineffective; the board investigation into reinstated CEO Jensen Huang's Megaspeed-linked relationship and possible export-control violations remains open, with SEC, DOJ, Commerce and state inquiries listed and a 2026-12-17 committee hearing pending. The one dated test of the customer-financing loop, Nscale's Monarch ramp-down after a delayed NVIDIA backstop, went against the bull case. Technicals confirm a downtrend (price below SMA-20/50/200, MACD below signal, no capitulation volume), and macro is restrictive (fed funds 4.14% after the 2026-12-09 hike, ~two more hikes signalled for 2027, CPI 3.73% y/y, DXY near a 21-month high).\n\nInference: the low provider multiples (13.7x trailing, 7.7x forward, unauthenticated) cannot be treated as a margin of safety until a post-2026-07 quarter shows cash conversion recovering. The thesis is to wait for decisive data rather than accumulate ahead of it. It is sell, not strong sell, because reported growth and balance-sheet leverage are genuinely strong and ~77% of analysts still rate Buy, which leaves meaningful sharp-rebound risk. Key evidence gaps: no Q3 FY2027 cash-flow statement in the data, no quantified share of credit-assisted revenue, no authenticated same-basis valuation, and no social sentiment data.",
+  "bull_case": "Reported earnings power has outrun the price. Layer-1 net income roughly 2.3x year on year; web-sourced Q3 FY2027 revenue $115.8B (+103% y/y), Data Center $107.6B, gross margin ~74.8%, and a beat of the $108B guide; Q4 guided to $130.0B +/-3% with no China data center compute assumed. Reported debt/equity is ~0.17x and equity grew from $100.13B to $228.98B over four quarters. The 10-Q attributes the FCF drop to extended payment terms for investment-grade customers, which could be a timing effect. Morgan Stanley projects ~$1.6T of 2027 hyperscaler capex, up from ~$1T. The stock has already absorbed a 47.5% drawdown and a ~38% semiconductor ETF crash, the average sell-side target (~$237) remains well above the last close, and the 2026-11-23 +31.5% session shows how quickly it can re-rate on good news. Caveats: provider multiples and market cap are unauthenticated, Q3 figures are web-sourced, and the durability view is an inference.",
+  "bear_case": "Earnings are not yet backed by cash and may be partly financed by NVIDIA itself. FCF fell to $21.40B (~36% of net income) while debt tripled to $38.35B; the 10-Q says extended payment terms will continue to affect operating cash flow timing. Disclosed customer guarantees and commitments total up to $164.5B (~70% of book equity; BloombergNEF tallies $228B+), alongside $390B of supply/capacity commitments the company may be unable to reduce. Contingent guarantees become payable in a demand downturn, so the exposure is correlated with the risk it is meant to offset; Nscale's Monarch ramp-down after a delayed NVIDIA backstop is the one dated test of that loop. Internal controls are ineffective, the audit committee withdrew reliance on prior control assessments, and the CEO investigation and federal/state inquiries are open. Export controls widened on 2026-11-16 to five more countries and the H200 China channel is reportedly halted. Technicals and macro are both hostile to a 2.32-beta stock. Caveats: the share of credit-assisted revenue is not quantified anywhere, and the peak-earnings and ~4% like-for-like Q4 growth figures are bear inferences.",
   "key_uncertainties": [
-    "Cause and durability of the guided gross-margin decline.",
-    "Governance outcome and any lasting customer or regulatory effects.",
-    "Authenticated same-basis valuation and confirmed price repair."
+    "Invalidation: the cash-flow statement for the quarter ended 2026-10-25 (or the next quarter) shows free cash flow at or above 70% of net income, reversing the drop to ~36% in the 2026-07 quarter. No post-2026-07 cash-flow data is in the evidence.",
+    "Invalidation: Q4 FY2027 reported revenue at or above the $130.0B guide midpoint with operating cash flow growing faster than net income in the same quarter.",
+    "Invalidation: the board investigation into the CEO's Megaspeed-linked relationship closes with no finding of export-control violations, and the next periodic filing reports the material weaknesses remediated. Scope and timing of the investigation and the SEC/DOJ/Commerce/state inquiries are unavailable.",
+    "Invalidation: Nscale secures Monarch project financing by 2027-03-31 without any NVIDIA guarantee or credit-support payment being called, and no other customer build-out discloses a financing-related pause.",
+    "Invalidation: disclosed guarantees and commitments in the next 10-Q/10-K stay at or below ~$164.5B with no guarantee drawn. The credit quality of the counterparties behind these commitments is unknown.",
+    "Invalidation: two consecutive daily closes above the 138.81 resistance, followed by a reclaim of the SMA-20 (145.56 at analysis date) on volume above the 20-day average.",
+    "Share of revenue that is credit-assisted or tied to NVIDIA guarantees is not quantified in any source; the self-funded-demand claim remains an inference.",
+    "Reliability of web-sourced Q3 FY2027 figures produced while internal control over financial reporting was ineffective; authenticated same-basis valuation (EPS basis, market cap, P/E) is unavailable.",
+    "Contribution of the extra week to the $130.0B Q4 guide, and therefore like-for-like sequential growth (the ~4% figure is the bear's inference).",
+    "Effect of the 2026-11-16 BIS rule, the reported H200 China halt and the proposed SAFE Chips Act on non-China revenue and inventory.",
+    "Whether the remaining ~77% Buy ratings turn into downgrades, or the drawdown has already captured capitulation; social sentiment data was unavailable."
   ],
   "catalysts_upcoming": [
-    "Conditional reassessment trigger: Reconsider toward buy if governance findings resolve the principal uncertainty and the next reported quarter delivers revenue within guidance without an additional guided gross-margin reduction.",
-    "Conditional reassessment trigger: Reconsider toward sell if the next reported revenue falls below the guided range and management attributes the shortfall to lost customer demand."
+    "2026-12-17 committee hearing involving Commerce: if testimony or disclosures point to export-control violations or new enforcement, bearish; if it passes without new findings, removes one overhang.",
+    "Board investigation outcome (no date in evidence): a closure with no violation finding plus remediation of material weaknesses would weaken the bear thesis; adverse findings or renewed leadership change would strengthen it.",
+    "2027-01-13 December CPI release and 2027-01-26/27 FOMC: a hotter core print or hawkish guidance adds rate pressure on the 2.32-beta stock; a pause signal would ease the macro headwind.",
+    "Nscale Monarch financing (company expects Q1 2027): financing secured without an NVIDIA guarantee being called would ease customer-funding concerns; further delay or other customers pausing build-outs would confirm financing-loop stress.",
+    "Next earnings report / Q4 FY2027 results and cash-flow statement (date not in evidence): FCF at or above 70% of net income and revenue at or above $130.0B would invalidate the sell; continued weak conversion or guarantee growth would confirm it.",
+    "Technical trigger: a daily close below the $123.88 52-week low would push price outside the observed range and extend the downtrend; two closes above 138.81 and a reclaim of SMA-20 on above-average volume would be the first stabilisation signal.",
+    "Sell-side rating changes: conversion of target cuts into rating downgrades would add pressure; stabilisation of targets around the ~$237 average would support the contrarian case."
   ],
   "risk_assessment": {
     "correlation_notes": [
-      "High beta (2.25) \u2014 price may amplify broad-market moves.",
+      "High beta (2.32) \u2014 price may amplify broad-market moves.",
       "Sector: Technology \u2014 use sector-specific catalysts and risks in the thesis."
     ],
-    "max_drawdown_scenario": "Historical max drawdown: 66.3% over available price history. Projected worst case (2-sigma): ~86.9% from current $155.46.",
-    "risk_reward_ratio": null
+    "max_drawdown_scenario": "Historical max drawdown: 66.3% over available price history. Projected worst case (2-sigma): ~168.1% from current $127.53.",
+    "risk_reward_ratio": "N/A (bearish signal)"
   },
   "action_plan": {
     "entry_limit": null,
-    "entry_rationale": null,
-    "stop_loss": null,
-    "stop_rationale": null,
-    "take_profit_1": null,
-    "take_profit_2": null,
-    "target_rationale": null,
+    "entry_rationale": "Bearish signal \u2014 do not initiate new long positions.",
+    "stop_loss": 150.05,
+    "stop_rationale": "Thesis invalidated if price breaks above $150.05.",
+    "take_profit_1": 127.53,
+    "take_profit_2": 123.88,
+    "target_rationale": "Primary: reduce/exit at/near current $127.53. Next downside watch: $123.88 (nearest support).",
     "horizon": "swing (2-8 weeks)",
-    "note": "Signal too mixed for precise levels (conviction +0.00, convergence 0.31). Wait for a clearer setup."
+    "note": null
   },
   "research_verdict": {
     "ticker": "NVDA",
-    "judged_view": "neutral",
+    "judged_view": "sell",
     "confidence": "low",
-    "thesis": "The bear narrowly carries the immediate-entry objection: the bull ultimately conditions purchase on events not yet observed. Strong latest demand prevents treating the selloff as proof of a broken operating franchise, so the ruling is neutral rather than a fundamental sell.",
+    "thesis": "NVDA's reported earnings are not yet supported by cash: Layer-1 free cash flow fell from $48.59B to $21.40B (FCF/NI ~83% to ~36%) while net income held at ~$59.7B and reported debt tripled to $38.35B, and the 10-Q discloses customer guarantees, credit support and leases (up to $164.5B per The Information, ~70% of book equity) that reverse the 10-K's no-financing statement. Until a post-2026-07 quarter shows cash conversion recovering, the low earnings multiple cannot be treated as a margin of safety. The bull's own valuation repair divides an unauthenticated provider market cap by the net-income line under dispute, so it does not answer this. With an open board investigation into the CEO, ineffective internal controls, a confirmed technical downtrend the bull conceded, and a tightening Fed against a 2.32-beta stock, waiting for the decisive data has a better risk-adjusted case than buying ahead of it. The ruling is sell, not strong sell, because reported growth and balance-sheet leverage are genuinely strong.",
     "winning_side": "bear",
-    "strongest_counterexample": "Official quarterly revenue grew 103% and management guided another increase; this is direct evidence that customers have not abandoned the franchise despite the governance shock.",
+    "strongest_counterexample": "Every observed number the bear disputes points the other way. Q3 FY2027 revenue was reported at $115.8B (+103% y/y), a beat against NVIDIA's own $108B guide, and Q4 is guided to $130.0B +/-3% without any China data center revenue. Layer-1 net income has risen in every quarter in the history, equity more than doubled to $228.98B, and reported debt/equity is ~0.17x. The 10-Q attributes the cash shortfall to extended payment terms for investment-grade customers, which is a timing effect and not evidence of failing demand. The guarantees are contingent and multi-year, and no guarantee has been shown to be called. Nscale is one campus that expects financing in Q1 2027. Even with a 30% earnings cut, annualized Layer-1 net income gives about 18x the provider market cap after a 47.5% drawdown. About 77% of analysts still rate Buy, the average target is ~$237, and the stock rose 31.5% in one day on 2026-11-23, so a single favourable governance or cash-flow print could re-rate it sharply. The bear's peak-earnings and self-funded-demand claims are inferences: no source in the evidence quantifies credit-assisted revenue.",
     "invalidation_conditions": [
-      "Reconsider toward buy if governance findings resolve the principal uncertainty and the next reported quarter delivers revenue within guidance without an additional guided gross-margin reduction.",
-      "Reconsider toward sell if the next reported revenue falls below the guided range and management attributes the shortfall to lost customer demand."
+      "The cash-flow statement for the quarter ended 2026-10-25 (or the next quarter) shows free cash flow at or above 70% of net income, reversing the drop to ~36% seen in the 2026-07 quarter",
+      "Q4 FY2027 reported revenue at or above the $130.0B guide midpoint, with operating cash flow growing faster than net income in the same quarter",
+      "The board investigation into the CEO's Megaspeed-linked relationship closes with no finding of export-control violations, and the next periodic filing reports the material weaknesses remediated",
+      "Nscale secures Monarch project financing by 2027-03-31 without any NVIDIA guarantee or credit-support payment being called, and no other customer build-out discloses a financing-related pause",
+      "Disclosed guarantees and commitments in the next 10-Q/10-K stay at or below the ~$164.5B level reported for the July quarter, with no guarantee drawn",
+      "Two consecutive daily closes above the 138.81 resistance, followed by a reclaim of the SMA-20 (145.56 at analysis date) on volume above the 20-day average"
     ],
     "evidence_gaps": [
-      "Cause and durability of the guided gross-margin decline.",
-      "Governance outcome and any lasting customer or regulatory effects.",
-      "Authenticated same-basis valuation and confirmed price repair."
+      "No cash-flow statement for any quarter after 2026-07: Layer-1 data is 134 days stale, and Q3 FY2027 operating cash flow and FCF are not in the evidence",
+      "How much revenue is credit-assisted or tied to NVIDIA guarantees, and the credit quality of the counterparties behind the up to $164.5B (BloombergNEF: $228B+) of commitments, is not quantified anywhere",
+      "There is no authenticated same-basis valuation: EPS share basis, market cap and P/E are unavailable, so every multiple both sides cite (13.7x, 12.8x, 18x, 36x FCF) rests on unauthenticated provider metadata",
+      "Q3 FY2027 revenue, net income and gross margin are web-sourced only and missing from Layer-1 data",
+      "No source gives the extra week's actual contribution to the $130.0B Q4 guide; the ~4% like-for-like growth figure is the bear's inference",
+      "No scope or expected timing for the board investigation or the SEC/DOJ/Commerce/state inquiries, and no quantified exposure from them",
+      "No quantified effect of the 2026-11-16 BIS rule (five additional countries) or the reported H200 China halt on non-China revenue and inventory",
+      "No social sentiment data was available (social_sentiment null)"
     ],
     "decisive_factors": [
-      "Latest observed operating strength conflicts with a confirmed technical decline.",
-      "The guided 74.8% to 71\u201372% gross-margin step-down is unresolved.",
-      "The bullish round-two confirmation requirements are explicitly unmet."
+      "FCF fell to $21.40B (~36% of net income) from $48.59B while net income was flat, and the 10-Q says extended payment terms will continue to affect operating cash flow timing",
+      "The 10-Q's disclosure of customer guarantees, credit support and leases, which reverses the 10-K's 'We have not entered into any financing arrangements'; up to $164.5B, ~70% of book equity",
+      "The bull's valuation repair depends on the unauthenticated provider market cap and the disputed net-income line, so the margin-of-safety claim is not independently supported",
+      "Internal control over financial reporting is ineffective and the audit committee withdrew reliance on prior control assessments, which weakens confidence in the web-sourced new-quarter figures",
+      "The one dated test of the financing loop (Nscale Monarch ramp-down after a delayed NVIDIA backstop) went against the bull",
+      "Three of four analyst reports (technical, sentiment, macro) signal sell at medium confidence; only fundamentals is buy, at low confidence, and the bull conceded the downtrend and the too-close stop",
+      "Both sides named Q4 cash-flow data and the investigation outcome as the decisive checks, and neither has resolved, which favours waiting over accumulating"
     ]
   },
   "agent_signal_breakdown": {
     "fundamentals": "buy",
-    "sentiment": "neutral",
+    "sentiment": "sell",
     "technical": "sell",
-    "macro": "neutral"
+    "macro": "sell"
   },
-  "synthesized_signal": "neutral",
+  "synthesized_signal": "sell",
   "signal_gate_reasons": [],
   "pipeline_mode": "in-session"
 }

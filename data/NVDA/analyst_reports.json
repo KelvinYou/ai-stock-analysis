@@ -1,68 +1,95 @@
 {
   "fundamentals": {
     "signal": "buy",
-    "confidence": "medium",
-    "pe_assessment": "Same-basis P/E is unavailable: the pipeline has no common share-basis trailing EPS. Provider trailing 19.73x and forward 9.79x are unauthenticated and use an older financial snapshot; neither proves cheapness. Do not annualize the latest quarter.",
-    "margin_analysis": "Official Nov17 release for Oct25 quarter reports gross margin 74.8%; Q4 guide is 71\u201372%. Inference: demand remains strong, but the guided margin step-down needs explanation. Source: https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx",
-    "debt_analysis": "Frozen provider July31 debt $38.351B/equity $228.984B is 110 days old and is superseded for current balance-sheet interpretation by the official Oct25 release: long-term debt $32.371B and equity $266.666B. Long-term debt is a partial category; cash and marketable debt securities are separate from equity investments.",
-    "growth_outlook": "Official Oct25-quarter revenue $115.844B grew 103% YoY; GAAP EPS $2.70. Q4 revenue guide $130B +/-3% includes an extra week and assumes no China Data Center compute revenue. Source: same Nov17 release; guidance is management expectation, not delivered revenue.",
+    "confidence": "low",
+    "pe_assessment": "Provider current metadata (get_ticker_info, captured 2026-12-12) shows trailing P/E 13.70, forward P/E 7.66 and market cap $3.06T at a last close of $127.53 (2026-12-11), 47.5% below the 52-week high. The deterministic same-basis valuation is unavailable (readiness gaps: trailing_eps_with_common_share_basis_unavailable, pe_unavailable, market_cap_unavailable), so these provider multiples are not independently authenticated and no P/E is recomputed here. Inference: a mid-teens trailing multiple for a company whose quarterly net income roughly doubled year on year implies the market is pricing a sharp earnings reversal, governance discount or both.",
+    "margin_analysis": "Revenue and margins are null in the Layer-1 data, so margins cannot be assessed from tool values. Observed quarterly net income: $26.42B (period ending 2025-07), $31.91B (2025-10), $42.96B (2026-01), $58.32B (2026-04), $59.69B (2026-07). Post-cutoff web evidence (not in Layer-1 data): Q3 FY2027 (quarter ended 2026-10-25, reported 2026-11-17) GAAP net income $65.3B, diluted EPS $2.70, GAAP gross margin reported at ~74.8% (NVIDIA Q3 FY2027 release via streetinsider.com / guru3d.com). Cash conversion is the concern: free cash flow fell from $48.59B (2026-04 quarter) to $21.40B (2026-07 quarter) while net income was flat, i.e. FCF/NI dropped from ~83% to ~36%. The 2026-08-26 10-Q (MD&A) states that financing arrangements with investment-grade customers, including extended payment terms under large multi-quarter agreements, 'will continue to affect the timing of our operating cash flows' (inference: this likely explains much of the drop).",
+    "debt_analysis": "Reported total debt (debt_scope=reported_total) rose from $10.6B (2025-07) and $12.35B (2026-04) to $38.35B (2026-07), against total equity of $228.98B, so debt/equity is ~0.17 and the balance sheet remains strong on reported values. Off-balance-sheet exposure is the larger issue: the 2026-08-26 10-Q (Financial Statements, 'Additional Commitments and Guarantees'; Risk Factors) discloses financial guarantees, credit support, financing arrangements and data center leases supporting customers' AI buildouts, and notes that the 10-K (filed 2026-02-25) had said 'We have not entered into any financing arrangements.' The Information's analysis of the July-quarter filing totals up to $164.5B of guarantees and commitments (largest single item up to ~$105B for the SB Energy/OpenAI Ohio lease), per thenextweb.com and fourweekmba.com; BloombergNEF's broader tally is over $228B. A separate WSJ-reported ~$250B Ohio financing guarantee was only under discussion, not a disclosed commitment (tomshardware.com). Inference: contingent commitments of this size are roughly 70% of book equity and carry counterparty risk.",
+    "growth_outlook": "Deterministic growth is unavailable (readiness gap: comparable_year_ago_period_unavailable; revenue null). Observed net income for the period ending 2026-07 ($59.69B) vs 2025-07 ($26.42B) is about 2.3x (inference from tool values, not the calculated growth field). The statement is 134 days old; the latest quarter is missing from Layer-1 data. Post-cutoff web evidence: Q3 FY2027 revenue $115.8B (+20% q/q, +103% y/y), Data Center $107.6B (+110% y/y), beat its own $108B guidance; Q4 guide $130.0B +/-3% with no China data center compute assumed and an extra week (NVIDIA release via streetinsider.com, guru3d.com). The demand-side risk is customer financing: Nscale began a managed ramp-down of its Anthropic-linked Monarch campus in West Virginia on 2026-12-09 pending project financing it expects in Q1 2027, after delays in talks over an NVIDIA credit backstop (techcrunch.com 2026-12-10, constructiondive.com, stockanalysis.com).",
     "key_risks": [
-      "Guided gross margin decline from 74.8% to 71\u201372%; current same-basis valuation unavailable.",
-      "Management identifies competition and demand/capacity estimation risks: 10-Q filed 2026-05-20 Risk Factors and 10-K filed 2026-02-25 Risk Factors. These are management statements.",
-      "Provider financials remain July31 despite fresh capture, so they do not fully represent the newly reported quarter."
+      "Governance and internal control: NVIDIA filed an NT 10-Q on 2026-12-04 for the quarter ended 2026-10-25, citing a board investigation (opened 2026-11-08) into Jen-Hsun Huang's relationship with a former Megaspeed International executive and possible export-control violations, and material weaknesses in internal control over financial reporting; the audit committee said it could no longer rely on management's prior control assessment or PwC's controls report (247wallst.com 2026-12-05; cfodive.com; letsdatascience.com). The 10-Q was filed on 2026-12-09 within the extension, with no restatement but controls still ineffective, and lists SEC, DOJ, Commerce and state inquiries (fourweekmba.com; unite.ai; letsdatascience.com). Leadership whiplash: Jensen Huang resigned as CEO on 2026-11-12 (Fortune; Q3 FY2027 results on 2026-11-17 were reported under interim CEO Colette Kress) and was reinstated by the board on 2026-11-23, reportedly under pressure from President Trump. Shares rose ~31.5% that day, then gave back about 40% of the gain by 2026-11-25 (aljazeera.com 2026-11-24; morningstar.com/MarketWatch 2026-11-25). Inference: the board investigation into the reinstated CEO's own conduct is still open, which increases key-person and tone-at-the-top risk; congressional hearings with Huang are being scheduled (aljazeera.com; fool.com 2026-11-24).",
+      "Contingent customer-financing exposure: guarantees and commitments of up to $164.5B as of the July quarter (The Information via thenextweb.com), against $228.98B book equity; the 10-Q filed 2026-08-26 (Risk Factors) says commitments 'require substantial payments over many years' and that the company may be unable to reduce them if demand differs from expectations.",
+      "Earnings quality and cash conversion: free cash flow fell to $21.40B in the 2026-07 quarter from $48.59B while net income held at ~$59.7B, and reported debt tripled to $38.35B; 10-Q filed 2026-08-26 (MD&A) attributes cash-flow timing to extended payment terms for investment-grade customers.",
+      "Customer funding stress: Nscale paused its West Virginia Monarch campus (Anthropic up to $45B of compute) over financing, with an NVIDIA credit backstop delayed (techcrunch.com 2026-12-10; stockanalysis.com).",
+      "Export controls and China: 10-K filed 2026-02-25 (Business) and 10-Q filed 2026-08-26 (Risk Factors) cite export controls that have reduced demand and could cause excess inventory charges, Chinese government discouragement of NVIDIA data center purchases, a Chinese antitrust preliminary finding, and supply chain concentration in Asia; Q4 FY2027 guidance assumes no China data center compute revenue.",
+      "Data staleness: Layer-1 statements end with the 2026-07 quarter (134 days old); revenue, margins, EPS and same-basis valuation are missing, so the reported Q3 FY2027 figures come only from web sources."
     ],
     "key_strengths": [
-      "Latest official earnings show continued strong demand and profitability.",
-      "Provider history shows five increasing quarterly revenue observations, although its exact-period YoY growth is unavailable."
+      "Earnings scale and momentum: quarterly net income rose from $26.42B (2025-07) to $59.69B (2026-07) in Layer-1 data, and Q3 FY2027 reported $65.3B net income on $115.8B revenue (+103% y/y) with Q4 guided to $130.0B (NVIDIA release via streetinsider.com).",
+      "Conservative reported leverage: total debt $38.35B vs total equity $228.98B (~0.17x), with equity growing every quarter in the history ($100.13B to $228.98B over four quarters).",
+      "Low provider valuation: trailing P/E 13.70 and forward P/E 7.66 (provider metadata, not authenticated) after a 47.5% drawdown from the 52-week high.",
+      "Sell-side support remains broad though weakening: current month 11 strong buy, 40 buy, 12 hold, 2 sell, versus 10/49/2/1 two months earlier.",
+      "No restatement: the delayed 10-Q filed 2026-12-09 reported material weaknesses but no misstatement of previously issued financial statements (fourweekmba.com; unite.ai)."
     ],
-    "summary": "Fundamentals lean buy at medium confidence on observed operating strength, independently of price momentum. The latest official earnings supersede the provider July quarter, but margin guidance and unavailable same-basis valuation prevent a strong-buy conclusion."
+    "summary": "Reported fundamentals are very strong: net income more than doubled year on year, Q3 FY2027 revenue grew 103% y/y, reported debt/equity is ~0.17, and provider multiples (13.7x trailing, 7.7x forward) look depressed after a 47.5% drawdown. Three things offset that: free cash flow fell to ~36% of net income, up to $164.5B of customer-financing guarantees sit off the balance sheet, and an open board investigation into Jensen Huang, reinstated as CEO on 2026-11-23, has led to material control weaknesses and a late 10-Q. The tilt is buy at low confidence, because Layer-1 statements are 134 days stale and same-basis valuation is unavailable."
   },
   "sentiment": {
-    "signal": "neutral",
+    "signal": "sell",
     "confidence": "medium",
-    "news_tone": "mixed",
-    "news_summary": "Reuters on November 17 reported a forecast above estimates alongside the first report after the CEO exit. The issuer reports $115.8 billion quarterly revenue and 103% growth; aggregate recommendations have shifted from 49 buys and 2 holds last month to 36 buys and 14 holds now, excluding strong buys. Provider-current recommendation period 0m, observed 2026-11-18: strong_buy=11, buy=36, hold=14, sell=2, strong_sell=0. This is an aggregate snapshot, not verified individual rating changes. Sources: https://www.investing.com/news/stock-market-news/nvidia-forecasts-quarterly-revenue-above-estimates-in-first-report-since-huangs-exit-as-ceo-5034097; https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx",
+    "news_tone": "negative",
+    "news_summary": "Observed (stored tool headlines, all 2026-12-12, Yahoo Finance/TheStreet/TIKR/Simply Wall St./IBD/Motley Fool): funding risk hitting AI infrastructure (Simply Wall St.), hyperscaler-spending skepticism with Microsoft needing to show returns (TIKR), a 38% crash in the iShares Semiconductor ETF (Motley Fool), and 'Jensen Huang takes drastic steps to repair Nvidia's reputation' (TheStreet). The offsetting item is Morgan Stanley's call for ~$1.6T hyperscaler capex in 2027, up from ~$1T (TIKR). Web supplement, 2026-11-20 to 2026-12-14: (1) A Form 12b-25 late-filing notice dated ~2026-12-04 for the quarter ended 2026-10-25. It cited a board probe, begun 2026-11-08, into the CEO's ties to a Megaspeed executive, plus material weaknesses in internal control; prior control sign-offs 'should no longer be relied upon' (247wallst.com 2026-12-05). The 10-Q was reportedly accepted 2026-12-09, within the extension (unite.ai). (2) Analysts cut targets but mostly kept Buy: Citi $240->$190 and UBS $220->$170 (both Buy), Baird $200->$154 (Neutral), all 2026-12-07; Argus $220->$175 Buy (2026-12-08); Rosenblatt $300->$250 Buy (2026-12-09). The average target fell from ~$329 in late October to ~$237 (tikr.com; cryptobriefing.com). (3) Nscale began pausing its Anthropic-linked Monarch campus in West Virginia ~2026-12-09 for lack of project financing; Bloomberg-cited reports say Nvidia credit-backstop talks were delayed, and Nscale expects financing in Q1 2027 (techcrunch.com 2026-12-10; constructiondive.com). (4) NVDA closed $125.57 on 2026-12-10, down ~5.5% (5.46% per heygotrade.com, not the 5.8% lead), $0.04 above its 2026 closing low. Cited causes were export-compliance review of Taiwan deliveries and $390B of supply/capacity commitments in the 10-Q (heygotrade.com; bgov.com). (5) The Fed hiked 25bp to 4.00-4.25% on 2026-12-09 and its median projects 4.6% at end-2027 (stockanalysis.com; greenleaftrust.com). Analyst recommendation counts (provider periods): holds rose from 2 (-2m) to 12 (-1m and 0m) and buys fell from 49 to 40; strong buy is 11, sell 2 at 0m. Inference: the narrative has turned from AI-demand growth to governance, export-compliance and AI-financing risk. Target cuts keep landing, and fresh catalysts (Huang congressional scrutiny, a 2026-12-17 committee hearing involving Commerce) remain.",
     "key_themes": [
-      "Beat and raised outlook",
-      "Interim leadership",
-      "Governance and export-control uncertainty"
+      "Governance and reporting controls: late 10-Q, material weaknesses, board probe of CEO-linked relationships (247wallst.com, 2026-12-05)",
+      "Export-control and China-smuggling scrutiny: congressional testimony, DOJ witness subpoenas, Nvidia retaining system ownership to curb diversion (stocktwits.com; TheStreet 2026-12-12)",
+      "AI data-center financing stress: Nscale Monarch pause, neocloud funding gaps, delayed Nvidia credit backstop (techcrunch.com 2026-12-10)",
+      "Sell-side de-rating: wave of price-target cuts with ratings mostly held; holds 2 -> 12 over two months (provider recommendations; tikr.com)",
+      "Hyperscaler capex debate: Morgan Stanley's $1.6T 2027 capex view versus demands for ROI (TIKR 2026-12-12)",
+      "Tighter macro: Fed hike on 2026-12-09 with more signalled for 2027 (stockanalysis.com)",
+      "Contrarian: price ~46-48% below the October high and at its 2026 low while ~77% of analysts still rate Buy; that suggests heavy capitulation, but the absence of rating downgrades means further downgrades remain a risk (tikr.com)"
     ],
     "notable_headlines": [
-      "Nvidia forecasts quarterly revenue above estimates in first report since Huang\u2019s exit as CEO"
+      "The stock market is losing its most important asset. Investors should be worried.",
+      "Jensen Huang takes drastic steps to repair Nvidia's reputation",
+      "Prediction: This Artificial Intelligence (AI) Stock Will Beat Nvidia and AMD in 2027",
+      "\u201c$1.6 Trillion in Hyperscaler Capex\u201d in 2027, Up From About $1 Trillion, per Morgan Stanley\u2019s Mike Gapen",
+      "Investors Were Asked to \u201cSuspend Our Collective Disbelief\u201d on Hyperscaler Spending, per a Halftime Panelist. Now Microsoft Must Show Returns",
+      "3 AI Chip Stocks Retail Investors May Watch as Funding Risks Hit Infrastructure",
+      "This Warren Buffett Quote From 1993 Explains Exactly Why Berkshire Hathaway Made Alphabet Its Biggest Investment of 2026",
+      "Should You Buy the iShares Semiconductor ETF After Its 38% Crash? The Answer Might Surprise You.",
+      "Dow Jones Futures: Market Damaged But Anthropic, Meta Strong; Oracle, Micron Earnings Due",
+      "OpenAI Could Be the Biggest IPO of 2027. Here's What the Anthropic and SpaceX IPOs Taught Me."
     ],
     "social_sentiment": null,
-    "summary": "Strong results and an above-consensus outlook offset unresolved leadership and regulatory concerns. The source evidence supports mixed sentiment, not treating the earnings beat as resolution of the governance shock."
+    "summary": "News tone is clearly negative: a late 10-Q with material weaknesses, export-compliance scrutiny, AI-financing stress (Nscale pause) and a Fed hike drove NVDA to its 2026 low ($125.57 on 2026-12-10), with repeated sell-side target cuts. Ratings remain mostly Buy, and the stock is down nearly half from October, which leaves contrarian rebound risk, so the signal is sell at medium confidence rather than strong_sell."
   },
   "technical": {
     "signal": "sell",
-    "confidence": "high",
-    "trend": "Strong downtrend; below SMA20/50/200 with lower highs and lower lows.",
-    "rsi_14": 16.3144,
-    "rsi_assessment": "Extremely oversold at 16.31; this raises rebound risk but does not confirm a bottom.",
-    "macd_assessment": "MACD line -16.1525, histogram -3.9979: bearish momentum remains substantial.",
-    "volume_assessment": "Latest volume 1.69x its 20-bar average during a declining session; no observed trend reversal.",
+    "confidence": "medium",
+    "trend": "Downtrend: price 127.53 is below SMA-20 (145.56), SMA-50 (184.58) and SMA-200 (199.70), by 30.91% vs SMA-50 and 36.14% vs SMA-200, with SMA-20 < SMA-50 < SMA-200. Returns are -8.1% over 5 bars, -23.1% over 20, -41.8% over 60 and -30.3% over 252; price is 47.5% below the 52-week high (242.98) and only 2.95% above the 52-week low (123.88).",
+    "rsi_14": 51.0864,
+    "rsi_assessment": "RSI-14 at 51.1 is neutral and does not confirm oversold conditions despite the steep decline; the reading is lifted by the volatile 2026-11-20 to 11-23 swing (125.33 to 164.79), so it gives no reversal signal on its own.",
+    "macd_assessment": "MACD line -15.09 is below the signal line -14.78 with a small negative histogram (-0.30): bearish momentum persists, though the narrow histogram suggests downside momentum is no longer accelerating.",
+    "volume_assessment": "Latest volume 272.6M is 0.80x the 20-day average (342.1M), so the recent drift toward the lows is not on capitulation volume; the heavy-volume bars (633M on 11-20, 783M on 11-23) mark the high-volatility zone rather than a confirmed bottom.",
     "support_levels": [
-      148.8,
-      150.33
+      123.88,
+      124.3013
     ],
     "resistance_levels": [
-      163.2,
-      170.0
+      132.82,
+      138.81,
+      145.5598,
+      171.2263
     ],
-    "summary": "Price is 23.64% below SMA200 and lost 28.18% over 20 bars, with exceptionally weak RSI and elevated selling volume. Treat the oversold reading as two-sided volatility risk, not an entry confirmation; the observed 148.80 low and recent 163.20/170.00 highs frame the immediate test."
+    "summary": "NVDA is in a clear downtrend, trading below all major moving averages with negative MACD and price sitting just above its 52-week/20-bar low of 123.88, near the lower Bollinger band (%B 0.14). Neutral RSI and below-average volume offer no oversold or capitulation confirmation, while ATR-14 of 11.26 and 8.4% daily volatility mean the 123.88 support could be tested quickly; a close below it opens price beyond the observed 52-week range, while reclaiming 132.82-138.81 would be the first sign of stabilisation."
   },
   "macro": {
-    "signal": "neutral",
+    "signal": "sell",
     "confidence": "medium",
-    "fed_impact": "Observed FRED DFF 3.88% as of 2026-11-16; the October 28 Fed statement held its target at 3.75%-4.00% with two hike dissents. No new easing catalyst is observed. Source: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
-    "interest_rate_outlook": "Hike risk remains conditional, not a forecast. The November 10 BLS release shows October CPI +0.4% month on month and core +0.3%; October annual inflation is unavailable. The snapshot 3.72% annual figure is September. Source: https://www.bls.gov/news.release/cpi.nr0.htm",
-    "fx_impact": null,
+    "fed_impact": "Snapshot (FRED:DFF, as of 2026-12-10, available 2026-12-12): effective fed funds 4.14%, reflecting the 2026-12-09 FOMC +25bp hike to a 4.00-4.25% target range (12-0, second hike of 2026 under Chair Warsh; IORB 4.15% effective 2026-12-10 per federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm). A tightening Fed raises the discount rate applied to NVDA's long-duration growth cash flows; with beta 2.32 the stock is more rate-sensitive than the market.",
+    "interest_rate_outlook": "Upward bias. The December SEP median implies a ~4.6% funds-rate midpoint at end-2027, i.e. about two more hikes in 2027 (greenleaftrust.com FOMC update 2026-12-09; latintimes.com). Snapshot CPI is 3.73% y/y for 2026-11 (FRED:CPIAUCSL); BLS November CPI was -0.1% m/m headline on an ~8.6% gasoline drop, but core rose +0.2% m/m (0.24% unrounded) and 2.9% y/y (stockanalysis.com; babypips.com), so the energy-driven headline relief does not argue for an earlier pause. Next FOMC 2027-01-26/27; December CPI due 2027-01-13.",
+    "fx_impact": "Snapshot has no FX value (usd_myr null); web cross-check only. DXY rallied to ~105.75 on 2026-12-10, its highest since March 2025, after the hike and core CPI (kalkine; fxstreet.com 2026-12-10), up from 104.01 on 2026-11-27. NVDA reports in USD but earns most revenue outside the US; a stronger dollar is a mild headwind to non-US customers' purchasing power and tightens global financial conditions. No USD/MYR translation effect applies to this US listing.",
     "sector_macro_factors": [
-      "Snapshot annual CPI 3.72% refers to September 2026; latest October annual comparison is unavailable.",
-      "A sustained 3.88% effective policy rate is a discount-rate and funding-cost hurdle; it does not establish whether this company is overvalued or whether AI demand will slow."
+      "CPI year-over-year is for 2026-11 (FRED:CPIAUCSL): 3.73%, roughly double the Fed's 2% target, keeping policy restrictive",
+      "Rising real-rate path (hike now, ~2 more signaled for 2027) compresses multiples for high-beta semiconductor/AI growth names",
+      "Strong dollar (DXY ~105.75, 21-month high) tightens global financial conditions for hyperscaler and sovereign AI capex funded outside the US"
     ],
-    "geopolitical_risks": [],
-    "summary": "Technology: policy remains restrictive relative to low-rate conditions, but the snapshot supplies no decisive new stock-specific macro shock. A sustained 3.88% effective policy rate is a discount-rate and funding-cost hurdle; it does not establish whether this company is overvalued or whether AI demand will slow. Macro is neutral, not an endorsement; FX direction, long-bond yields and sector-specific forecasts are unavailable here."
+    "geopolitical_risks": [
+      "BIS interim final rule (2026-11-16) requires licenses for data centers supplying significant compute to China-based firms (90-day window) and adds advanced-chip licensing for Singapore, Malaysia, Thailand, Indonesia and Brazil on diversion risk (CRS R48642, updated 2026-12-02) \u2014 web-sourced, not in snapshot",
+      "Reported halt of NVDA H200 sales into China and a new board-level export-control oversight committee (techcrunch.com; news.bgov.com), removing a China revenue channel \u2014 web-sourced, dates should be verified against primary filings",
+      "SAFE Chips Act introduced 2026-12-04 (Ricketts/Coons) would mandate 30-month denial of advanced AI chip licenses to China; status unconfirmed \u2014 web-sourced",
+      "Senate Banking testimony on 2026-12-03 acknowledged supply-chain leakage enabling chip smuggling, raising enforcement risk (cryptobriefing.com; CRS R48642) \u2014 web-sourced"
+    ],
+    "summary": "Dated FRED inputs show a tightening regime: fed funds 4.14% after the 2026-12-09 hike to 4.00-4.25% with CPI at 3.73% y/y for November and ~two more hikes signaled for 2027, a headwind for a 2.3-beta, long-duration AI semiconductor. A 21-month-high dollar and new Nov-Dec 2026 US export-control tightening (BIS data-center licensing, reported H200 China halt) add pressure, so the macro signal is sell with medium confidence; FX and geopolitical items are web-sourced because the snapshot lacks them."
   },
   "pipeline_mode": "in-session"
 }

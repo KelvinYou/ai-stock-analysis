@@ -2,68 +2,90 @@
   "fundamentals": {
     "signal": "buy",
     "confidence": "medium",
-    "pe_assessment": "Canonical same-basis P/E unavailable; provider trailing 26.42x/forward 20.94x are unauthenticated. No sector-average or historical-multiple comparison is available, so no precise intrinsic-value discount is claimed.",
-    "margin_analysis": "September30 operating margin 49.8%, net margin 39.7%. Gross margin 67.8%, below 69.0% a year earlier; FCF $18.633B below $25.663B in the year-ago history. Official call attributes FCF pressure to higher capex: https://www.microsoft.com/en-us/Investor/events/fy-2027/earnings-fy-2027-q1",
-    "debt_analysis": "Provider total debt $57.2B versus equity $470.509B; debt below year-ago $60.556B. Inference: measured leverage is modest, but these totals alone do not cover every lease/commitment.",
-    "growth_outlook": "Canonical comparable-growth fields unavailable because earlier exact-duration metadata is missing. Official October28 earnings release independently reports revenue +19%, operating income +21%, adjusted EPS +18%, Azure +48% for September30 quarter: https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast. Financial period is 49 days old.",
+    "pe_assessment": "The provider reports a trailing P/E of 22.96, a forward P/E of 18.18 and a market cap of $3.27T (get_ticker_info, captured 2026-12-12). The repo's same-basis dated valuation could not be computed: pe_ratio and market_cap are null, and the readiness gaps list trailing_eps_with_common_share_basis_unavailable. The P/E figures are therefore provider-declared and not independently checked. Analyst ratings are 14 strong buy, 41 buy, 3 hold and 0 sell in the current month, and 3 months earlier were 14/39/2/0. This is consensus sentiment, not a price target. Inference: a forward P/E of about 18x is undemanding next to the roughly 18% non-GAAP EPS growth reported for FQ1 FY27 (Zacks/Nasdaq, Oct 2026). That growth rate is a web figure, not tool data.",
+    "margin_analysis": "The tool returns no revenue, gross margin, operating margin or net margin, so margins cannot be checked from Layer-1 data. Quarterly net income was $36.63B for the quarter ended 2026-09-30, against $27.75B for the quarter ended 2025-09-30. Inference: that is about +32% on the same fiscal quarter, but the tool's growth block flags comparable_year_ago_period_unavailable, so treat the comparison as unverified. Web sources (post-cutoff context): FQ1 FY27 revenue was $92.3B (+19%) and operating income $45.9B (+21%), an operating margin of about 50%. GAAP EPS of $4.92 included a $0.03 OpenAI-related gain (Zacks, 'Microsoft Q1 Earnings Beat Estimates as Cloud Accelerates'; Redmond Magazine, 2026-10-30).",
+    "debt_analysis": "Reported total debt (debt_scope=reported_total) was $57.20B on 2026-09-30, down from $60.56B a year earlier and roughly flat over five quarters ($56.8B-$60.6B). Total equity rose from $363.1B to $470.5B over the same period. Inference: debt-to-equity is about 0.12, so leverage is low and the balance sheet is not the constraint. Cash flow is the pressure point instead. Quarterly free cash flow was $18.63B, against $25.66B a year earlier (about -27%), and was $5.88B in the quarter ended 2025-12-31. The four quarters to 2026-09-30 sum to about $60.0B of FCF against about $142.6B of net income, a conversion of roughly 42% (inference). Web sources say FQ1 FY27 PP&E capex was $39.4B, more than double the prior year, and Microsoft expects FQ2 capex above $50B (Redmond Magazine; 247wallst). Further FCF compression is likely in the near term.",
+    "growth_outlook": "The tool's calculated growth is unavailable (revenue_yoy and net_income_yoy are null) because no comparable year-ago period was matched. Statement age is 73 days, and the filing was available at capture. Observed quarterly net income across five periods: $27.7B, $38.5B, $31.8B, $35.8B and $36.6B. Inference: earnings rose over the year but not in a straight line. Post-cutoff web facts: Azure grew 48% (first dollar disclosure, $33.2B), up from 42% the prior quarter. Microsoft Cloud reached $63.9B (+30%). FQ2 FY27 revenue guidance is $96.0B-$97.1B. Microsoft now reports two segments, Agents & Infra (+25%) and Devices & Consumer (-3%) (aiweekly.co; Redmond Magazine; Zacks). The OpenAI deal was amended on 2026-04-27. Microsoft's IP license runs through 2032 but is now non-exclusive. OpenAI can sell on any cloud, Azure keeps first-ship rights, and OpenAI's revenue-share payments to Microsoft continue to 2030 subject to a cap (OpenAI, 'Next phase of Microsoft partnership'; The Register, 2026-04-27). The 10-K filed 2026-07-29 (Financial Statements) shows $24.1B of FY26 revenue from OpenAI commercial arrangements, a $6.0B receivable and a ~25% equity-method stake.",
     "key_risks": [
-      "Lower quarterly FCF than year-ago observation and higher capex limit earnings-to-cash conversion.",
-      "Management states intense competition can adversely affect results: 10-Q filed 2026-10-28 Risk Factors. This is management risk disclosure, not an observed loss of competitiveness.",
-      "Same-basis valuation unavailable; no verified margin of safety."
+      "Free cash flow is falling while capex accelerates. Quarterly FCF was $18.63B (Q ended 2026-09-30) against $25.66B a year earlier, and $5.88B in the Q ended 2025-12-31 (tool data). Microsoft guides FQ2 FY27 capex above $50B, against $39.4B in FQ1 (Redmond Magazine, 2026-10-30), so returns on AI infrastructure must arrive before FCF recovers.",
+      "Competition: 10-Q filed 2026-10-28, Risk Factors. Management says it faces intense competition across all markets, with low barriers to entry and rapidly evolving, disruptive technologies. This is management's statement, not verified fact.",
+      "Concentration on OpenAI and loss of exclusivity. The 10-K filed 2026-07-29 (Financial Statements) shows $24.1B of FY26 revenue from OpenAI commercial arrangements and a $6.0B receivable from OpenAI as of 2026-06-30. The April 2026 amendment made Microsoft's IP license non-exclusive and lets OpenAI serve customers on any cloud (OpenAI; The Register).",
+      "Market risk: 10-Q filed 2026-10-28, Market Risk. Exposure to foreign exchange (Euro, yen, pound, CAD, AUD), interest-rate, credit and equity-price risk, including the equity-method/HLBV accounting for the OpenAI stake, which makes GAAP net income volatile (10-K filed 2026-07-29).",
+      "Regulatory: the FTC antitrust probe into Microsoft's cloud licensing and its bundling of AI, security and identity software was still open as of the latest reporting I found (Bloomberg Law, Feb 2026). No enforcement action had been announced. Status after mid-2026 is unconfirmed.",
+      "Data gap: revenue, margins, EPS and same-basis valuation are missing from Layer-1 data, so the margin and valuation assessment rests on provider metadata and web sources."
     ],
     "key_strengths": [
-      "High observed operating profitability and positive FCF.",
-      "Modest measured debt relative to equity and official growth across cloud and adjusted EPS."
+      "Net income was $36.63B in the Q ended 2026-09-30, against $27.75B in the same quarter of 2025 (tool data; inferred +32%, but the tool did not validate the comparison).",
+      "Low leverage: reported total debt is $57.20B against $470.51B of equity, and debt edged down over five quarters (tool data).",
+      "Azure growth accelerated to 48% in FQ1 FY27, Microsoft Cloud reached $63.9B (+30%), and operating income rose 21% to $45.9B at about a 50% margin (Zacks; Redmond Magazine; aiweekly.co).",
+      "Analyst consensus is overwhelmingly positive: 55 of 58 ratings are buy or strong buy and none are sell (get_analyst_targets, current month).",
+      "Microsoft holds rights to OpenAI's IP through 2032, an approximately 25% equity-method stake, and continuing (capped) revenue-share receipts to 2030 (10-K filed 2026-07-29; OpenAI announcement, 2026-04-27)."
     ],
-    "summary": "Medium-confidence fundamental buy: strong operating results and balance-sheet capacity outweigh current cash-conversion pressure. Evidence supports quality and growth, while valuation and investment returns remain unresolved."
+    "summary": "Microsoft's Layer-1 data show rising quarterly net income ($36.6B in the Sep-2026 quarter vs $27.7B a year earlier) and low leverage ($57.2B debt vs $470.5B equity). Free cash flow is falling ($18.6B vs $25.7B) as AI capex surges, with FQ2 capex guided above $50B. Post-cutoff results (FQ1 FY27 revenue +19%, Azure +48%, ~50% operating margin) and a provider forward P/E of about 18x support a buy, but confidence is medium: same-basis valuation, revenue and margins are missing from tool data, and FCF compression plus the non-exclusive OpenAI terms are real offsets."
   },
   "sentiment": {
     "signal": "neutral",
     "confidence": "medium",
     "news_tone": "mixed",
-    "news_summary": "Axios reported six specialized AI models at Ignite on November 17; CRN reported Nadella acknowledged infrastructure work after the disruption. Product cost-performance claims remain management assertions until independently established. Provider-current recommendation period 0m, observed 2026-11-18: strong_buy=12, buy=41, hold=5, sell=0, strong_sell=0. This is an aggregate snapshot, not verified individual rating changes. Sources: https://www.axios.com/2026/11/17/microsoft-ai-models-openai-anthropic-ignite; https://www.crn.com/news/ai/2026/microsoft-ignite-2026-nadella-says-we-have-work-to-do-on-digital-infrastructure",
+    "news_summary": "Repo feed (10 headlines, all 2026-12-12, all pass the 30-day independence filter): tone leans cautious on AI capex returns (TIKR 2026-12-12: 'Now Microsoft Must Show Returns'; TIKR: suppliers may be building more capex than can be installed; 24/7 Wall St.: OpenAI big customers pulling back on GPT-6.2 Astra), offset by bullish calls (Stocktwits 2026-12-12: Dan Ives picks MSFT as a 2027 AI winner; TIKR: Morgan Stanley sees hyperscaler capex at $1.6T in 2027). Several headlines are only tangential to MSFT (C3.ai vs UiPath, Coinbase, consumer stockpiling). Web check 2026-11-20 to 2026-12-14: WSJ reported 2026-12-04 that OpenAI annualized revenue stalled near $50B, ~20% below its internal target (via PrimeXBT, 2026-12-05); MSFT fell 8.7% in the week to 2026-12-04, its worst week since March 2020 (Stocktwits, 2026-12-07); on 2026-12-09 it fell 4.0% after the European Commission designated Azure a DMA gatekeeper and Brad Smith warned of AI-driven cyberattacks, leaving it ~18% below its 2026-11-04 close (StockAnalysis/MarketWatch, 2026-12-09). Microsoft's 2026-12-08 AGM is confirmed held (SEC 8-K); all four shareholder proposals failed. Analysts: Tigress Financial raised its target to $710 from $690, Buy, on 2026-12-08 (TIKR, updated 2026-12-09); TIKR consensus $636 across 58 analysts (range $440-$870). Repo recommendation table (period 0m): 14 strong buy / 41 buy / 3 hold / 0 sell, unchanged from -1m and slightly better than -2m (12/41/5).",
     "key_themes": [
-      "AI model launches",
-      "Service reliability",
-      "Bullish aggregate analyst ratings"
+      "AI capex return scrutiny",
+      "OpenAI revenue stall and concentration risk",
+      "EU DMA gatekeeper designation for Azure",
+      "Sharp price drawdown vs steady bullish analyst consensus",
+      "2027 hyperscaler capex growth"
     ],
     "notable_headlines": [
-      "Microsoft debuts six AI models as it pushes toward frontier",
-      "Microsoft Ignite 2026: Nadella Says \u2018We Have Work To Do\u2019 After Massive Outage"
+      "\u201c$1.6 Trillion in Hyperscaler Capex\u201d in 2027, Up From About $1 Trillion, per Morgan Stanley\u2019s Mike Gapen",
+      "Investors Were Asked to \u201cSuspend Our Collective Disbelief\u201d on Hyperscaler Spending, per a Halftime Panelist. Now Microsoft Must Show Returns",
+      "OpenAI\u2019s Big Customers Are Pulling Back on GPT-6.2 Astra. That\u2019s a Problem for Oracle Stock",
+      "Jensen Huang Faces Congress, Elon Musk Mocks SPCX-TSLA Merger Collapse, Sundar Pichai Bets On Quantum: Mag 7 Voices This Week",
+      "Suppliers May Be Building for More Capex Than \u201cWe Can Actually Install,\u201d per a Fund Manager. Bad News for Nvidia",
+      "Opinion: OpenAI, Anthropic and Google Have \u201ca Data Network Effect,\u201d per Nilay Patel. Alphabet\u2019s Lead Gets Harder to Catch",
+      "US consumers stockpile goods and cancel flights in response to tech mayhem",
+      "Will AI Agents Ever Pay in Crypto? Brian Armstrong's Case vs. Coinbase's Data",
+      "Dan Ives Stock Picks 2027: Tech Bull Picks AMZN, MSFT, GOOGL And AAPL As AI Winners For 2027 \u2014 Says Nvidia Fears Are Creating A 'Perfect Storm' For AI Stocks",
+      "C3.ai vs. UiPath: Which Artificial Intelligence Stock Is a Better Buy for 2027?"
     ],
     "social_sentiment": null,
-    "summary": "AI launches provide a positive catalyst while the recent outage keeps reliability risk visible. The competing dated narratives leave sentiment mixed despite positive aggregate analyst recommendations."
+    "summary": "News flow is mixed-to-negative: OpenAI revenue-stall reporting, AI capex return doubts and the 2026-12-09 Azure DMA gatekeeper designation drove MSFT's worst week since 2020 and an ~18% drawdown from the 2026-11-04 close. Analyst sentiment stays strongly bullish (55 of 58 Buy/Strong Buy, Tigress PT raised to $710), a contrarian gap that can mean either capitulation or analysts lagging price. Net: neutral, medium confidence; the price impact of the OpenAI and DMA news is inference, not a confirmed trend."
   },
   "technical": {
-    "signal": "neutral",
+    "signal": "sell",
     "confidence": "medium",
-    "trend": "Long-term uptrend with a short-term pullback below SMA20 and SMA50.",
-    "rsi_14": 42.0999,
-    "rsi_assessment": "RSI 42.10 is weak but not oversold; momentum has room to deteriorate further.",
-    "macd_assessment": "MACD line -0.7348 and histogram -3.2170 indicate short-term bearish momentum.",
-    "volume_assessment": "Latest volume 1.01x average, giving no exceptional capitulation or demand signal.",
+    "trend": "Downtrend: price 439.91 is 13.8% below SMA-50 (510.34) and has slipped 1.61% below SMA-200 (447.12); SMA-20 (481.89) < SMA-50, with a -15.72% 20-bar and -11.45% 60-bar return and -21.17% from the 52-week high (558.07). Long-term structure is now being tested at the 200-day.",
+    "rsi_14": 32.788,
+    "rsi_assessment": "RSI-14 at 32.8 is weak and approaching but not yet below the 30 oversold line; Bollinger %B of 0.06 (price near the 434.33 lower band) also signals stretched downside, so a reflex bounce is possible but there is no reversal confirmation.",
+    "macd_assessment": "MACD line (-18.12) is below its signal line (-14.34) with a negative histogram (-3.78), confirming bearish momentum; no bullish crossover is in place.",
+    "volume_assessment": "Volume ratio 0.98 (26.9M vs 27.5M 20-day average) shows the decline is proceeding on ordinary participation, neither capitulation nor heavy distribution; the 47.2M spike on 2026-11-20 was the only notable selling day in the last 20 bars. Separately, the 2026-07-30 bar rose 15.5% (389.05 to 449.38) on 110.2M shares (~3.4x normal) with follow-through the next sessions, consistent with a genuine event such as an earnings gap rather than a data error.",
     "support_levels": [
-      484.3,
-      496.51
+      347.8719,
+      435.7
     ],
     "resistance_levels": [
-      529.66,
-      559.15
+      447.1248,
+      476.88,
+      526.9321
     ],
-    "summary": "MSFT remains 14.70% above SMA200, but it has lost SMA50 and fallen 5.05% over five bars. The close near the lower Bollinger band supports watching for stabilization, not treating the positive long-term MA distance as a short-term buy trigger."
+    "summary": "MSFT is in a confirmed intermediate downtrend: below SMA-20 and SMA-50, now just under SMA-200, with a negative MACD histogram. RSI near 33 and price at the lower Bollinger band leave room for a short-term bounce, so conviction is medium; holding 435.7 (20/60-bar low) matters, while reclaiming SMA-200 at ~447 would be the first sign of repair."
   },
   "macro": {
     "signal": "neutral",
     "confidence": "medium",
-    "fed_impact": "Observed FRED DFF 3.88% as of 2026-11-16; the October 28 Fed statement held its target at 3.75%-4.00% with two hike dissents. No new easing catalyst is observed. Source: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
-    "interest_rate_outlook": "Hike risk remains conditional, not a forecast. The November 10 BLS release shows October CPI +0.4% month on month and core +0.3%; October annual inflation is unavailable. The snapshot 3.72% annual figure is September. Source: https://www.bls.gov/news.release/cpi.nr0.htm",
+    "fed_impact": "Snapshot (FRED:DFF, as of 2026-12-10, available 2026-12-12): effective fed funds 4.14%; CPI 3.73% y/y for 2026-11. [verified] FOMC 2026-12-09 hiked 25bp to 4.00-4.25% (unanimous) with core CPI 2.9% y/y, +0.2% m/m. A hiking Fed against above-target inflation tightens the discount rate on long-duration growth equities like MSFT (beta 1.06); balance-sheet funding risk is low, so the hit is to valuation multiple rather than cost of debt.",
+    "interest_rate_outlook": "[verified] FOMC signaled two more 25bp hikes in 2027; headline CPI -0.1% m/m in Nov 2026 is the only softening datapoint. Rate path is skewed higher into 2027, a headwind for Technology multiples; a pause would require further m/m disinflation.",
     "fx_impact": null,
     "sector_macro_factors": [
-      "Snapshot annual CPI 3.72% refers to September 2026; latest October annual comparison is unavailable.",
-      "A sustained 3.88% effective policy rate is a discount-rate and funding-cost hurdle; it does not establish whether this company is overvalued or whether AI demand will slow."
+      "Snapshot: CPI year-over-year is for 2026-11 (FRED:CPIAUCSL), 3.73%.",
+      "[verified] DXY ~105.75 (21-month high, 2026-12-10): translation headwind to non-US revenue.",
+      "[web: Microsoft FY27 Q1 release/call, Jul-Oct 2026] MSFT guided FX to reduce Q1 FY27 revenue growth by <1pt; Microsoft Cloud +30% reported vs +31% constant currency. A stronger USD widens this.",
+      "[web: Gartner, 2026-10-21] Worldwide IT spending forecast +15% in 2027 to $7.35T, led by AI infrastructure and AI software: demand tailwind for Azure/AI.",
+      "[web: Gartner via CIO Dive, Oct 2026] Memory-driven hardware price inflation expected through 2027: raises AI capex cost per unit of capacity.",
+      "[web: Norton Rose Fulbright / King & Spalding, Dec 2026] BIS interim final rule adds license requirement for non-US data centers giving Macau/D:5-headquartered firms >12M aggregate TPP; touches cloud and GPU-leasing arrangements, including hyperscalers.",
+      "[web: Bloomberg Law / EC, 2026] EU moved to designate Azure a DMA gatekeeper (preliminary view 2026-06-25; final-decision date unconfirmed): compliance and interoperability obligations in the EU cloud business."
     ],
     "geopolitical_risks": [],
-    "summary": "Technology: policy remains restrictive relative to low-rate conditions, but the snapshot supplies no decisive new stock-specific macro shock. A sustained 3.88% effective policy rate is a discount-rate and funding-cost hurdle; it does not establish whether this company is overvalued or whether AI demand will slow. Macro is neutral, not an endorsement; FX direction, long-bond yields and sector-specific forecasts are unavailable here."
+    "summary": "Hawkish macro: the Fed hiked to 4.00-4.25% with two more 2027 hikes signaled, CPI is 3.7% y/y, and DXY is at a 21-month high, so expect multiple compression and an FX translation headwind. Offsets are a 15% 2027 IT-spend forecast led by AI and MSFT's low funding risk; new US AI-compute export rules and EU DMA gatekeeper status add regulatory drag. Net neutral with medium confidence."
   },
   "pipeline_mode": "in-session"
 }

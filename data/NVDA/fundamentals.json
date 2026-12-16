@@ -306,7 +306,19 @@
     "share_basis": "yahoo-listed:NVDA",
     "source": "yahoo_plain_close_provider_observed_at_capture"
   },
-  "macro_snapshot": null,
+  "macro_snapshot": {
+    "as_of_date": "2026-12-10",
+    "available_as_of": "2026-12-12",
+    "source": "FRED:DFF+CPIAUCSL",
+    "fed_funds_rate": 4.14,
+    "inflation": 3.73,
+    "bnm_opr": null,
+    "usd_myr": null,
+    "sector_factors": [
+      "CPI year-over-year is for 2026-11 (FRED:CPIAUCSL)"
+    ],
+    "geopolitical_risks": []
+  },
   "analyst_recommendations": [
     {
       "index": 0,

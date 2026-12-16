@@ -2,22 +2,32 @@
   "ticker": "MSFT",
   "judged_view": "neutral",
   "confidence": "medium",
-  "thesis": "The bull establishes business quality but not a present entry valuation, and the bear establishes timing and cash-conversion concerns without showing permanent impairment. A neutral watch stance best represents that distinction; a strong MA-distance rank does not override the short-term deterioration.",
-  "winning_side": "neither",
-  "strongest_counterexample": "Revenue, operating income and adjusted EPS grew in the official release while observed leverage remained modest, leaving substantial capacity to fund growth through temporary cash-conversion pressure.",
+  "thesis": "The bear carried the debate on the evidence the tools actually verify, but only as far as a 'not yet' call. It never made a case to sell. Tool data confirm that cash is weakening: quarterly FCF fell to $18.63B from $25.66B, and four-quarter conversion is about 42% of net income (inference), while capex is guided from $39.4B to above $50B (web). Price sits below the SMA-20, SMA-50 and SMA-200 with a bearish MACD, and the Fed is still hiking. The bull's '18x forward / ~1x PEG' anchor is provider-declared and rests on web EPS growth, so it cannot outweigh the verified cash trend. The bull case needs evidence of returns on the AI capex and of how much Azure depends on OpenAI, and nobody has either yet. Low leverage ($57.2B debt against $470.5B equity), an accelerating Azure and a ~21% drawdown limit the downside case, so the ruling is neutral rather than sell.",
+  "winning_side": "bear",
+  "strongest_counterexample": "The operating engine is accelerating, not decaying. Net income was $36.63B against $27.75B a year earlier (tool data, comparison unvalidated). FQ1 FY27 revenue rose 19% with operating income up 21% at about a 50% margin, Azure accelerated to 48% from 42%, and FQ2 guidance of $96.0B-$97.1B implies further sequential growth (web). The company cut debt while doubling capex. That makes the FCF dip look like a self-funded build-out timed to visible demand (Gartner 2027 IT spend +15%, Morgan Stanley $1.6T hyperscaler capex). At ~$440 the stock trades at the bottom of every analyst target range ($440-$870), with 55 of 58 ratings Buy and none Sell, after its worst week since March 2020. If the provider's 18x forward P/E is even roughly right, waiting for FCF to turn and price to reclaim the 200-day means buying a quality compounder at a higher price after the fear has cleared. Historically that is how 'wait for confirmation' rulings on mega-cap drawdowns lose money.",
   "invalidation_conditions": [
-    "Reconsider toward buy if price holds above SMA50 for five consecutive closes and the next report shows FCF above the current $18.633B observation.",
-    "Reconsider toward sell if revenue declines year over year for two reported quarters and FCF falls below the current observation in both."
+    "Bullish invalidation (the neutral call is too cautious): the FQ2 FY27 report shows quarterly FCF at or above $25.66B (the year-ago level) despite capex above $50B, or Azure growth at or above 45% with revenue at or above the $96.0B low end of guidance.",
+    "Bullish invalidation: price closes above the SMA-200 (~447) for 5 consecutive sessions and then reclaims the 476.88 resistance, confirming a base.",
+    "Bullish invalidation: Microsoft discloses that OpenAI-related consumption is below 25% of Azure revenue, or that Azure growth excluding OpenAI is at or above 35%.",
+    "Bearish invalidation (the neutral call is too generous): price closes below the 435.7 support for 3 consecutive sessions on volume above 1.5x the 20-day average, opening the path toward the 347.87 support.",
+    "Bearish invalidation: the FQ2 FY27 report shows quarterly FCF below $10B, or Azure growth decelerating below 40%, or revenue below the $96.0B guidance floor.",
+    "Bearish invalidation: Microsoft impairs or reserves against part of the $6.0B OpenAI receivable, or reports an equity-method loss from OpenAI larger than $2B in a quarter.",
+    "Bearish invalidation: the forward P/E stays at or below 18x while consensus FY27 EPS estimates are cut by more than 5%, meaning the multiple is not cheap and estimates are falling."
   ],
   "evidence_gaps": [
-    "Authenticated current valuation and benchmark.",
-    "Return and cash-conversion path of the growing investment commitments.",
-    "Verified durable earnings impact, if any, of the service disruption or new launches."
+    "The incremental return on AI capex, the useful life of the new assets and the depreciation drag still to reach margins: no evidence in the envelope or reports covers this.",
+    "The share of Azure's 48% growth driven by OpenAI, and the share of OpenAI's workload still on Azure after the April 2026 non-exclusive amendment, are not disclosed.",
+    "Same-basis valuation is missing: the repo's pe_ratio and market_cap are null, trailing EPS has no common-share basis, and the tools return no revenue, margin or EPS. The 18.18 forward P/E and ~18% EPS growth come only from the provider and the web.",
+    "A verified year-ago comparison for net income and revenue is missing: the tool flags comparable_year_ago_period_unavailable.",
+    "The FTC cloud-licensing probe's status after mid-2026, and how far the EU DMA gatekeeper obligations and the new BIS data-center rule reach in practice, are unknown.",
+    "There is no social-sentiment or positioning data (social_sentiment null), so nobody can tell whether the drawdown is capitulation or the start of a deeper repricing."
   ],
   "decisive_factors": [
-    "Strong official growth and high profitability.",
-    "FCF lower than the year-ago observation with higher capex.",
-    "Price below SMA20/50 despite positive longer-term MA distance."
+    "Verified cash deterioration in tool data: quarterly FCF of $18.63B against $25.66B a year earlier, $5.88B in the quarter ended 2025-12-31, and about 42% four-quarter FCF/NI conversion (inference), with capex guided above $50B for FQ2 (web).",
+    "The bull's valuation anchor (18.18 forward P/E, ~1x PEG) is provider-declared and depends on web EPS growth. Same-basis valuation is unavailable, so the anchor cannot carry the ruling.",
+    "OpenAI concentration with weakening terms: $24.1B of FY26 revenue, a $6.0B receivable and a ~25% equity-method stake (10-K). The licence is now non-exclusive with any-cloud rights and capped revenue share ending 2030, and Azure's dependence on OpenAI is undisclosed.",
+    "The technical trend is down and the macro backdrop is hawkish: price 439.91 is below the SMA-20 (481.89), SMA-50 (510.34) and SMA-200 (447.12) with MACD below signal, the Fed is at 4.00-4.25% with two more 2027 hikes signaled, CPI is 3.73% and DXY is at a 21-month high.",
+    "What keeps the ruling at neutral rather than sell: low leverage (debt-to-equity about 0.12), net income up year over year in tool data, near-oversold readings (RSI 32.8, %B 0.06) after a ~21% drawdown, and no sell ratings among 58 analysts."
   ],
   "pipeline_mode": "in-session"
 }

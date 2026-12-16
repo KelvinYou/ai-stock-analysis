@@ -2,68 +2,94 @@
   "fundamentals": {
     "signal": "buy",
     "confidence": "medium",
-    "pe_assessment": "Canonical same-basis P/E unavailable. Provider trailing 43.63x/forward 17.60x are unauthenticated; the gap relies on forecast earnings and cannot itself establish undervaluation.",
-    "margin_analysis": "July31 operating margin 54.3%, versus 38.1% a year earlier, with five rising operating-margin observations. Net margin 44.2%; quarterly FCF $13.665B exceeds reported net income $13.088B.",
-    "debt_analysis": "Total debt $59.419B versus equity $99.690B, below debt $64.907B in April and $64.229B a year earlier. Inference: deleveraging and retained cash-generation capacity are positives; liquidity and maturity detail unavailable.",
-    "growth_outlook": "Canonical comparable-period growth: revenue +85.50%, net income +216.14% YoY. All five supplied quarterly revenue observations increase. Statement is July31, 110 days old; November capture is not proof of a newer financial filing.",
+    "pe_assessment": "From the Layer-1 data (captured 2026-12-12): the provider reports a trailing P/E of 44.5, a forward P/E of 18.2 and a market cap of about $1.67T. These are current provider metadata. The tool's dated, same-basis valuation is unavailable: its readiness gaps are pe_unavailable, market_cap_unavailable and trailing_eps_with_common_share_basis_unavailable, so this report computes no independent P/E. Inference: a forward P/E of about 18x is less than half the trailing multiple, so the price already assumes very large earnings growth. After the cutoff, the fiscal Q4 FY2026 results (reported 2026-12-09, SEC 8-K Ex.99) showed non-GAAP diluted EPS of $3.91 vs about $3.81 consensus (Benzinga, via web search) and GAAP EPS of $3.22. That supports the forward view but is not reflected in the provider multiples. The 52-week range in the data is $278 to $495. Analysts in the data: 8 strong buy, 39 buy, 3 hold, 0 sell in the current month, with no downgrades over 3 months. Several brokers, including BofA, cut price targets on 2026-12-10 (finviz/stocktwits coverage).",
+    "margin_analysis": "The Layer-1 tool returned no gross, operating or net margin and no revenue, so it gives no observed margins. Post-cutoff facts from Broadcom's Q4 FY2026 8-K (sec.gov, avgo-11012026x8kxex99): revenue $35.4B, GAAP operating income $19.4B (about 55%), non-GAAP operating income $23.6B (about 66%), GAAP net income $15.7B (about 44%). Free cash flow was $13.3B, or 38% of revenue. Finviz's post-earnings analysis says non-GAAP gross margin fell from 77% (Q2) to 75% (Q3) to 73% (Q4), with about 71% guided for Q1 FY2027 as custom XPU and memory content dilutes the mix. FCF conversion fell from 46% of revenue in Q3 to 38% in Q4. Inference: absolute profit is rising fast, but margin percentages are clearly falling as the AI mix grows.",
+    "debt_analysis": "Layer-1 data (debt_scope=reported_total, quarterly): total debt fell from $64.2B (FQ ending 2025-07-31) to $59.4B (2026-07-31), while equity rose from $73.3B to $99.7B, so debt/equity went from about 0.88x to 0.60x. Quarterly FCF over the five observed periods rose from $7.0B to $7.5B, $8.0B, $10.3B and $13.7B. The Q4 FY2026 8-K reports about $57.2B of long-term debt, zero short-term debt and $28.6B of cash. FY2026 FCF of $45.3B covers gross debt in roughly 1.3 years (inference). Two new off-balance-sheet exposures matter (Finviz): residual value guarantee exposure is expected to grow from about $1.5B to about $50B by end of FY2027 to support customers' compute financing, and wafer and memory prepayments are planned. The 8-K's risk factors cite significant indebtedness and potential tax liabilities tied to the VMware acquisition.",
+    "growth_outlook": "Layer-1 comparable-period growth: quarterly net income rose 216% YoY ($4.14B in FQ ending 2025-07-31 to $13.09B in FQ ending 2026-07-31). Net income rose in each of the last four observed quarters, apart from a dip in the FQ ending 2026-01 ($7.35B vs $8.52B). No revenue history was returned. Post-cutoff (8-K, 2026-12-09): Q4 FY2026 revenue was $35.4B, up 97% YoY. AI semiconductor revenue was $22.3B, up 245%. Infrastructure software (VMware) was $8.9B, up 28%. FY2026 revenue was $106.5B (up 67%) and FY2026 GAAP net income $45.5B. Q4 GAAP net income of $15.7B compares with $8.52B in the data's FQ ending 2025-10-31, about +84% YoY (inference; the two figures come from different sources). Q1 FY2027 guidance is about $38.7B of revenue (roughly double YoY, vs about $37.2B consensus) with $26.0B of AI revenue. The FY2027 AI revenue target was raised to $125B from $115B (stockanalysis.com, investinglive.com). Software is guided down sequentially to $8.6B, and software ARR growth has slowed from 19% to 15% to 'double digit'. Sources disagree on FY2028: some say the $230B AI and >$30 EPS targets were reiterated; Benzinga and Finviz say Hock Tan declined to restate them explicitly and said only that results would be in line with prior guidance.",
     "key_risks": [
-      "110-day financial-period age; no verified newer quarter in frozen inputs.",
-      "Forecast valuation is unauthenticated, and cash/coverage/customer-concentration evidence unavailable.",
-      "No filing index: risks outside the visible financial statements remain unavailable."
+      "Gross margin is falling: non-GAAP gross margin went 77% to 75% to 73% across Q2-Q4 FY2026, with about 71% guided for Q1 FY2027 as custom XPU and memory mix dilutes it (Finviz post-earnings analysis, 2026-12-09)",
+      "Financing exposure is growing: residual value guarantees are expected to rise from about $1.5B to about $50B by end of FY2027, plus wafer and memory prepayments. This credit risk is tied to AI customers such as Anthropic (Finviz, Stocktwits)",
+      "Customer concentration: AI revenue ($22.3B of $35.4B in Q4) depends on a few hyperscaler and frontier-lab XPU customers. Management cites four XPU customers for FY2027 and five frontier model builders, down from six (Finviz)",
+      "Management did not explicitly reaffirm the FY2028 targets ($230B AI revenue, >$30 EPS) and acknowledged possible FY2027 deployment delays (Benzinga)",
+      "VMware software is decelerating: guided down sequentially to $8.6B, with ARR growth slowing from 19% to 15% to double digit (Finviz)",
+      "Leverage: about $57.2B of long-term debt (8-K), with significant indebtedness and VMware-related tax liabilities flagged as risk factors. No filing index is available for AVGO, so filing-sourced risks beyond the 8-K were not searched",
+      "Valuation: the provider trailing P/E of 44.5 leaves little room for error if AI capex slows"
     ],
     "key_strengths": [
-      "Strong multi-period revenue, margin and free-cash-flow observations.",
-      "Debt fell across the last two reported observations."
+      "Quarterly net income in the Layer-1 data rose 216% YoY ($4.14B to $13.09B, FQ ending July)",
+      "Quarterly FCF rose in each of five observed periods, from $7.0B to $13.7B. FY2026 FCF was $45.3B (8-K)",
+      "The balance sheet is deleveraging: reported total debt fell from $64.2B to $59.4B (about $57.2B at FY-end per the 8-K) while equity rose from $73.3B to $99.7B",
+      "Q4 FY2026 beat and raised: revenue $35.4B (+97%), AI revenue $22.3B (+245%), Q1 guidance $38.7B vs about $37.2B consensus, FY2027 AI target raised to $125B (SEC 8-K, stockanalysis.com)",
+      "Capital return: dividend up 11% to $0.72 per quarter, new $20B buyback through 2027-12-31 (8-K)",
+      "Analyst consensus in the data is 47 of 50 buy or strong buy, with no sell ratings",
+      "Leadership is stable: Hock Tan's performance award runs through FY2030. The CFO transition to Amie Thuener took effect 2026-06-12 (Broadcom IR)"
     ],
-    "summary": "Fundamentals support a medium-confidence buy on operating growth, positive cash flow and falling debt. This is an operating-quality view, not a verified price discount; the July-quarter age limits confidence."
+    "summary": "Layer-1 data shows net income tripling YoY, FCF rising steadily and leverage falling. Broadcom's 2026-12-09 Q4 FY2026 report (revenue $35.4B +97%, AI $22.3B +245%, Q1 guide $38.7B, FY27 AI target raised to $125B) supports the growth case. Shrinking gross margins (73% heading to about 71%), up to about $50B of planned customer-financing guarantees, a softer reaffirmation of FY2028 targets and a 44.5x provider trailing P/E keep this at buy with medium confidence, not strong buy."
   },
   "sentiment": {
-    "signal": "neutral",
+    "signal": "buy",
     "confidence": "medium",
-    "news_tone": "mixed",
-    "news_summary": "Reuters and the October 26 issuer-hosted announcement describe $63 billion of third-party financing for Anthropic infrastructure using Broadcom technology. This is evidence of a funding structure, not guaranteed future revenue or proof Broadcom bears no residual risk. Provider-current recommendation period 0m, observed 2026-11-18: strong_buy=8, buy=40, hold=3, sell=0, strong_sell=0. This is an aggregate snapshot, not verified individual rating changes. Sources: https://www.fidelity.com/news/article/technology/202610261716RTRSNEWSCOMBINED_L3N46C1PP_1; https://investors.broadcom.com/node/64786/pdf",
+    "news_tone": "positive",
+    "news_summary": "Tool headlines (all dated 2026-12-12; TIKR, 24/7 Wall St., Benzinga, Motley Fool, MarketBeat, Insider Monkey) are dominated by the fiscal Q4 FY26 beat: an AI-chip beat of about $600M (TIKR), a ~100% growth guide and an 11% weekly gain (TIKR), shares 'soar' (Insider Monkey), and Broadcom framed as a better 2027 buy than Nvidia (Motley Fool). Web checks confirm the report was released Dec 9, 2026 with revenue of $35.44B vs $34.88B est. and adj. EPS $3.91 vs $3.81, and Q1 FY27 guidance above consensus (Stocktwits, Finviz); the FY27 AI revenue target was raised to $125B from $115B (FourWeekMBA). The reaction was two-stage: an intraday spike of ~9% on Dec 10 faded to a ~2% gain while seven of eight tracked AI stocks fell on renewed data-center financing worries (Nscale pausing a West Virginia project; FourWeekMBA citing Reuters), then the stock added ~8.7% on Dec 11 (repo price bar close 350.80). Analyst flow after the print is one-sided: MarketBeat counts every tracked analyst raising targets except UBS (-$5 to $485), with BofA $460->$500, Jefferies $500->$550, JPMorgan reiterating $600 top pick (Nasdaq/MarketBeat). The repo's recommendation table (period 0m) shows 8 Strong Buy, 39 Buy, 3 Hold, 0 Sell, unchanged from -1m. Earlier in the window, Morgan Stanley named AVGO its top semi pick over Nvidia and BofA reiterated Buy on Nov 30 (Motley Fool), after Rothschild & Co Redburn's Nov 13 downgrade to Neutral with a $398 target (TIKR), just before the window. Negatives: a ~7.8% drop on Dec 4 tied to reports that OpenAI missed internal revenue targets, alongside Nvidia and AMD (journalarta, Trefis); gross margin guided to ~73% from ~78% on custom-chip mix (TIKR); and growing compute-lease guarantees to AI customers (a disclosed $29B backstop and a reported ~$43B Anthropic rack backstop; SemiWiki, TIKR, FourWeekMBA), echoed in the tool headline about Broadcom 'propping up two AI startups' (Benzinga). A reported $50B lease-guarantee figure for FY27 rests on one source (Crypto Briefing) and is unconfirmed.",
     "key_themes": [
-      "AI compute funding",
-      "Customer concentration",
-      "Financing interdependence"
+      "Q4 FY26 beat-and-raise on custom AI silicon",
+      "FY27 AI revenue target raised to $125B",
+      "Broad price-target raises with near-unanimous Buy ratings",
+      "Custom-chip/Ethernet positioning versus Nvidia",
+      "Vendor financing and lease-guarantee exposure to AI customers",
+      "Gross-margin dilution from custom-chip mix",
+      "Customer-concentration risk (OpenAI revenue miss, mystery fifth customer)",
+      "AI data-center financing worries hitting the sector"
     ],
     "notable_headlines": [
-      "Banks and investors provide $63 billion financing for Broadcom equipment deployed for Anthropic",
-      "Bank of America, Blackstone, Citi and Morgan Stanley Announce Landmark $63 Billion Financing Structure to Enable AI Compute Capacity in Partnership with Broadcom"
+      "Broadcom\u2019s AI Chips Beat by $600 Million. Nothing Else Moved the Needle",
+      "Is xAI Broadcom\u2019s Mystery Fifth AI Customer? Two Analysts Think So",
+      "Broadcom Is Propping Up Two AI Startups, but Hock Tan Expects Them to Walk Soon: 'We Expect Them to Be Independent\u2026'",
+      "Broadcom Just Proved Why It's a Better Buy Than Nvidia for 2027",
+      "Broadcom Is Up 11% in a Week. Is Its 100% Growth Guide Really That Good?",
+      "MarketBeat Week in Review - 12/7 - 12/11",
+      "Broadcom\u2019s AI Revenue Goes From \u201cSomething Like $125 Billion\u201d to $230 Billion-Plus, per Stephanie Link. Can It Deliver?",
+      "\u201cLook Who\u2019s Laughing Now,\u201d Says Broadcom\u2019s Chip Chief. Custom Chips Now Give Broadcom Pricing Power",
+      "\u201cProprietary Equals Lock-In, Which Equals Super Expensive,\u201d Says Broadcom. Warning for Nvidia\u2019s NVLink",
+      "Broadcom (AVGO) Shares Soar. Investors Cheer Over 3 Reasons"
     ],
     "social_sentiment": null,
-    "summary": "The Anthropic capacity deal supports a growth narrative but introduces funding and concentration questions. Broadly bullish aggregate recommendations alone do not establish a fresh sentiment turn."
+    "summary": "Sentiment is bullish: the Dec 9 beat-and-raise drew near-universal target raises, and AVGO rose even during the Dec 10 AI-financing selloff, ending the week up ~11%. Confidence is medium because coverage is near-unanimously positive (47 of 50 tracked ratings are Buy or Strong Buy), which is a crowding warning, and because lease-guarantee exposure, margin dilution and OpenAI-linked demand worries each moved the stock sharply this month."
   },
   "technical": {
     "signal": "neutral",
     "confidence": "medium",
-    "trend": "Short-term recovery above SMA20, still below SMA50 and SMA200.",
-    "rsi_14": 47.3421,
-    "rsi_assessment": "RSI 47.34 is balanced; the prior oversold condition has eased without a bullish regime confirmation.",
-    "macd_assessment": "Histogram +3.3951 is improving, although the MACD line remains negative at -1.4212.",
-    "volume_assessment": "Latest volume 0.94x average; the rebound lacks decisive volume confirmation.",
+    "trend": "Mixed: short-term rebound inside a longer-term downtrend. Price 350.80 is above SMA-20 (326.74) and SMA-50 (334.60, +4.84%) but below SMA-200 (366.29, -4.23%), 28.9% below the 52-week high (493.32) and down 14.4% over 252 bars; 5-bar return +10.6% vs 20-bar -3.7%.",
+    "rsi_14": 66.2783,
+    "rsi_assessment": "RSI-14 at 66.3 is strong but not yet overbought (>70); momentum has recovered sharply from the late-November sell-off, leaving limited room before overbought territory.",
+    "macd_assessment": "MACD histogram is positive (+1.95) with the MACD line (-1.57) above the signal line (-3.52), a bullish crossover, but both lines are still below zero, so this is improving momentum within a weak intermediate trend rather than a confirmed uptrend.",
+    "volume_assessment": "The 2026-12-11 +8.7% bar (322.66 to 350.80) came on 59.6M shares, 1.85x the 20-day average, following 57.0M on 12-10, which confirms buying interest; the 2026-11-20 -12.2% drop also came on heavy volume (60.1M), so volume is elevated in both directions. ATR-14 of 18.28 (~5.2% of price) and 20-bar daily volatility of 4.7% indicate a high-volatility regime. No single-day move above 15% in the last year; historical >15% days (2020-03-16/18/19, 2024-12-13 +24.4%, 2025-01-27 -17.4%, 2025-04-09 +18.7%) align with known market/earnings events rather than data errors.",
     "support_levels": [
-      289.77,
-      327.8
+      278.0,
+      300.86,
+      329.5
     ],
     "resistance_levels": [
-      356.85,
-      369.82
+      353.22,
+      369.26,
+      380.84
     ],
-    "summary": "AVGO has recovered above its 20-day average and is only 0.77% below SMA50, but remains 6.81% below SMA200. The 2.90% five-bar gain and positive histogram are constructive while the wider trend and large ATR leave the recovery unconfirmed."
+    "summary": "AVGO broke back above its 20- and 50-day averages on 1.85x volume with a bullish MACD crossover, but it remains below the 200-day SMA (366.29) and 29% off its 52-week high, so the longer trend is still down. With RSI at 66 and price at 84% of the Bollinger band, the setup is neutral with an upside bias: a close above 366-369 would confirm trend repair, while losing 329.5 would reopen the 300-278 range."
   },
   "macro": {
     "signal": "neutral",
     "confidence": "medium",
-    "fed_impact": "Observed FRED DFF 3.88% as of 2026-11-16; the October 28 Fed statement held its target at 3.75%-4.00% with two hike dissents. No new easing catalyst is observed. Source: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
-    "interest_rate_outlook": "Hike risk remains conditional, not a forecast. The November 10 BLS release shows October CPI +0.4% month on month and core +0.3%; October annual inflation is unavailable. The snapshot 3.72% annual figure is September. Source: https://www.bls.gov/news.release/cpi.nr0.htm",
+    "fed_impact": "Snapshot (FRED:DFF, as of 2026-12-10): effective fed funds 4.14%, consistent with the [web-verified] 2026-12-09 FOMC unanimous 25bp hike to 4.00-4.25% with two more hikes signaled for 2027. A tightening cycle raises the discount rate on long-duration, high-multiple semis; AVGO beta 1.50 amplifies rate-driven multiple compression.",
+    "interest_rate_outlook": "Rising: snapshot CPI 3.73% y/y (FRED:CPIAUCSL, 2026-11) sits well above target; [web-verified] Nov 2026 core CPI +0.2% m/m, 2.9% y/y and headline -0.1% m/m make a 2027 pause possible but the Fed's signal is two more hikes. Higher real rates raise AVGO's cost of capital on its VMware-related debt refinancing and pressure hyperscaler capex financing at the margin.",
     "fx_impact": null,
     "sector_macro_factors": [
-      "Snapshot annual CPI 3.72% refers to September 2026; latest October annual comparison is unavailable.",
-      "A sustained 3.88% effective policy rate is a discount-rate and funding-cost hurdle; it does not establish whether this company is overvalued or whether AI demand will slow."
+      "Snapshot: CPI year-over-year 3.73% for 2026-11 (FRED:CPIAUCSL); fed funds 4.14% (FRED:DFF) - restrictive and tightening rate backdrop for high-multiple semiconductors",
+      "[web-verified] BIS interim final rule 2026-11-16 (effective 2026-11-19): licenses required for advanced-computing exports to Singapore/Malaysia/Thailand/Indonesia/Brazil and for data centers serving China-HQ firms; no Broadcom-specific impact disclosed in coverage (akingump.com, hklaw.com, thestar.com.my)",
+      "[web, Jan 2026] Section 232: 25% tariff on a narrow set of advanced AI chips with broader Phase 2 flagged; CCIA (Jun 2026, industry estimate) says a 25% Phase 2 tariff could consume most of the equity IRR cushion on debt-financed data centers - risk to AI capex financing (thomsonreuters.com, ccianet.org)",
+      "[web-verified] AVGO FQ4 FY2026 (reported 2026-12-09, within cutoff): AI semi revenue $22.3B (+245% y/y), FY2027 AI guide raised to $125B - demand so far insensitive to the rate cycle (sec.gov 8-K, stockanalysis.com)"
     ],
     "geopolitical_risks": [],
-    "summary": "Technology: policy remains restrictive relative to low-rate conditions, but the snapshot supplies no decisive new stock-specific macro shock. A sustained 3.88% effective policy rate is a discount-rate and funding-cost hurdle; it does not establish whether this company is overvalued or whether AI demand will slow. Macro is neutral, not an endorsement; FX direction, long-bond yields and sector-specific forecasts are unavailable here."
+    "summary": "Macro backdrop is a headwind: snapshot fed funds 4.14% and CPI 3.73% y/y, with a [web-verified] 2026-12-09 hike and two more signaled, plus a 21-month-high dollar, pressure multiples for a 1.5-beta semi. [web-verified] The 2026-11-16 BIS rule adds export-licensing friction in SE Asia, yet AVGO's 2026-12-09 FY2027 AI guide raise to $125B shows demand has not yet bent to rates. Net: neutral with a bearish macro tilt."
   },
   "pipeline_mode": "in-session"
 }
