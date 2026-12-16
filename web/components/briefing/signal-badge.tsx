@@ -13,7 +13,7 @@ import type { Confidence, Signal } from "@/lib/types";
  * and a tinted chip at list density would fight the consensus axis.
  */
 const SIZE_CLS = {
-  sm: "text-mini",
+  sm: "text-micro",
   md: "text-micro",
   lg: "text-micro",
   xl: "text-xs",
@@ -55,12 +55,10 @@ export function SignalBadge({
     <div className={cn("inline-flex items-baseline gap-2", className)}>
       <span
         className={cn(
-          "inline-flex items-baseline gap-1.5 uppercase [font-stretch:125%]",
+          "inline-flex items-baseline gap-1.5 [font-stretch:125%]",
           // At list density the badge repeats 26 times — it labels, it should
-          // not shout. Weight and tracking open up only at the detail sizes.
-          size === "sm" || size === "md"
-            ? "font-medium tracking-[0.06em]"
-            : "font-semibold tracking-[0.09em]",
+          // not shout. Weight opens up only at the detail sizes.
+          size === "sm" || size === "md" ? "font-medium" : "font-semibold",
           SIZE_CLS[size],
           SIGNAL_CLS[signal],
         )}

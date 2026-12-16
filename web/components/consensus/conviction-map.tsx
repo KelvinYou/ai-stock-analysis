@@ -137,11 +137,14 @@ export function ConvictionMap({ tickers }: { tickers: TickerSummary[] }) {
               tick={{ fill: "hsl(var(--graphite))", fontSize: 11 }}
               tickLine={false}
               axisLine={{ stroke: "hsl(var(--rule))" }}
-              width={42}
+              // Wide enough that the rotated title clears the "100%" tick
+              // instead of printing over the 50% line.
+              width={60}
               label={{
                 value: "agreement",
                 angle: -90,
                 position: "insideLeft",
+                offset: 4,
                 fill: "hsl(var(--graphite))",
                 fontSize: 11,
               }}

@@ -45,7 +45,7 @@ export function NeedsALook({
   const hidden = all.length - items.length;
 
   return (
-    <div className="px-2 py-3">
+    <div className="py-3">
       <div className="flex items-baseline justify-between gap-2 px-3">
         <h2 className="eyebrow">Needs a look</h2>
         {all.length > 0 && (

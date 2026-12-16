@@ -354,7 +354,7 @@ export function TickerBrowser({ tickers }: { tickers: TickerSummary[] }) {
                 setSearch(e.target.value);
                 setVisible(INITIAL_VISIBLE);
               }}
-              placeholder="Search symbol or name"
+              placeholder="Symbol or name"
               className="h-9 w-full rounded-md border bg-background px-3 text-sm transition-colors placeholder:text-graphite focus:border-action"
             />
             {search && (

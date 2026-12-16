@@ -186,13 +186,14 @@
     color: hsl(var(--ink));
   }
 
-  /* Small caps signage for eyebrows and column heads. */
+  /* Signage for eyebrows and column heads: the wide cut carries it, so it stays
+     sentence case at a readable size instead of shouting in tracked capitals. */
   .eyebrow {
     font-stretch: 125%;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
     color: hsl(var(--graphite));
   }
 

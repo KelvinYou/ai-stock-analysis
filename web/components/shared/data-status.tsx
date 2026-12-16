@@ -86,19 +86,15 @@ function Stat({
   return (
     <div
       className={cn(
-        "rounded-lg border bg-card p-3",
+        "rounded-lg border bg-card p-4",
         tone === "warn" && "border-l-2 border-l-halt",
       )}
       title={hint}
     >
       <div className="eyebrow">{label}</div>
-      <div className="num mt-1 text-base font-semibold tracking-tight text-ink">
-        {value}
-      </div>
+      <div className="num mt-2 text-2xl leading-none text-ink">{value}</div>
       {tone === "warn" && (
-        <div className="mt-1 text-mini font-medium uppercase tracking-[0.07em] text-halt">
-          Needs attention
-        </div>
+        <div className="mt-2 text-micro font-medium text-halt">Needs attention</div>
       )}
     </div>
   );

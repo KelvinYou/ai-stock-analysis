@@ -64,7 +64,7 @@ export function BookShape({ tickers }: { tickers: TickerNavSummary[] }) {
           )}
         </div>
 
-        <div className="mt-1.5 flex justify-between text-mini uppercase tracking-[0.06em] text-graphite">
+        <div className="mt-1.5 flex justify-between text-mini text-graphite">
           <span>Sell</span>
           <span>Buy</span>
         </div>
