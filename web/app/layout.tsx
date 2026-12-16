@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { AppShell } from "@/components/layout/app-shell";
+import { DevAnnotations } from "@/components/shared/dev-annotations";
 import { themeScript } from "@/components/shared/theme-toggle";
 import { listTickerNavSummaries } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
@@ -65,6 +66,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           Skip to main content
         </a>
         <AppShell tickers={navTickers}>{children}</AppShell>
+        <DevAnnotations />
       </body>
     </html>
   );
