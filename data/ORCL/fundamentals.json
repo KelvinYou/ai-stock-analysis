@@ -6,58 +6,46 @@
     "industry": "Software - Infrastructure",
     "market": "US",
     "currency": "USD",
-    "market_cap": 350492721152.0,
-    "pe_ratio": 19.1843,
-    "forward_pe": 10.35794,
-    "dividend_yield": 1.78,
+    "market_cap": 376765054976.0,
+    "pe_ratio": 20.479523,
+    "forward_pe": 11.057253,
+    "dividend_yield": 1.67,
     "beta": 1.813,
     "fifty_two_week_high": 250.25,
     "fifty_two_week_low": 92.27
   },
   "financials": {
-    "revenue": null,
-    "net_income": 4760000000.0,
-    "total_debt": 155931000000.0,
-    "total_equity": 66772000000.0,
-    "free_cash_flow": -5396000000.0,
+    "revenue": 22089000000.0,
+    "net_income": null,
+    "total_debt": null,
+    "total_equity": null,
+    "free_cash_flow": null,
     "gross_margin": null,
     "operating_margin": null,
     "net_margin": null,
-    "fiscal_period_end": "2026-08-31",
-    "available_as_of": "2026-12-17",
+    "fiscal_period_end": "2026-11-30",
+    "available_as_of": "2026-12-18",
     "availability_source": "yahoo_current_provider_observed_at_capture",
-    "fiscal_period_start": "2026-06-01",
+    "fiscal_period_start": "2026-09-01",
     "period_kind": "quarter",
     "currency": "USD",
-    "debt_scope": "reported_total",
-    "diluted_eps": null,
+    "debt_scope": "unavailable",
+    "diluted_eps": 1.58,
     "diluted_eps_currency": "USD",
     "shares_outstanding": null,
     "share_basis": null,
     "fact_provenance": {
-      "net_income": {
+      "revenue": {
         "source": "yahoo_current_provider",
-        "fiscal_period_end": "2026-08-31",
+        "fiscal_period_end": "2026-11-30",
         "frequency": "quarter",
-        "observed_at": "2026-12-17T06:21:50.921868+00:00"
+        "observed_at": "2026-12-18T05:44:51.057127+00:00"
       },
-      "total_debt": {
+      "diluted_eps": {
         "source": "yahoo_current_provider",
-        "fiscal_period_end": "2026-08-31",
+        "fiscal_period_end": "2026-11-30",
         "frequency": "quarter",
-        "observed_at": "2026-12-17T06:21:50.921868+00:00"
-      },
-      "total_equity": {
-        "source": "yahoo_current_provider",
-        "fiscal_period_end": "2026-08-31",
-        "frequency": "quarter",
-        "observed_at": "2026-12-17T06:21:50.921868+00:00"
-      },
-      "free_cash_flow": {
-        "source": "yahoo_current_provider",
-        "fiscal_period_end": "2026-08-31",
-        "frequency": "quarter",
-        "observed_at": "2026-12-17T06:21:50.921868+00:00"
+        "observed_at": "2026-12-18T05:44:51.057127+00:00"
       }
     }
   },
@@ -72,7 +60,7 @@
       "operating_margin": null,
       "net_margin": null,
       "fiscal_period_end": "2025-08-31",
-      "available_as_of": "2026-12-17",
+      "available_as_of": "2026-12-18",
       "availability_source": "yahoo_current_provider_observed_at_capture",
       "fiscal_period_start": null,
       "period_kind": "quarter",
@@ -87,221 +75,376 @@
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-08-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-17T06:21:50.921868+00:00"
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
         },
         "total_debt": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-08-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-17T06:21:50.921868+00:00"
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
         },
         "total_equity": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-08-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-17T06:21:50.921868+00:00"
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
         },
         "free_cash_flow": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-08-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-17T06:21:50.921868+00:00"
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
         }
       }
     },
     {
-      "revenue": null,
+      "revenue": 16058000000.0,
       "net_income": 6135000000.0,
       "total_debt": 124386000000.0,
       "total_equity": 29951000000.0,
       "free_cash_flow": -9967000000.0,
-      "gross_margin": null,
-      "operating_margin": null,
-      "net_margin": null,
+      "gross_margin": 0.6653381492091169,
+      "operating_margin": 0.3212106115331922,
+      "net_margin": 0.3820525594719143,
       "fiscal_period_end": "2025-11-30",
-      "available_as_of": "2026-12-17",
+      "available_as_of": "2026-12-18",
       "availability_source": "yahoo_current_provider_observed_at_capture",
       "fiscal_period_start": "2025-09-01",
       "period_kind": "quarter",
       "currency": "USD",
       "debt_scope": "reported_total",
-      "diluted_eps": null,
+      "diluted_eps": 2.1,
       "diluted_eps_currency": "USD",
       "shares_outstanding": null,
       "share_basis": null,
       "fact_provenance": {
+        "revenue": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2025-11-30",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        },
         "net_income": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-11-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-17T06:21:50.921868+00:00"
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
         },
         "total_debt": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-11-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-17T06:21:50.921868+00:00"
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
         },
         "total_equity": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-11-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-17T06:21:50.921868+00:00"
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
         },
         "free_cash_flow": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-11-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-17T06:21:50.921868+00:00"
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        },
+        "diluted_eps": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2025-11-30",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        },
+        "gross_margin": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2025-11-30",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        },
+        "operating_margin": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2025-11-30",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        },
+        "net_margin": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2025-11-30",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
         }
       }
     },
     {
-      "revenue": null,
+      "revenue": 17190000000.0,
       "net_income": 3721000000.0,
       "total_debt": 153117000000.0,
       "total_equity": 38495000000.0,
       "free_cash_flow": -11484000000.0,
-      "gross_margin": null,
-      "operating_margin": null,
-      "net_margin": null,
+      "gross_margin": 0.645607911576498,
+      "operating_margin": 0.32792321116928447,
+      "net_margin": 0.2164630599185573,
       "fiscal_period_end": "2026-02-28",
-      "available_as_of": "2026-12-17",
+      "available_as_of": "2026-12-18",
       "availability_source": "yahoo_current_provider_observed_at_capture",
       "fiscal_period_start": "2025-12-01",
       "period_kind": "quarter",
       "currency": "USD",
       "debt_scope": "reported_total",
-      "diluted_eps": null,
+      "diluted_eps": 1.27,
       "diluted_eps_currency": "USD",
       "shares_outstanding": null,
       "share_basis": null,
       "fact_provenance": {
+        "revenue": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2026-02-28",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        },
         "net_income": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-02-28",
           "frequency": "quarter",
-          "observed_at": "2026-12-17T06:21:50.921868+00:00"
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
         },
         "total_debt": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-02-28",
           "frequency": "quarter",
-          "observed_at": "2026-12-17T06:21:50.921868+00:00"
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
         },
         "total_equity": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-02-28",
           "frequency": "quarter",
-          "observed_at": "2026-12-17T06:21:50.921868+00:00"
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
         },
         "free_cash_flow": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-02-28",
           "frequency": "quarter",
-          "observed_at": "2026-12-17T06:21:50.921868+00:00"
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        },
+        "diluted_eps": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2026-02-28",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        },
+        "gross_margin": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2026-02-28",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        },
+        "operating_margin": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2026-02-28",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        },
+        "net_margin": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2026-02-28",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
         }
       }
     },
     {
-      "revenue": null,
+      "revenue": 19184000000.0,
       "net_income": 4304000000.0,
       "total_debt": 156189000000.0,
       "total_equity": 42508000000.0,
       "free_cash_flow": -1873000000.0,
-      "gross_margin": null,
-      "operating_margin": null,
-      "net_margin": null,
+      "gross_margin": 0.6522623019182652,
+      "operating_margin": 0.3625417014178482,
+      "net_margin": 0.2243536280233528,
       "fiscal_period_end": "2026-05-31",
-      "available_as_of": "2026-12-17",
+      "available_as_of": "2026-12-18",
       "availability_source": "yahoo_current_provider_observed_at_capture",
       "fiscal_period_start": "2026-03-01",
       "period_kind": "quarter",
       "currency": "USD",
       "debt_scope": "reported_total",
-      "diluted_eps": null,
+      "diluted_eps": 1.45,
       "diluted_eps_currency": "USD",
       "shares_outstanding": null,
       "share_basis": null,
       "fact_provenance": {
+        "revenue": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2026-05-31",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        },
         "net_income": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-05-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-17T06:21:50.921868+00:00"
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
         },
         "total_debt": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-05-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-17T06:21:50.921868+00:00"
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
         },
         "total_equity": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-05-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-17T06:21:50.921868+00:00"
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
         },
         "free_cash_flow": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-05-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-17T06:21:50.921868+00:00"
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        },
+        "diluted_eps": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2026-05-31",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        },
+        "gross_margin": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2026-05-31",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        },
+        "operating_margin": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2026-05-31",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        },
+        "net_margin": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2026-05-31",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
         }
       }
     },
     {
-      "revenue": null,
+      "revenue": 19345000000.0,
       "net_income": 4760000000.0,
       "total_debt": 155931000000.0,
       "total_equity": 66772000000.0,
       "free_cash_flow": -5396000000.0,
-      "gross_margin": null,
-      "operating_margin": null,
-      "net_margin": null,
+      "gross_margin": 0.6002584647195658,
+      "operating_margin": 0.35264926337554925,
+      "net_margin": 0.24605841302662187,
       "fiscal_period_end": "2026-08-31",
-      "available_as_of": "2026-12-17",
+      "available_as_of": "2026-12-18",
       "availability_source": "yahoo_current_provider_observed_at_capture",
       "fiscal_period_start": "2026-06-01",
       "period_kind": "quarter",
       "currency": "USD",
       "debt_scope": "reported_total",
-      "diluted_eps": null,
+      "diluted_eps": 1.56,
       "diluted_eps_currency": "USD",
       "shares_outstanding": null,
       "share_basis": null,
       "fact_provenance": {
+        "revenue": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2026-08-31",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        },
         "net_income": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-08-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-17T06:21:50.921868+00:00"
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
         },
         "total_debt": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-08-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-17T06:21:50.921868+00:00"
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
         },
         "total_equity": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-08-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-17T06:21:50.921868+00:00"
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
         },
         "free_cash_flow": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-08-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-17T06:21:50.921868+00:00"
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        },
+        "diluted_eps": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2026-08-31",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        },
+        "gross_margin": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2026-08-31",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        },
+        "operating_margin": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2026-08-31",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        },
+        "net_margin": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2026-08-31",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        }
+      }
+    },
+    {
+      "revenue": 22089000000.0,
+      "net_income": null,
+      "total_debt": null,
+      "total_equity": null,
+      "free_cash_flow": null,
+      "gross_margin": null,
+      "operating_margin": null,
+      "net_margin": null,
+      "fiscal_period_end": "2026-11-30",
+      "available_as_of": "2026-12-18",
+      "availability_source": "yahoo_current_provider_observed_at_capture",
+      "fiscal_period_start": "2026-09-01",
+      "period_kind": "quarter",
+      "currency": "USD",
+      "debt_scope": "unavailable",
+      "diluted_eps": 1.58,
+      "diluted_eps_currency": "USD",
+      "shares_outstanding": null,
+      "share_basis": null,
+      "fact_provenance": {
+        "revenue": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2026-11-30",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
+        },
+        "diluted_eps": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2026-11-30",
+          "frequency": "quarter",
+          "observed_at": "2026-12-18T05:44:51.057127+00:00"
         }
       }
     }
   ],
   "valuation_price": {
-    "price": 112.41999816894531,
-    "price_date": "2026-12-16",
-    "available_as_of": "2026-12-17",
+    "price": 120.01000213623047,
+    "price_date": "2026-12-17",
+    "available_as_of": "2026-12-18",
     "currency": "USD",
     "share_basis": "yahoo-listed:ORCL",
     "source": "yahoo_plain_close_provider_observed_at_capture"
@@ -347,67 +490,67 @@
   ],
   "news_headlines": [
     {
-      "title": "What the latest VIX spike may be trying to tell investors",
-      "link": "https://finance.yahoo.com/video/what-the-latest-vix-spike-may-be-trying-to-tell-investors-175831474.html",
+      "title": "Tech Stocks Gain Footing, Micron Earnings, Howard Lutnick's Senate Hearing",
+      "link": "https://finance.yahoo.com/video/tech-stocks-gain-footing-micron-earnings-howard-lutnicks-senate-hearing-220924631.html",
       "publisher": "Yahoo Finance Video",
-      "published_at": "2026-12-16T17:58:31+00:00"
+      "published_at": "2026-12-17T22:09:24+00:00"
     },
     {
-      "title": "Oracle just showed its hand on its riskiest bet yet",
-      "link": "https://www.thestreet.com/investing/stocks/oracle-just-showed-its-hand-on-its-riskiest-bet-yet",
-      "publisher": "TheStreet",
-      "published_at": "2026-12-17T04:33:00+00:00"
+      "title": "The AI trade is back as funding fears ease",
+      "link": "https://finance.yahoo.com/video/the-ai-trade-is-back-as-funding-fears-ease-212640520.html",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-17T21:26:40+00:00"
     },
     {
-      "title": "Cerebras (CBRS) Shares Take Off 17% as Analyst Goes Bullish",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/cerebras-cbrs-shares-off-17-042529789.html",
-      "publisher": "Insider Monkey",
-      "published_at": "2026-12-17T04:25:29+00:00"
+      "title": "Oracle stock rises on OpenAI data center gas pipeline approval",
+      "link": "https://finance.yahoo.com/technology/article/oracle-stock-rises-on-openai-data-center-gas-pipeline-approval-173437038.html",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-17T17:34:37+00:00"
     },
     {
-      "title": "Can The Santa Claus Rally Survive AI Spending Fears? Dan Niles Points To Micron As The Next Test",
-      "link": "https://stocktwits.com/news-articles/markets/equity/dan-niles-santa-claus-rally-micron-earnings-orcl-jabil-ai-spending-2027-outlook/cNdcGBFRacJ",
-      "publisher": "Stocktwits",
-      "published_at": "2026-12-17T02:21:52+00:00"
+      "title": "Rich TV: Four stocks to watch heading into 2027",
+      "link": "https://investorshub.advfn.com/market-news/article/42144/rich-tv-four-stocks-to-watch-heading-into-2027",
+      "publisher": "InvestorsHub",
+      "published_at": "2026-12-18T04:00:00+00:00"
     },
     {
-      "title": "Review & Preview: Miracle on Wall Street?",
-      "link": "https://www.barrons.com/articles/stocks-today-indexes-rise-tech-enthusaism-179fb755?siteid=yhoof2&yptr=yahoo",
-      "publisher": "Barrons.com",
-      "published_at": "2026-12-17T00:55:00+00:00"
+      "title": "Oracle\u2019s AI Expansion Could Be a Big Win for Credo",
+      "link": "https://247wallst.com/investing/2026/12/17/oracles-ai-expansion-could-be-a-big-win-for-credo/",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-18T01:21:46+00:00"
     },
     {
-      "title": "Oracle wants to help pay power bills near its new data center",
-      "link": "https://www.thestreet.com/technology/oracle-wants-to-help-pay-power-bills",
-      "publisher": "TheStreet",
-      "published_at": "2026-12-16T22:47:00+00:00"
-    },
-    {
-      "title": "Stock Market Today, Dec. 16: Oracle Stock Jumps Nearly 4%, Extending Its Rally as AI Cloud Demand Accelerates",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-oracle-stock-jumps-nearly-4-extending-its-rally-as-ai-cloud-demand-accelerates/",
+      "title": "One Mistaken Assumption Could Signal an Opportunity in Oracle Stock",
+      "link": "https://www.fool.com/investing/2026/12/17/one-mistaken-assumption-could-signal-an-opportunity-in-oracle-stock/",
       "publisher": "Motley Fool",
-      "published_at": "2026-12-16T22:40:45+00:00"
+      "published_at": "2026-12-18T00:39:38+00:00"
     },
     {
-      "title": "Earnings Calendar and Analysis for This Week",
-      "link": "https://www.kiplinger.com/investing/stocks/17494/next-week-earnings-calendar-stocks",
-      "publisher": "Kiplinger",
-      "published_at": "2026-12-16T22:35:37+00:00"
+      "title": "Prediction: Even After Rally, Oracle Stock Has the Potential to Double by the End of 2027",
+      "link": "https://www.fool.com/investing/2026/12/17/prediction-even-after-rally-oracle-stock-has-the-potential-to-double-by-the-end-of-2027/",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-18T00:05:02+00:00"
     },
     {
-      "title": "Oracle\u2019s (ORCL) \u201cAI Gamble\u201d No Longer Needs a Home Run as Q2 Eases Funding Fears",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/oracle-orcl-ai-gamble-no-223012844.html",
-      "publisher": "TipRanks",
-      "published_at": "2026-12-16T22:30:12+00:00"
+      "title": "OpenAI \u201cOwes About $750 Billion\u201d in Computing Contracts, per Kara Swisher. Oracle Holders Are First in Line",
+      "link": "https://www.tikr.com/blog/openai-owes-about-750-billion-in-computing-contracts-per-kara-swisher-oracle-holders-are-first-in-line?ref=yahoofinance&tlnk=yf-261217-p8p63g3m",
+      "publisher": "TIKR",
+      "published_at": "2026-12-17T23:22:47+00:00"
     },
     {
-      "title": "ORCL Stock News: A $13.3 Billion Oracle Catalyst to Watch Today",
-      "link": "https://www.barchart.com/story/news/9319121/orcl-stock-news-a-13-3-billion-oracle-catalyst-to-watch-today",
-      "publisher": "Barchart",
-      "published_at": "2026-12-16T22:10:24+00:00"
+      "title": "Cerebras Systems (CBRS) Stock Fair Value Edges Lower As AI Multiple Resets Hit Targets",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/cerebras-systems-cbrs-stock-fair-231725926.html",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-12-17T23:17:25+00:00"
+    },
+    {
+      "title": "At 74, He Watches His $900,000 Roth 401(k) Lose Half Its Value in One Stock\u2019s Worst Year Since 2001. No Required Withdrawal Forces Him to Sell at the Bottom",
+      "link": "https://247wallst.com/personal-finance/2026/12/17/at-74-he-watches-his-900000-roth-401k-lose-half-its-value-in-one-stocks-worst-year-since-2001-no-required-withdrawal-forces-him-to-sell-at-the-bottom/",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-17T23:02:32+00:00"
     }
   ],
   "provider_capture": "current",
   "news_max_age_days": null,
-  "fetched_at": "2026-12-17T06:21:50.921868Z"
+  "fetched_at": "2026-12-18T05:44:51.057127Z"
 }
