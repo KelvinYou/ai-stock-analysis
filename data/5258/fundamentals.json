@@ -6,58 +6,40 @@
     "industry": "Banks - Regional",
     "market": "MY",
     "currency": "MYR",
-    "market_cap": 4011657472.0,
-    "pe_ratio": 8.045455,
-    "forward_pe": 7.9269114,
-    "dividend_yield": 7.25,
+    "market_cap": 4124981248.0,
+    "pe_ratio": 8.272728,
+    "forward_pe": 8.150836,
+    "dividend_yield": 6.97,
     "beta": 0.179,
     "fifty_two_week_high": 2.55,
-    "fifty_two_week_low": 1.73
+    "fifty_two_week_low": 0.0
   },
   "financials": {
     "revenue": null,
-    "net_income": 139122000.0,
-    "total_debt": 5264474000.0,
-    "total_equity": 8133090000.0,
-    "free_cash_flow": -2686861000.0,
+    "net_income": null,
+    "total_debt": null,
+    "total_equity": null,
+    "free_cash_flow": null,
     "gross_margin": null,
     "operating_margin": null,
     "net_margin": null,
-    "fiscal_period_end": "2026-06-30",
-    "available_as_of": "2026-12-18",
+    "fiscal_period_end": "2026-09-30",
+    "available_as_of": "2026-12-25",
     "availability_source": "yahoo_current_provider_observed_at_capture",
-    "fiscal_period_start": "2026-04-01",
+    "fiscal_period_start": "2026-07-01",
     "period_kind": "quarter",
     "currency": "MYR",
-    "debt_scope": "reported_total",
-    "diluted_eps": null,
+    "debt_scope": "unavailable",
+    "diluted_eps": 0.0297,
     "diluted_eps_currency": "MYR",
     "shares_outstanding": null,
     "share_basis": null,
     "fact_provenance": {
-      "net_income": {
+      "diluted_eps": {
         "source": "yahoo_current_provider",
-        "fiscal_period_end": "2026-06-30",
+        "fiscal_period_end": "2026-09-30",
         "frequency": "quarter",
-        "observed_at": "2026-12-18T01:33:07.175991+00:00"
-      },
-      "total_debt": {
-        "source": "yahoo_current_provider",
-        "fiscal_period_end": "2026-06-30",
-        "frequency": "quarter",
-        "observed_at": "2026-12-18T01:33:07.175991+00:00"
-      },
-      "total_equity": {
-        "source": "yahoo_current_provider",
-        "fiscal_period_end": "2026-06-30",
-        "frequency": "quarter",
-        "observed_at": "2026-12-18T01:33:07.175991+00:00"
-      },
-      "free_cash_flow": {
-        "source": "yahoo_current_provider",
-        "fiscal_period_end": "2026-06-30",
-        "frequency": "quarter",
-        "observed_at": "2026-12-18T01:33:07.175991+00:00"
+        "observed_at": "2026-12-25T06:44:16.148586+00:00"
       }
     }
   },
@@ -72,7 +54,7 @@
       "operating_margin": null,
       "net_margin": null,
       "fiscal_period_end": "2025-03-31",
-      "available_as_of": "2026-12-18",
+      "available_as_of": "2026-12-25",
       "availability_source": "yahoo_current_provider_observed_at_capture",
       "fiscal_period_start": null,
       "period_kind": "quarter",
@@ -94,7 +76,7 @@
       "operating_margin": null,
       "net_margin": null,
       "fiscal_period_end": "2025-06-30",
-      "available_as_of": "2026-12-18",
+      "available_as_of": "2026-12-25",
       "availability_source": "yahoo_current_provider_observed_at_capture",
       "fiscal_period_start": "2025-04-01",
       "period_kind": "quarter",
@@ -109,25 +91,25 @@
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-06-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-18T01:33:07.175991+00:00"
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
         },
         "total_debt": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-06-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-18T01:33:07.175991+00:00"
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
         },
         "total_equity": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-06-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-18T01:33:07.175991+00:00"
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
         },
         "free_cash_flow": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-06-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-18T01:33:07.175991+00:00"
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
         }
       }
     },
@@ -141,13 +123,13 @@
       "operating_margin": null,
       "net_margin": null,
       "fiscal_period_end": "2025-09-30",
-      "available_as_of": "2026-12-18",
+      "available_as_of": "2026-12-25",
       "availability_source": "yahoo_current_provider_observed_at_capture",
       "fiscal_period_start": "2025-07-01",
       "period_kind": "quarter",
       "currency": "MYR",
       "debt_scope": "reported_total",
-      "diluted_eps": null,
+      "diluted_eps": 0.057,
       "diluted_eps_currency": "MYR",
       "shares_outstanding": null,
       "share_basis": null,
@@ -156,25 +138,31 @@
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-18T01:33:07.175991+00:00"
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
         },
         "total_debt": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-18T01:33:07.175991+00:00"
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
         },
         "total_equity": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-18T01:33:07.175991+00:00"
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
         },
         "free_cash_flow": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-18T01:33:07.175991+00:00"
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
+        },
+        "diluted_eps": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2025-09-30",
+          "frequency": "quarter",
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
         }
       }
     },
@@ -188,13 +176,13 @@
       "operating_margin": null,
       "net_margin": null,
       "fiscal_period_end": "2025-12-31",
-      "available_as_of": "2026-12-18",
+      "available_as_of": "2026-12-25",
       "availability_source": "yahoo_current_provider_observed_at_capture",
       "fiscal_period_start": "2025-10-01",
       "period_kind": "quarter",
       "currency": "MYR",
       "debt_scope": "reported_total",
-      "diluted_eps": null,
+      "diluted_eps": 0.0772,
       "diluted_eps_currency": "MYR",
       "shares_outstanding": null,
       "share_basis": null,
@@ -203,25 +191,31 @@
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-12-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-18T01:33:07.175991+00:00"
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
         },
         "total_debt": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-12-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-18T01:33:07.175991+00:00"
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
         },
         "total_equity": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-12-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-18T01:33:07.175991+00:00"
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
         },
         "free_cash_flow": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-12-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-18T01:33:07.175991+00:00"
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
+        },
+        "diluted_eps": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2025-12-31",
+          "frequency": "quarter",
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
         }
       }
     },
@@ -235,13 +229,13 @@
       "operating_margin": null,
       "net_margin": null,
       "fiscal_period_end": "2026-03-31",
-      "available_as_of": "2026-12-18",
+      "available_as_of": "2026-12-25",
       "availability_source": "yahoo_current_provider_observed_at_capture",
       "fiscal_period_start": "2026-01-01",
       "period_kind": "quarter",
       "currency": "MYR",
       "debt_scope": "reported_total",
-      "diluted_eps": null,
+      "diluted_eps": 0.0508,
       "diluted_eps_currency": "MYR",
       "shares_outstanding": null,
       "share_basis": null,
@@ -250,25 +244,31 @@
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-03-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-18T01:33:07.175991+00:00"
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
         },
         "total_debt": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-03-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-18T01:33:07.175991+00:00"
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
         },
         "total_equity": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-03-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-18T01:33:07.175991+00:00"
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
         },
         "free_cash_flow": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-03-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-18T01:33:07.175991+00:00"
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
+        },
+        "diluted_eps": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2026-03-31",
+          "frequency": "quarter",
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
         }
       }
     },
@@ -282,13 +282,13 @@
       "operating_margin": null,
       "net_margin": null,
       "fiscal_period_end": "2026-06-30",
-      "available_as_of": "2026-12-18",
+      "available_as_of": "2026-12-25",
       "availability_source": "yahoo_current_provider_observed_at_capture",
       "fiscal_period_start": "2026-04-01",
       "period_kind": "quarter",
       "currency": "MYR",
       "debt_scope": "reported_total",
-      "diluted_eps": null,
+      "diluted_eps": 0.061383,
       "diluted_eps_currency": "MYR",
       "shares_outstanding": null,
       "share_basis": null,
@@ -297,33 +297,68 @@
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-06-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-18T01:33:07.175991+00:00"
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
         },
         "total_debt": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-06-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-18T01:33:07.175991+00:00"
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
         },
         "total_equity": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-06-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-18T01:33:07.175991+00:00"
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
         },
         "free_cash_flow": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-06-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-18T01:33:07.175991+00:00"
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
+        },
+        "diluted_eps": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2026-06-30",
+          "frequency": "quarter",
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
+        }
+      }
+    },
+    {
+      "revenue": null,
+      "net_income": null,
+      "total_debt": null,
+      "total_equity": null,
+      "free_cash_flow": null,
+      "gross_margin": null,
+      "operating_margin": null,
+      "net_margin": null,
+      "fiscal_period_end": "2026-09-30",
+      "available_as_of": "2026-12-25",
+      "availability_source": "yahoo_current_provider_observed_at_capture",
+      "fiscal_period_start": "2026-07-01",
+      "period_kind": "quarter",
+      "currency": "MYR",
+      "debt_scope": "unavailable",
+      "diluted_eps": 0.0297,
+      "diluted_eps_currency": "MYR",
+      "shares_outstanding": null,
+      "share_basis": null,
+      "fact_provenance": {
+        "diluted_eps": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2026-09-30",
+          "frequency": "quarter",
+          "observed_at": "2026-12-25T06:44:16.148586+00:00"
         }
       }
     }
   ],
   "valuation_price": {
-    "price": 1.7699999809265137,
-    "price_date": "2026-12-18",
-    "available_as_of": "2026-12-18",
+    "price": 1.8200000524520874,
+    "price_date": "2026-12-24",
+    "available_as_of": "2026-12-25",
     "currency": "MYR",
     "share_basis": "yahoo-listed:5258.KL",
     "source": "yahoo_plain_close_provider_observed_at_capture"
@@ -334,8 +369,8 @@
       "index": 0,
       "period": "0m",
       "strongBuy": 0,
-      "buy": 1,
-      "hold": 7,
+      "buy": 2,
+      "hold": 6,
       "sell": 0,
       "strongSell": 0
     },
@@ -377,5 +412,5 @@
   ],
   "provider_capture": "current",
   "news_max_age_days": null,
-  "fetched_at": "2026-12-18T01:33:07.175991Z"
+  "fetched_at": "2026-12-25T06:44:16.148586Z"
 }
