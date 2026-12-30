@@ -45,22 +45,23 @@ export function DataStatus({
       {allStale && (
         <div role="status" className="border-l-2 border-halt bg-card px-4 py-3 text-sm">
           <p>
-            <span className="font-semibold text-halt">Every briefing is stale.</span>{" "}
+            <span className="font-semibold text-halt">
+              Research snapshot, not live signals.
+            </span>{" "}
             <span className="text-graphite">
-              The newest was written on{" "}
+              Prices update on trading days and run to{" "}
+              <span className="num text-ink">{priceAsOf ? fmtDateShort(priceAsOf) : "—"}</span>
+              . Briefings are written on demand; the newest is from{" "}
               <span className="num text-ink">
                 {briefingAsOf ? fmtDateShort(briefingAsOf) : "—"}
               </span>
-              ; prices run to{" "}
-              <span className="num text-ink">{priceAsOf ? fmtDateShort(priceAsOf) : "—"}</span>
               {lagDays != null && lagDays > 0 && (
                 <>
                   {" "}
-                  (<span className="num">{lagDays}</span> days later)
+                  (<span className="num">{lagDays}</span> days earlier)
                 </>
               )}
-              . Signals below are a record of past calls, not live ones. Rerun the
-              pipeline before acting.
+              , so every signal below is a record of a past call.
             </span>
           </p>
         </div>
