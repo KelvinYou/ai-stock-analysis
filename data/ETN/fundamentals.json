@@ -6,10 +6,10 @@
     "industry": "Specialty Industrial Machinery",
     "market": "US",
     "currency": "USD",
-    "market_cap": 129432657920.0,
-    "pe_ratio": 33.28272,
-    "forward_pe": 20.364103,
-    "dividend_yield": 1.32,
+    "market_cap": 128647897088.0,
+    "pe_ratio": 33.08092,
+    "forward_pe": 20.2427,
+    "dividend_yield": 1.33,
     "beta": 1.165,
     "fifty_two_week_high": 478.0,
     "fifty_two_week_low": 301.43
@@ -24,7 +24,7 @@
     "operating_margin": 0.1776014306471443,
     "net_margin": 0.12048731418352521,
     "fiscal_period_end": "2026-09-30",
-    "available_as_of": "2026-12-30",
+    "available_as_of": "2026-12-31",
     "availability_source": "yahoo_current_provider_observed_at_capture",
     "fiscal_period_start": "2026-07-01",
     "period_kind": "quarter",
@@ -39,59 +39,106 @@
         "source": "yahoo_current_provider",
         "fiscal_period_end": "2026-09-30",
         "frequency": "quarter",
-        "observed_at": "2026-12-30T06:58:58.609721+00:00"
+        "observed_at": "2026-12-31T07:03:30.432829+00:00"
       },
       "net_income": {
         "source": "yahoo_current_provider",
         "fiscal_period_end": "2026-09-30",
         "frequency": "quarter",
-        "observed_at": "2026-12-30T06:58:58.609721+00:00"
+        "observed_at": "2026-12-31T07:03:30.432829+00:00"
       },
       "total_debt": {
         "source": "yahoo_current_provider",
         "fiscal_period_end": "2026-09-30",
         "frequency": "quarter",
-        "observed_at": "2026-12-30T06:58:58.609721+00:00"
+        "observed_at": "2026-12-31T07:03:30.432829+00:00"
       },
       "total_equity": {
         "source": "yahoo_current_provider",
         "fiscal_period_end": "2026-09-30",
         "frequency": "quarter",
-        "observed_at": "2026-12-30T06:58:58.609721+00:00"
+        "observed_at": "2026-12-31T07:03:30.432829+00:00"
       },
       "free_cash_flow": {
         "source": "yahoo_current_provider",
         "fiscal_period_end": "2026-09-30",
         "frequency": "quarter",
-        "observed_at": "2026-12-30T06:58:58.609721+00:00"
+        "observed_at": "2026-12-31T07:03:30.432829+00:00"
       },
       "diluted_eps": {
         "source": "yahoo_current_provider",
         "fiscal_period_end": "2026-09-30",
         "frequency": "quarter",
-        "observed_at": "2026-12-30T06:58:58.609721+00:00"
+        "observed_at": "2026-12-31T07:03:30.432829+00:00"
       },
       "gross_margin": {
         "source": "yahoo_current_provider",
         "fiscal_period_end": "2026-09-30",
         "frequency": "quarter",
-        "observed_at": "2026-12-30T06:58:58.609721+00:00"
+        "observed_at": "2026-12-31T07:03:30.432829+00:00"
       },
       "operating_margin": {
         "source": "yahoo_current_provider",
         "fiscal_period_end": "2026-09-30",
         "frequency": "quarter",
-        "observed_at": "2026-12-30T06:58:58.609721+00:00"
+        "observed_at": "2026-12-31T07:03:30.432829+00:00"
       },
       "net_margin": {
         "source": "yahoo_current_provider",
         "fiscal_period_end": "2026-09-30",
         "frequency": "quarter",
-        "observed_at": "2026-12-30T06:58:58.609721+00:00"
+        "observed_at": "2026-12-31T07:03:30.432829+00:00"
       }
     }
   },
   "financial_history": [
+    {
+      "revenue": null,
+      "net_income": 982000000.0,
+      "total_debt": 11583000000.0,
+      "total_equity": 18606000000.0,
+      "free_cash_flow": 716000000.0,
+      "gross_margin": null,
+      "operating_margin": null,
+      "net_margin": null,
+      "fiscal_period_end": "2025-06-30",
+      "available_as_of": "2026-12-31",
+      "availability_source": "yahoo_current_provider_observed_at_capture",
+      "fiscal_period_start": null,
+      "period_kind": "quarter",
+      "currency": "USD",
+      "debt_scope": "reported_total",
+      "diluted_eps": null,
+      "diluted_eps_currency": "USD",
+      "shares_outstanding": null,
+      "share_basis": null,
+      "fact_provenance": {
+        "net_income": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2025-06-30",
+          "frequency": "quarter",
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
+        },
+        "total_debt": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2025-06-30",
+          "frequency": "quarter",
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
+        },
+        "total_equity": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2025-06-30",
+          "frequency": "quarter",
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
+        },
+        "free_cash_flow": {
+          "source": "yahoo_current_provider",
+          "fiscal_period_end": "2025-06-30",
+          "frequency": "quarter",
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
+        }
+      }
+    },
     {
       "revenue": 6988000000.0,
       "net_income": 1010000000.0,
@@ -102,9 +149,9 @@
       "operating_margin": 0.19562106468231252,
       "net_margin": 0.14453348597595878,
       "fiscal_period_end": "2025-09-30",
-      "available_as_of": "2026-12-30",
+      "available_as_of": "2026-12-31",
       "availability_source": "yahoo_current_provider_observed_at_capture",
-      "fiscal_period_start": null,
+      "fiscal_period_start": "2025-07-01",
       "period_kind": "quarter",
       "currency": "USD",
       "debt_scope": "reported_total",
@@ -117,55 +164,55 @@
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "net_income": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "total_debt": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "total_equity": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "free_cash_flow": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "diluted_eps": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "gross_margin": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "operating_margin": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "net_margin": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         }
       }
     },
@@ -179,7 +226,7 @@
       "operating_margin": 0.19645641389085755,
       "net_margin": 0.16045357902197024,
       "fiscal_period_end": "2025-12-31",
-      "available_as_of": "2026-12-30",
+      "available_as_of": "2026-12-31",
       "availability_source": "yahoo_current_provider_observed_at_capture",
       "fiscal_period_start": "2025-10-01",
       "period_kind": "quarter",
@@ -194,55 +241,55 @@
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-12-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "net_income": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-12-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "total_debt": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-12-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "total_equity": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-12-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "free_cash_flow": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-12-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "diluted_eps": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-12-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "gross_margin": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-12-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "operating_margin": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-12-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "net_margin": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2025-12-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         }
       }
     },
@@ -256,7 +303,7 @@
       "operating_margin": 0.15729432290967654,
       "net_margin": 0.11622600993155281,
       "fiscal_period_end": "2026-03-31",
-      "available_as_of": "2026-12-30",
+      "available_as_of": "2026-12-31",
       "availability_source": "yahoo_current_provider_observed_at_capture",
       "fiscal_period_start": "2026-01-01",
       "period_kind": "quarter",
@@ -271,74 +318,74 @@
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-03-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "net_income": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-03-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "total_debt": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-03-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "total_equity": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-03-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "free_cash_flow": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-03-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "diluted_eps": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-03-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "gross_margin": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-03-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "operating_margin": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-03-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "net_margin": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-03-31",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         }
       }
     },
     {
       "revenue": 8531000000.0,
-      "net_income": 821000000.0,
-      "total_debt": 21326000000.0,
-      "total_equity": 20254000000.0,
-      "free_cash_flow": 874000000.0,
-      "gross_margin": 0.33466182159184155,
-      "operating_margin": 0.16316961669206423,
-      "net_margin": 0.09623725237369593,
+      "net_income": null,
+      "total_debt": null,
+      "total_equity": null,
+      "free_cash_flow": null,
+      "gross_margin": null,
+      "operating_margin": null,
+      "net_margin": null,
       "fiscal_period_end": "2026-06-30",
-      "available_as_of": "2026-12-30",
+      "available_as_of": "2026-12-31",
       "availability_source": "yahoo_current_provider_observed_at_capture",
       "fiscal_period_start": "2026-04-01",
       "period_kind": "quarter",
       "currency": "USD",
-      "debt_scope": "reported_total",
+      "debt_scope": "unavailable",
       "diluted_eps": 2.11,
       "diluted_eps_currency": "USD",
       "shares_outstanding": null,
@@ -348,55 +395,13 @@
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-06-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
-        },
-        "net_income": {
-          "source": "yahoo_current_provider",
-          "fiscal_period_end": "2026-06-30",
-          "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
-        },
-        "total_debt": {
-          "source": "yahoo_current_provider",
-          "fiscal_period_end": "2026-06-30",
-          "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
-        },
-        "total_equity": {
-          "source": "yahoo_current_provider",
-          "fiscal_period_end": "2026-06-30",
-          "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
-        },
-        "free_cash_flow": {
-          "source": "yahoo_current_provider",
-          "fiscal_period_end": "2026-06-30",
-          "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "diluted_eps": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-06-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
-        },
-        "gross_margin": {
-          "source": "yahoo_current_provider",
-          "fiscal_period_end": "2026-06-30",
-          "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
-        },
-        "operating_margin": {
-          "source": "yahoo_current_provider",
-          "fiscal_period_end": "2026-06-30",
-          "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
-        },
-        "net_margin": {
-          "source": "yahoo_current_provider",
-          "fiscal_period_end": "2026-06-30",
-          "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         }
       }
     },
@@ -410,7 +415,7 @@
       "operating_margin": 0.1776014306471443,
       "net_margin": 0.12048731418352521,
       "fiscal_period_end": "2026-09-30",
-      "available_as_of": "2026-12-30",
+      "available_as_of": "2026-12-31",
       "availability_source": "yahoo_current_provider_observed_at_capture",
       "fiscal_period_start": "2026-07-01",
       "period_kind": "quarter",
@@ -425,63 +430,63 @@
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "net_income": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "total_debt": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "total_equity": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "free_cash_flow": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "diluted_eps": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "gross_margin": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "operating_margin": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         },
         "net_margin": {
           "source": "yahoo_current_provider",
           "fiscal_period_end": "2026-09-30",
           "frequency": "quarter",
-          "observed_at": "2026-12-30T06:58:58.609721+00:00"
+          "observed_at": "2026-12-31T07:03:30.432829+00:00"
         }
       }
     }
   ],
   "valuation_price": {
-    "price": 333.1600036621094,
-    "price_date": "2026-12-29",
-    "available_as_of": "2026-12-30",
+    "price": 331.1400146484375,
+    "price_date": "2026-12-30",
+    "available_as_of": "2026-12-31",
     "currency": "USD",
     "share_basis": "yahoo-listed:ETN",
     "source": "yahoo_plain_close_provider_observed_at_capture"
@@ -527,6 +532,54 @@
   ],
   "news_headlines": [
     {
+      "title": "3 AI Infrastructure Stocks for Rising Data Center Power Demand",
+      "link": "https://finance.yahoo.com/technology/ai/articles/3-ai-infrastructure-stocks-rising-011015067.html",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-12-31T01:10:15+00:00"
+    },
+    {
+      "title": "What Is Eaton (ETN) Signaling With Its NeoCore Power Platform Launch?",
+      "link": "https://finance.yahoo.com/technology/articles/eaton-etn-signaling-neocore-power-231206820.html",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-12-30T23:12:06+00:00"
+    },
+    {
+      "title": "Eaton vs. Corning: Which Stock Is a Better Buy for 2027?",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/30/eaton-vs-corning-which-stock-is-a-better-buy-for-2027/",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-30T21:15:56+00:00"
+    },
+    {
+      "title": "Eaton Has a $20 Billion Backlog and Its Worst Quarter in a Decade",
+      "link": "https://247wallst.com/investing/2026/12/30/eaton-has-a-20-billion-backlog-and-its-worst-quarter-in-a-decade/",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-30T18:02:07+00:00"
+    },
+    {
+      "title": "The Owner Wouldn\u2019t Sell for $1.7 Billion Unless His 540 Factory Workers, Who Owned No Stock, Got $240 Million of It. One Who Started at $5.35 an Hour Paid Off Her House",
+      "link": "https://247wallst.com/personal-finance/2026/12/30/the-owner-wouldnt-sell-for-1-7-billion-unless-his-540-factory-workers-who-owned-no-stock-got-240-million-of-it-one-who-started-at-5-35-an-hour-paid-off-her-house/",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-30T16:09:28+00:00"
+    },
+    {
+      "title": "ETN vs. PH: Which Industrial Stock Offers Better Growth Prospects?",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/etn-vs-ph-industrial-stock-143800687.html",
+      "publisher": "Zacks",
+      "published_at": "2026-12-30T14:38:00+00:00"
+    },
+    {
+      "title": "Vertiv Is Down 51% From Its May High. What Will It Take to Get Back to $370?",
+      "link": "https://www.tikr.com/blog/vertiv-is-down-51-from-its-may-high-what-will-it-take-to-get-back-to-370?ref=yahoofinance&tlnk=yf-261230-cx578f5c",
+      "publisher": "TIKR",
+      "published_at": "2026-12-30T12:10:15+00:00"
+    },
+    {
+      "title": "Ford names new China president to accelerate transformation",
+      "link": "https://finance.yahoo.com/technology/articles/ford-names-china-president-accelerate-102815972.html",
+      "publisher": "Reuters",
+      "published_at": "2026-12-30T10:28:15+00:00"
+    },
+    {
       "title": "Vertiv's Best Bounce Argument Is Its Speeding Sales",
       "link": "https://www.trefis.com/stock/vrt/articles/639715/vertiv-s-best-bounce-argument-is-its-speeding-sales/2026-12-29",
       "publisher": "Trefis",
@@ -537,57 +590,9 @@
       "link": "https://www.trefis.com/stock/etn/articles/639761/eaton-stock-isn-t-as-steady-as-owners-think/2026-12-29",
       "publisher": "Trefis",
       "published_at": "2026-12-29T22:16:30+00:00"
-    },
-    {
-      "title": "Musk: AI\u2019s Limiting Factor Is \u201cFundamentally Electric Power.\u201d That\u2019s Good News for GE Vernova",
-      "link": "https://www.tikr.com/blog/musk-ais-limiting-factor-is-fundamentally-electric-power-thats-good-news-for-ge-vernova?ref=yahoofinance&tlnk=yf-261228-8cqcjq7h",
-      "publisher": "TIKR",
-      "published_at": "2026-12-28T18:06:27+00:00"
-    },
-    {
-      "title": "Vertiv Stock Has Been Cut in Half Since May While Its Orders Doubled. Buy the Dip?",
-      "link": "https://247wallst.com/investing/2026/12/28/vertiv-stock-has-been-cut-in-half-since-may-while-its-orders-doubled-buy-the-dip/",
-      "publisher": "24/7 Wall St.",
-      "published_at": "2026-12-28T14:22:45+00:00"
-    },
-    {
-      "title": "These 3 Industrial Stocks Have Record Order Books and Keep Giving Dividend Investors a Raise",
-      "link": "https://247wallst.com/investing/2026/12/27/these-3-industrial-stocks-have-record-order-books-and-keep-giving-dividend-investors-a-raise/",
-      "publisher": "24/7 Wall St.",
-      "published_at": "2026-12-27T12:07:10+00:00"
-    },
-    {
-      "title": "Vertiv Holdings Co Is 16% of a $3.2 Billion Fund\u2019s Stock Portfolio. It\u2019s Fallen 23% Since Sept. 30",
-      "link": "https://www.tikr.com/blog/vertiv-holdings-co-is-16-of-a-3-2-billion-funds-stock-portfolio-its-fallen-19-since-sept-30?ref=yahoofinance&tlnk=yf-261226-x6r7q8vr",
-      "publisher": "TIKR",
-      "published_at": "2026-12-26T11:50:27+00:00"
-    },
-    {
-      "title": "Eaton (ETN) Stock May Trade Near Fair Value As Cash Flow Grows",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/eaton-etn-stock-may-trade-070602698.html",
-      "publisher": "Simply Wall St.",
-      "published_at": "2026-12-26T07:06:02+00:00"
-    },
-    {
-      "title": "Own EVTR At A Loss? Weigh Selling Before January",
-      "link": "https://www.trefis.com/stock/evtr/articles/638378/own-eaton-vance-evtr-at-a-loss-what-to-weigh/2026-12-24",
-      "publisher": "Trefis",
-      "published_at": "2026-12-24T16:45:05+00:00"
-    },
-    {
-      "title": "Here's How Much a $1000 Investment in Eaton Made 10 Years Ago Would Be Worth Today",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/heres-much-1000-investment-eaton-123002266.html",
-      "publisher": "Zacks",
-      "published_at": "2026-12-24T12:30:02+00:00"
-    },
-    {
-      "title": "Is Vertiv Stock Fairly Priced Against Its Peers?",
-      "link": "https://www.trefis.com/stock/vrt/articles/638235/is-vertiv-stock-fairly-priced-against-its-peers/2026-12-24",
-      "publisher": "Trefis",
-      "published_at": "2026-12-24T12:00:10+00:00"
     }
   ],
   "provider_capture": "current",
   "news_max_age_days": null,
-  "fetched_at": "2026-12-30T06:58:58.609721Z"
+  "fetched_at": "2026-12-31T07:03:30.432829Z"
 }
