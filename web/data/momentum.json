@@ -3,13 +3,9 @@
     "exchange": "XNYS",
     "library": "exchange_calendars 4.13.5",
     "source_url": "https://www.nyse.com/trade/hours-calendars",
-    "valid_from_utc": "2026-12-21T00:00:00+00:00",
-    "valid_until_utc": "2027-03-12T00:00:00+00:00",
+    "valid_from_utc": "2026-12-22T00:00:00+00:00",
+    "valid_until_utc": "2027-03-13T00:00:00+00:00",
     "sessions": [
-      {
-        "date": "2026-12-21",
-        "close_utc": "2026-12-21T21:00:00+00:00"
-      },
       {
         "date": "2026-12-22",
         "close_utc": "2026-12-22T21:00:00+00:00"
@@ -225,12 +221,16 @@
       {
         "date": "2027-03-11",
         "close_utc": "2027-03-11T21:00:00+00:00"
+      },
+      {
+        "date": "2027-03-12",
+        "close_utc": "2027-03-12T21:00:00+00:00"
       }
     ]
   },
   "version": 1,
-  "generated_at_utc": "2026-12-31T15:16:19.277442+00:00",
-  "cycle_month": "2026-12",
+  "generated_at_utc": "2027-01-01T08:16:51.236493+00:00",
+  "cycle_month": "2027-01",
   "strategy": {
     "id": "momentum-9-12m-top3-v2",
     "lookback_months": 12,
@@ -252,7 +252,7 @@
   "preview": {
     "status": "available",
     "scope": "indicative_price_only",
-    "as_of": "2026-12-30",
+    "as_of": "2026-12-31",
     "lookback_months": 12,
     "top_n": 3,
     "universe": [
@@ -268,67 +268,67 @@
     ],
     "ranking": [
       {
-        "ticker": "V",
-        "score": 0.2629261632605382,
-        "lookback_date": "2025-12-30",
+        "ticker": "COST",
+        "score": 0.2608490066785527,
+        "lookback_date": "2025-12-31",
         "target_weight": 0.3333333333333333
       },
       {
-        "ticker": "COST",
-        "score": 0.258966681838088,
-        "lookback_date": "2025-12-30",
+        "ticker": "V",
+        "score": 0.2479147741494263,
+        "lookback_date": "2025-12-31",
         "target_weight": 0.3333333333333333
       },
       {
         "ticker": "TSM",
-        "score": 0.15206544142508194,
-        "lookback_date": "2025-12-30",
+        "score": 0.1281072110403889,
+        "lookback_date": "2025-12-31",
         "target_weight": 0.3333333333333333
       },
       {
         "ticker": "AVGO",
-        "score": 0.13359992246085906,
-        "lookback_date": "2025-12-30",
+        "score": 0.12597381187090728,
+        "lookback_date": "2025-12-31",
         "target_weight": 0.0
       },
       {
         "ticker": "UNH",
-        "score": 0.0799249322902611,
-        "lookback_date": "2025-12-30",
+        "score": 0.0884967952561897,
+        "lookback_date": "2025-12-31",
         "target_weight": 0.0
       },
       {
         "ticker": "MSFT",
-        "score": -0.0440622151638258,
-        "lookback_date": "2025-12-30",
+        "score": -0.04656494450752191,
+        "lookback_date": "2025-12-31",
         "target_weight": 0.0
       },
       {
         "ticker": "GOOGL",
-        "score": -0.09887954379127561,
-        "lookback_date": "2025-12-30",
+        "score": -0.09899516843980294,
+        "lookback_date": "2025-12-31",
         "target_weight": 0.0
       },
       {
         "ticker": "NVDA",
-        "score": -0.268376069911999,
-        "lookback_date": "2025-12-30",
+        "score": -0.2740933651989179,
+        "lookback_date": "2025-12-31",
         "target_weight": 0.0
       },
       {
         "ticker": "ORCL",
-        "score": -0.4171820394578426,
-        "lookback_date": "2025-12-30",
+        "score": -0.422678713237715,
+        "lookback_date": "2025-12-31",
         "target_weight": 0.0
       }
     ],
-    "captured_at_utc": "2026-12-31T15:16:19.277442+00:00",
-    "source_sha256": "c2fb1b40e9ef82a247fd8e8af777c4a48c4a91313d5bf48c0d0daf592b7065be"
+    "captured_at_utc": "2027-01-01T08:16:51.236493+00:00",
+    "source_sha256": "059ad3d8dbcdb95833f89aee042cee9b8e7be4bae860ec4d20bb4f7a7401fec5"
   },
   "monthly": {
     "status": "available",
     "scope": "indicative_price_only",
-    "as_of": "2026-11-30",
+    "as_of": "2026-12-31",
     "lookback_months": 12,
     "top_n": 3,
     "universe": [
@@ -344,62 +344,62 @@
     ],
     "ranking": [
       {
+        "ticker": "COST",
+        "score": 0.2608490066785527,
+        "lookback_date": "2025-12-31",
+        "target_weight": 0.3333333333333333
+      },
+      {
         "ticker": "V",
-        "score": 0.29207934086413534,
-        "lookback_date": "2025-11-28",
+        "score": 0.2479147741494263,
+        "lookback_date": "2025-12-31",
         "target_weight": 0.3333333333333333
       },
       {
         "ticker": "TSM",
-        "score": 0.2666355507063334,
-        "lookback_date": "2025-11-28",
+        "score": 0.1281072110403889,
+        "lookback_date": "2025-12-31",
         "target_weight": 0.3333333333333333
       },
       {
-        "ticker": "COST",
-        "score": 0.22222142384962495,
-        "lookback_date": "2025-11-28",
-        "target_weight": 0.3333333333333333
+        "ticker": "AVGO",
+        "score": 0.12597381187090728,
+        "lookback_date": "2025-12-31",
+        "target_weight": 0.0
       },
       {
         "ticker": "UNH",
-        "score": 0.10557729553016038,
-        "lookback_date": "2025-11-28",
+        "score": 0.0884967952561897,
+        "lookback_date": "2025-12-31",
         "target_weight": 0.0
       },
       {
         "ticker": "MSFT",
-        "score": -0.0015690141715350991,
-        "lookback_date": "2025-11-28",
+        "score": -0.04656494450752191,
+        "lookback_date": "2025-12-31",
         "target_weight": 0.0
       },
       {
         "ticker": "GOOGL",
-        "score": -0.07574612124256808,
-        "lookback_date": "2025-11-28",
+        "score": -0.09899516843980294,
+        "lookback_date": "2025-12-31",
         "target_weight": 0.0
       },
       {
         "ticker": "NVDA",
-        "score": -0.136070660077944,
-        "lookback_date": "2025-11-28",
-        "target_weight": 0.0
-      },
-      {
-        "ticker": "AVGO",
-        "score": -0.18922159862926413,
-        "lookback_date": "2025-11-28",
+        "score": -0.2740933651989179,
+        "lookback_date": "2025-12-31",
         "target_weight": 0.0
       },
       {
         "ticker": "ORCL",
-        "score": -0.44581502364464154,
-        "lookback_date": "2025-11-28",
+        "score": -0.422678713237715,
+        "lookback_date": "2025-12-31",
         "target_weight": 0.0
       }
     ],
-    "captured_at_utc": "2026-12-31T15:16:19.277442+00:00",
-    "source_sha256": "a5368bb1ba99a397cff6c27194fcffb4dfd10642d3756103536c457283fd411d"
+    "captured_at_utc": "2027-01-01T08:16:51.236493+00:00",
+    "source_sha256": "059ad3d8dbcdb95833f89aee042cee9b8e7be4bae860ec4d20bb4f7a7401fec5"
   },
   "price_evidence": {
     "primary_source": {
@@ -413,262 +413,212 @@
   "context": {
     "status": "available",
     "version": 1,
-    "as_of": "2026-12-30",
+    "as_of": "2026-12-31",
     "periods": {
       "d1": {
-        "start": "2026-12-29",
-        "end": "2026-12-30"
+        "start": "2026-12-30",
+        "end": "2026-12-31"
       },
       "m1": {
         "start": "2026-11-30",
-        "end": "2026-12-30"
+        "end": "2026-12-31"
       },
       "m3": {
         "start": "2026-09-30",
-        "end": "2026-12-30"
+        "end": "2026-12-31"
       },
       "m12": {
-        "start": "2025-12-30",
-        "end": "2026-12-30"
+        "start": "2025-12-31",
+        "end": "2026-12-31"
       }
     },
     "stocks": [
       {
-        "ticker": "V",
-        "close": 443.1099853515625,
-        "lookback_date": "2025-12-30",
-        "lookback_close": 350.8597717285156,
+        "ticker": "COST",
+        "close": 1051.3699951171875,
+        "lookback_date": "2025-12-31",
+        "lookback_close": 833.8587646484375,
         "returns": {
-          "d1": -0.008458522618476239,
-          "m1": 0.03349267720481053,
-          "m3": 0.23543879442888782,
-          "m12": 0.2629261632605382
+          "d1": -0.002334305381401003,
+          "m1": -0.026265812624051033,
+          "m3": 0.1891192729227711,
+          "m12": 0.2608490066785527
         },
-        "drawdown_63": -0.009610912307169373,
-        "return_since_monthly_close": 0.03349267720481053,
-        "gap_pp": 11.086072183545625,
+        "drawdown_63": -0.04856841566649961,
+        "return_since_monthly_close": 0.0,
+        "gap_pp": 13.274179563816379,
         "monthly_rank": 1,
+        "previous_rank": 2,
+        "rank_change_monthly": 0,
+        "rank_change_previous": 1
+      },
+      {
+        "ticker": "V",
+        "close": 434.239990234375,
+        "lookback_date": "2025-12-31",
+        "lookback_close": 347.97247314453125,
+        "returns": {
+          "d1": -0.02001759249489732,
+          "m1": 0.012804641946064121,
+          "m3": 0.21070828408962305,
+          "m12": 0.2479147741494263
+        },
+        "drawdown_63": -0.029436117475997614,
+        "return_since_monthly_close": 0.0,
+        "gap_pp": 11.98075631090374,
+        "monthly_rank": 2,
         "previous_rank": 1,
+        "rank_change_monthly": 0,
+        "rank_change_previous": -1
+      },
+      {
+        "ticker": "TSM",
+        "close": 339.0899963378906,
+        "lookback_date": "2025-12-31",
+        "lookback_close": 300.5831298828125,
+        "returns": {
+          "d1": -0.006708092191011539,
+          "m1": -0.06903686760464256,
+          "m3": -0.2543764854523808,
+          "m12": 0.1281072110403889
+        },
+        "drawdown_63": -0.2998229345477893,
+        "return_since_monthly_close": 0.0,
+        "gap_pp": 0.0,
+        "monthly_rank": 3,
+        "previous_rank": 3,
         "rank_change_monthly": 0,
         "rank_change_previous": 0
       },
       {
-        "ticker": "COST",
-        "close": 1053.8299560546875,
-        "lookback_date": "2025-12-30",
-        "lookback_close": 837.0594482421875,
-        "returns": {
-          "d1": -0.0028386780511024945,
-          "m1": -0.023987501396245725,
-          "m3": 0.19190153509023222,
-          "m12": 0.258966681838088
-        },
-        "drawdown_63": -0.04634228733581314,
-        "return_since_monthly_close": -0.023987501396245725,
-        "gap_pp": 10.690124041300608,
-        "monthly_rank": 3,
-        "previous_rank": 2,
-        "rank_change_monthly": 1,
-        "rank_change_previous": 0
-      },
-      {
-        "ticker": "TSM",
-        "close": 341.3800048828125,
-        "lookback_date": "2025-12-30",
-        "lookback_close": 296.3199768066406,
-        "returns": {
-          "d1": -0.003531893715555956,
-          "m1": -0.06274970622796705,
-          "m3": -0.24934099564716905,
-          "m12": 0.15206544142508194
-        },
-        "drawdown_63": -0.2950943625457827,
-        "return_since_monthly_close": -0.06274970622796705,
-        "gap_pp": 0.0,
-        "monthly_rank": 2,
-        "previous_rank": 3,
-        "rank_change_monthly": -1,
-        "rank_change_previous": 0
-      },
-      {
         "ticker": "AVGO",
-        "close": 393.69000244140625,
-        "lookback_date": "2025-12-30",
-        "lookback_close": 347.2918395996094,
+        "close": 386.8500061035156,
+        "lookback_date": "2025-12-31",
+        "lookback_close": 343.56927490234375,
         "returns": {
-          "d1": -0.010779457325733044,
-          "m1": 0.2162079045951879,
-          "m3": 0.12308492169053253,
-          "m12": 0.13359992246085906
+          "d1": -0.017374066639928576,
+          "m1": 0.19507742741274336,
+          "m3": 0.10357236941878223,
+          "m12": 0.12597381187090728
         },
-        "drawdown_63": -0.025809147782347996,
-        "return_since_monthly_close": 0.2162079045951879,
-        "gap_pp": -1.8465518964222882,
-        "monthly_rank": 8,
+        "drawdown_63": -0.04273480456878631,
+        "return_since_monthly_close": 0.0,
+        "gap_pp": -0.21333991694816312,
+        "monthly_rank": 4,
         "previous_rank": 4,
-        "rank_change_monthly": 4,
+        "rank_change_monthly": 0,
         "rank_change_previous": 0
       },
       {
         "ticker": "UNH",
-        "close": 349.5,
-        "lookback_date": "2025-12-30",
-        "lookback_close": 323.63360595703125,
+        "close": 350.1000061035156,
+        "lookback_date": "2025-12-31",
+        "lookback_close": 321.63623046875,
         "returns": {
-          "d1": -0.012293361674389991,
-          "m1": -0.009508271412551506,
-          "m3": -0.04175285585263411,
-          "m12": 0.0799249322902611
+          "d1": 0.0017167556609889445,
+          "m1": -0.007807839130336225,
+          "m3": -0.04010777964329271,
+          "m12": 0.0884967952561897
         },
-        "drawdown_63": -0.17230619193227326,
-        "return_since_monthly_close": -0.009508271412551506,
-        "gap_pp": -7.214050913482084,
-        "monthly_rank": 4,
+        "drawdown_63": -0.17088524390170745,
+        "return_since_monthly_close": 0.0,
+        "gap_pp": -3.9610415784199215,
+        "monthly_rank": 5,
         "previous_rank": 5,
-        "rank_change_monthly": -1,
+        "rank_change_monthly": 0,
         "rank_change_previous": 0
       },
       {
         "ticker": "MSFT",
-        "close": 462.1700134277344,
-        "lookback_date": "2025-12-30",
-        "lookback_close": 483.472900390625,
+        "close": 457.30999755859375,
+        "lookback_date": "2025-12-31",
+        "lookback_close": 479.6446228027344,
         "returns": {
-          "d1": 0.0007145701811461791,
-          "m1": -0.0513752014617368,
-          "m3": -0.09716748903561068,
-          "m12": -0.0440622151638258
+          "d1": -0.010515645169395071,
+          "m1": -0.0613506032420541,
+          "m3": -0.10666135536830623,
+          "m12": -0.04656494450752191
         },
-        "drawdown_63": -0.1668535110197642,
-        "return_since_monthly_close": -0.0513752014617368,
-        "gap_pp": -19.612765658890773,
-        "monthly_rank": 5,
+        "drawdown_63": -0.17561458387200768,
+        "return_since_monthly_close": 0.0,
+        "gap_pp": -17.467215554791082,
+        "monthly_rank": 6,
         "previous_rank": 6,
-        "rank_change_monthly": -1,
+        "rank_change_monthly": 0,
         "rank_change_previous": 0
       },
       {
         "ticker": "GOOGL",
-        "close": 282.04998779296875,
-        "lookback_date": "2025-12-30",
-        "lookback_close": 312.99920654296875,
+        "close": 281.25,
+        "lookback_date": "2025-12-31",
+        "lookback_close": 312.1514892578125,
         "returns": {
-          "d1": -0.012257048326465347,
-          "m1": -0.04367941258731711,
-          "m3": -0.17964548937069913,
-          "m12": -0.09887954379127561
+          "d1": -0.002836333372068678,
+          "m1": -0.04639185658379197,
+          "m3": -0.1819722882461241,
+          "m12": -0.09899516843980294
         },
-        "drawdown_63": -0.20213813740603526,
-        "return_since_monthly_close": -0.04367941258731711,
-        "gap_pp": -25.094498521635757,
-        "monthly_rank": 6,
+        "drawdown_63": -0.20440113963321127,
+        "return_since_monthly_close": 0.0,
+        "gap_pp": -22.710237948019184,
+        "monthly_rank": 7,
         "previous_rank": 7,
-        "rank_change_monthly": -1,
+        "rank_change_monthly": 0,
         "rank_change_previous": 0
       },
       {
         "ticker": "NVDA",
-        "close": 136.6699981689453,
-        "lookback_date": "2025-12-30",
-        "lookback_close": 186.80361938476562,
+        "close": 134.85000610351562,
+        "lookback_date": "2025-12-31",
+        "lookback_close": 185.7677001953125,
         "returns": {
-          "d1": -0.02455215492413676,
-          "m1": -0.10266517351389026,
-          "m3": -0.4006110995562673,
-          "m12": -0.268376069911999
+          "d1": -0.013316690493987537,
+          "m1": -0.11461470366768178,
+          "m3": -0.4085929760290079,
+          "m12": -0.2740933651989179
         },
-        "drawdown_63": -0.42781963552141355,
-        "return_since_monthly_close": -0.10266517351389026,
-        "gap_pp": -42.0441511337081,
-        "monthly_rank": 7,
+        "drawdown_63": -0.43543918434191187,
+        "return_since_monthly_close": 0.0,
+        "gap_pp": -40.220057623930686,
+        "monthly_rank": 8,
         "previous_rank": 8,
-        "rank_change_monthly": -1,
+        "rank_change_monthly": 0,
         "rank_change_previous": 0
       },
       {
         "ticker": "ORCL",
-        "close": 113.41999816894531,
-        "lookback_date": "2025-12-30",
-        "lookback_close": 194.60621643066406,
+        "close": 111.04000091552734,
+        "lookback_date": "2025-12-31",
+        "lookback_close": 192.33657836914062,
         "returns": {
-          "d1": -0.01596394181140459,
-          "m1": 0.026982937899880044,
-          "m3": -0.1708704892037155,
-          "m12": -0.4171820394578426
+          "d1": -0.020983929570099535,
+          "m1": 0.005432800261295112,
+          "m3": -0.1882688844627558,
+          "m12": -0.422678713237715
         },
-        "drawdown_63": -0.2153036983721318,
-        "return_since_monthly_close": 0.026982937899880044,
-        "gap_pp": -56.92474808829245,
+        "drawdown_63": -0.23176971029940863,
+        "return_since_monthly_close": 0.0,
+        "gap_pp": -55.07859242781039,
         "monthly_rank": 9,
         "previous_rank": 9,
         "rank_change_monthly": 0,
         "rank_change_previous": 0
       }
     ],
-    "previous_rank_date": "2026-12-29",
-    "monthly_rank_date": "2026-11-30",
+    "previous_rank_date": "2026-12-30",
+    "monthly_rank_date": "2026-12-31",
     "ranking_history": [
-      {
-        "as_of": "2026-09-30",
-        "ranking": [
-          {
-            "ticker": "TSM",
-            "score": 0.6506791510459617,
-            "rank": 1
-          },
-          {
-            "ticker": "GOOGL",
-            "score": 0.41906540200833486,
-            "rank": 2
-          },
-          {
-            "ticker": "NVDA",
-            "score": 0.2269651341290626,
-            "rank": 3
-          },
-          {
-            "ticker": "UNH",
-            "score": 0.0913825011291498,
-            "rank": 4
-          },
-          {
-            "ticker": "AVGO",
-            "score": 0.07241730610586483,
-            "rank": 5
-          },
-          {
-            "ticker": "V",
-            "score": 0.06099873594869121,
-            "rank": 6
-          },
-          {
-            "ticker": "MSFT",
-            "score": -0.0016023830641882508,
-            "rank": 7
-          },
-          {
-            "ticker": "COST",
-            "score": -0.010780310190167675,
-            "rank": 8
-          },
-          {
-            "ticker": "ORCL",
-            "score": -0.5062405254233143,
-            "rank": 9
-          }
-        ]
-      },
       {
         "as_of": "2026-10-30",
         "ranking": [
           {
             "ticker": "TSM",
-            "score": 0.36613632085516556,
+            "score": 0.3661361801780614,
             "rank": 1
           },
           {
             "ticker": "V",
-            "score": 0.22350683749513278,
+            "score": 0.2235069481565013,
             "rank": 2
           },
           {
@@ -698,7 +648,7 @@
           },
           {
             "ticker": "AVGO",
-            "score": -0.11126136399714381,
+            "score": -0.11126128993872597,
             "rank": 8
           },
           {
@@ -723,17 +673,17 @@
           },
           {
             "ticker": "COST",
-            "score": 0.22222142384962495,
+            "score": 0.22222133940643052,
             "rank": 3
           },
           {
             "ticker": "UNH",
-            "score": 0.10557729553016038,
+            "score": 0.10557718981630315,
             "rank": 4
           },
           {
             "ticker": "MSFT",
-            "score": -0.0015690141715350991,
+            "score": -0.0015690766138289902,
             "rank": 5
           },
           {
@@ -757,31 +707,77 @@
             "rank": 9
           }
         ]
+      },
+      {
+        "as_of": "2026-12-31",
+        "ranking": [
+          {
+            "ticker": "COST",
+            "score": 0.2608490066785527,
+            "rank": 1
+          },
+          {
+            "ticker": "V",
+            "score": 0.2479147741494263,
+            "rank": 2
+          },
+          {
+            "ticker": "TSM",
+            "score": 0.1281072110403889,
+            "rank": 3
+          },
+          {
+            "ticker": "AVGO",
+            "score": 0.12597381187090728,
+            "rank": 4
+          },
+          {
+            "ticker": "UNH",
+            "score": 0.0884967952561897,
+            "rank": 5
+          },
+          {
+            "ticker": "MSFT",
+            "score": -0.04656494450752191,
+            "rank": 6
+          },
+          {
+            "ticker": "GOOGL",
+            "score": -0.09899516843980294,
+            "rank": 7
+          },
+          {
+            "ticker": "NVDA",
+            "score": -0.2740933651989179,
+            "rank": 8
+          },
+          {
+            "ticker": "ORCL",
+            "score": -0.422678713237715,
+            "rank": 9
+          }
+        ]
       }
     ],
     "transition": {
-      "from": "2026-10-30",
-      "to": "2026-11-30",
-      "entries": [
-        "COST"
-      ],
-      "exits": [
-        "UNH"
-      ]
+      "from": "2026-11-30",
+      "to": "2026-12-31",
+      "entries": [],
+      "exits": []
     },
-    "decision_month_end": "2026-12-31",
+    "decision_month_end": "2027-01-31",
     "reference_ticker": "SPY",
     "comparisons": [
       {
         "ticker": "VOO",
         "label": "VOO \u00b7 S&P 500",
         "status": "available",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-31",
         "returns": {
-          "d1": -0.008879119785158318,
-          "m1": 0.00010509348543230601,
-          "m3": -0.039878510416107016,
-          "m12": 0.0744340422736609
+          "d1": -0.008720114053116235,
+          "m1": -0.008615936994863183,
+          "m3": -0.04825087931012639,
+          "m12": 0.07285998604905997
         },
         "curve": [
           {
@@ -1039,24 +1035,27 @@
           {
             "date": "2026-12-30",
             "value": 96.0121489583893
+          },
+          {
+            "date": "2026-12-31",
+            "value": 95.17491206898737
           }
         ],
         "cycle": {
-          "status": "available",
-          "gross": -0.00483489327685227,
-          "net_scenario": -0.008811573043317922
+          "status": "unavailable",
+          "reason": "Matched next-session open is unavailable."
         }
       },
       {
         "ticker": "VT",
         "label": "VT \u00b7 Total World",
         "status": "available",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-31",
         "returns": {
-          "d1": -0.0071971334707837675,
-          "m1": -0.012854508779111873,
-          "m3": -0.056192651460271414,
-          "m12": 0.058278547243504786
+          "d1": -0.005369868940128697,
+          "m1": -0.01815535069180696,
+          "m3": -0.061260773226660015,
+          "m12": 0.05946095498204862
         },
         "curve": [
           {
@@ -1314,19 +1313,22 @@
           {
             "date": "2026-12-30",
             "value": 94.38073485397285
+          },
+          {
+            "date": "2026-12-31",
+            "value": 93.873922677334
           }
         ],
         "cycle": {
-          "status": "available",
-          "gross": -0.01818907121200375,
-          "net_scenario": -0.022112387683440593
+          "status": "unavailable",
+          "reason": "Matched next-session open is unavailable."
         }
       }
     ],
     "momentum_curve": {
       "status": "available",
       "start": "2026-09-30",
-      "end": "2026-12-30",
+      "end": "2026-12-31",
       "basis": "gross",
       "cost_bps_per_side": 0,
       "curve": [
@@ -1585,6 +1587,10 @@
         {
           "date": "2026-12-30",
           "value": 80.40344265120348
+        },
+        {
+          "date": "2026-12-31",
+          "value": 79.6050398815589
         }
       ],
       "rebalances": [
@@ -1630,18 +1636,18 @@
       "status": "available",
       "ticker": "SPY",
       "label": "SPY \u00b7 S&P 500",
-      "as_of": "2026-12-30",
+      "as_of": "2026-12-31",
       "returns": {
-        "d1": -0.009045640869538074,
-        "m1": -0.0012706011076152324,
-        "m3": -0.04017841191714522,
-        "m12": 0.07379225510449539
+        "d1": -0.008497707448512748,
+        "m1": -0.009757511359631765,
+        "m3": -0.048334694975440295,
+        "m12": 0.07261445785967413
       },
       "equal_weight_returns": {
-        "d1": -0.009995609807346472,
-        "m1": -0.0019201940999811083,
-        "m3": -0.06544035193960479,
-        "m12": 0.006553696994431695
+        "d1": -0.010263322183533367,
+        "m1": -0.012461423692495009,
+        "m3": -0.07517553808563235,
+        "m12": 0.001001045290167461
       },
       "curve": [
         {
@@ -1652,12 +1658,12 @@
         {
           "date": "2026-10-01",
           "market": 100.17833162375321,
-          "equal_weight": 99.84197826358552
+          "equal_weight": 99.84197749656428
         },
         {
           "date": "2026-10-02",
           "market": 100.91919072290148,
-          "equal_weight": 101.59909745408437
+          "equal_weight": 101.5990982211056
         },
         {
           "date": "2026-10-05",
@@ -1672,7 +1678,7 @@
         {
           "date": "2026-10-07",
           "market": 101.91311050578815,
-          "equal_weight": 103.76616969860628
+          "equal_weight": 103.76617046562752
         },
         {
           "date": "2026-10-08",
@@ -1697,7 +1703,7 @@
         {
           "date": "2026-10-14",
           "market": 100.91393953506112,
-          "equal_weight": 101.65063100847453
+          "equal_weight": 101.65063177549575
         },
         {
           "date": "2026-10-15",
@@ -1712,7 +1718,7 @@
         {
           "date": "2026-10-19",
           "market": 100.50482864386467,
-          "equal_weight": 101.5065664334808
+          "equal_weight": 101.50656566645955
         },
         {
           "date": "2026-10-20",
@@ -1737,7 +1743,7 @@
         {
           "date": "2026-10-26",
           "market": 100.35928081208736,
-          "equal_weight": 100.46382569224555
+          "equal_weight": 100.46382645926677
         },
         {
           "date": "2026-10-27",
@@ -1752,7 +1758,7 @@
         {
           "date": "2026-10-29",
           "market": 100.88247255471492,
-          "equal_weight": 101.10308901971239
+          "equal_weight": 101.10308978673366
         },
         {
           "date": "2026-10-30",
@@ -1963,32 +1969,17 @@
           "date": "2026-12-30",
           "market": 95.98215880828548,
           "equal_weight": 93.45596480603953
+        },
+        {
+          "date": "2026-12-31",
+          "market": 95.16653050245597,
+          "equal_weight": 92.48244619143678
         }
       ]
     },
     "cycle": {
-      "status": "available",
-      "decision_date": "2026-11-30",
-      "start": "2026-12-01",
-      "end": "2026-12-30",
-      "cost_bps_per_side": 20,
-      "rows": [
-        {
-          "id": "monthly_basket",
-          "gross": -0.02190109541049856,
-          "net_scenario": -0.025809578633238184
-        },
-        {
-          "id": "equal_weight",
-          "gross": -0.010200316432252436,
-          "net_scenario": -0.014155555967789057
-        },
-        {
-          "id": "market",
-          "gross": -0.0048011047675871055,
-          "net_scenario": -0.008777919552935831
-        }
-      ]
+      "status": "unavailable",
+      "reason": "Next common-session adjusted opens and reference prices are required."
     }
   },
   "reference_evidence": {
@@ -2021,22 +2012,22 @@
     }
   },
   "data_sessions": {
-    "stocks_date": "2026-12-30",
+    "stocks_date": "2026-12-31",
     "stocks_count": 9,
     "references": [
       {
         "ticker": "SPY",
-        "date": "2026-12-30",
+        "date": "2026-12-31",
         "complete": true
       },
       {
         "ticker": "VOO",
-        "date": "2026-12-30",
+        "date": "2026-12-31",
         "complete": true
       },
       {
         "ticker": "VT",
-        "date": "2026-12-30",
+        "date": "2026-12-31",
         "complete": true
       }
     ]
